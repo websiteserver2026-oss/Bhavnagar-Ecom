@@ -38,11 +38,15 @@ Welcome to the project! This document is our single source of truth. As we finis
 - [x] **3.3** Configured `.env.local` with new Supabase, Resend, and Razorpay test credentials.
 - [x] **3.4** Server running live locally on `http://localhost:3000` (Status: 200 OK).
 
-### Phase 4: Customization & Branding (Waiting for Client Details)
-- [ ] **4.1 Branding**: Update store name, logo, favicon, colors, banners, and typography.
-- [ ] **4.2 Catalog Setup**: Setup product categories, dummy/real products, prices, and stock.
-- [ ] **4.3 Content & Legal Pages**: About Us, Contact, Privacy Policy, Terms, Refund/Return Policy, Shipping Policy.
-- [ ] **4.4 Navigation & Footer**: Update links, social media handles, address, and phone numbers.
+### Phase 4: US Luxury Transformation (In Progress)
+*Reference Benchmarks: Grown Brilliance, Brilliant Earth, VRAI, Clean Origin*
+- [ ] **Step 1: US Core Foundation & Units**: Convert currency to `$ USD`, set US spelling/terminology ("Jewelry", "Carat/ctw"), 14K Gold & Platinum standards, and US ring size matrix (3 to 10 with half-sizes).
+- [ ] **Step 2: Header, Navbar & Announcement Bar**: Multi-slide luxury announcement bar (Free Insured FedEx + 30-Day Returns), clean brand logo, US phone/chat, and luxury mega-menu.
+- [ ] **Step 3: Homepage Redesign**: Editorial Hero section, "Big 4" US trust badges, "Shop by Diamond Shape" interactive visualizer, "Shop by Style", interactive metal switcher, and "Why Lab-Grown?" comparison.
+- [ ] **Step 4: Product Detail Page (PDP)**: Dynamic `$ USD` pricing, 14K/18K/Platinum metal selector, carat weight selector, US ring size picker + "Find My Size" guide, and IGI/GIA certificate badges.
+- [ ] **Step 5: Cart, US Checkout & Payments**: Slide-out drawer cart, 50 US States address validation, USD payment gateway setup (Stripe/Razorpay Int'l/PayPal), and automated Resend receipts.
+- [ ] **Step 6: US Legal, Trust & Sizing Pages**: Insured FedEx shipping policy, 30-day hassle-free return policy, lifetime warranty guide, and 4Cs diamond education.
+- [ ] **Step 7: Testing, Verification & Production Push**: End-to-end sandbox transaction, mobile audit, and Vercel live sync.
 
 ### Phase 5: Core Functional Testing (Local / Staging)
 - [ ] **5.1 Auth Flow**: Test customer login / signup / password reset.
