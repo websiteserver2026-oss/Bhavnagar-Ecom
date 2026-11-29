@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 
 export default async function sitemap() {
-  const baseUrl = 'https://www.iratva.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
   // 1. Static pages
   const staticPages = [
@@ -12,7 +12,7 @@ export default async function sitemap() {
     '/about',
     '/about-iratva',
     '/our-craft',
-    '/why-iratva',
+    '/why-tatvaan',
     '/contact',
     '/custom-order',
     '/track-order',
@@ -55,15 +55,13 @@ export default async function sitemap() {
   try {
     const { data: products, error } = await supabase
       .from('products')
-      .select('slug, updated_at, created_at')
+      .select('slug, created_at')
       .eq('is_active', true);
 
     if (!error && products) {
       productEntries = products.map((product) => ({
         url: `${baseUrl}/shop/${product.slug}`,
-        lastModified: product.updated_at 
-          ? new Date(product.updated_at) 
-          : (product.created_at ? new Date(product.created_at) : new Date()),
+        lastModified: product.created_at ? new Date(product.created_at) : new Date(),
         changeFrequency: 'weekly',
         priority: 0.8,
       }));

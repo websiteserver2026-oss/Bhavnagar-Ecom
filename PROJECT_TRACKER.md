@@ -24,21 +24,21 @@ Welcome to the project! This document is our single source of truth. As we finis
 - [x] **1.2** Decide account ownership strategy (Client-created vs. dedicated agency email).
 - [x] **1.3** Identify & inspect the existing successful eCommerce GitHub repository (`IRA-Jewels-Website`).
 
-### Phase 2: Accounts & Services Setup (Next Up!)
-- [ ] **2.1 GitHub**: Initial commit and push to client repository (`websiteserver2026-oss/Bhavnagar-Ecom`).
-- [ ] **2.2 Supabase**: Create project, set up database tables, Row Level Security (RLS), and media storage buckets.
-- [ ] **2.3 Razorpay**: Create merchant account, activate KYC, generate Test API Keys (`Key ID` & `Key Secret`).
-- [ ] **2.4 Resend**: Create account, verify sending domain, generate API Key.
-- [ ] **2.5 Vercel**: Connect GitHub account and prepare environment variables.
-- [ ] **2.6 GoDaddy**: Verify domain ownership and note DNS settings.
+### Phase 2: Accounts & Services Setup
+- [x] **2.1 GitHub**: Initial commit and push to client repository (`websiteserver2026-oss/Bhavnagar-Ecom`).
+- [x] **2.2 Supabase**: Connected project (`vwnboqjddkaenolrjkwj`), created all 8 database tables, Row Level Security (RLS) policies, and storage buckets (`product-images`, `product-videos`).
+- [x] **2.3 Razorpay**: Test API keys connected locally for development.
+- [x] **2.4 Resend**: API key connected and configured for transactional order emails.
+- [ ] **2.5 Vercel**: Connect GitHub repository once client OTP is received.
+- [ ] **2.6 GoDaddy**: Configure domain & DNS once Vercel is connected.
 
 ### Phase 3: Codebase Migration & Local Setup
 - [x] **3.1** Cleanly copy existing codebase into new repository (zero impact to original project).
-- [ ] **3.2** Run `npm install` for dependencies.
-- [ ] **3.3** Configure `.env.local` with new Supabase, Resend, and Razorpay test credentials.
-- [ ] **3.4** Run locally (`npm run dev`) and verify site loads on `http://localhost:3000`.
+- [x] **3.2** Installed all dependencies cleanly.
+- [x] **3.3** Configured `.env.local` with new Supabase, Resend, and Razorpay test credentials.
+- [x] **3.4** Server running live on `http://localhost:3000` (Status: 200 OK).
 
-### Phase 4: Customization & Branding (Client Specifics)
+### Phase 4: Customization & Branding (Client Specifics - Ready to Start!)
 - [ ] **4.1 Branding**: Update store name, logo, favicon, colors, banners, and typography.
 - [ ] **4.2 Catalog Setup**: Setup product categories, dummy/real products, prices, and stock.
 - [ ] **4.3 Content & Legal Pages**: About Us, Contact, Privacy Policy, Terms, Refund/Return Policy, Shipping Policy.
