@@ -19,7 +19,7 @@ export default function Footer() {
           {/* Column 0: Logo & Bio */}
           <div className="flex flex-col items-center md:items-start space-y-4">
             <img
-              src="https://vlfxeyrhbsftlxczlgrs.supabase.co/storage/v1/object/public/site-assets/tatvaan-logo-trimmed.jpg"
+              src="https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/tatvaan-logo-trimmed.jpg"
               alt="IRATVA"
               className="h-[220px] w-auto"
             />

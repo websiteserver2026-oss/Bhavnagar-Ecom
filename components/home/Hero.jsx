@@ -91,7 +91,7 @@ export default function Hero() {
     >
       {/* Background Image - Object Right ensures we never crop the model/jewelry on the right */}
       <img 
-        src="https://vlfxeyrhbsftlxczlgrs.supabase.co/storage/v1/object/public/product-images/Perfect_change_need_white_2K_202607102235.jpeg" 
+        src="https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/Perfect_change_need_white_2K_202607102235.jpeg" 
         alt="Premium Lab-Grown Diamond Jewelry" 
         className="absolute inset-0 w-full h-full object-cover object-right z-0"
         loading="eager"

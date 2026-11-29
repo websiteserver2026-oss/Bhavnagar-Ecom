@@ -27,18 +27,18 @@ Welcome to the project! This document is our single source of truth. As we finis
 ### Phase 2: Accounts & Services Setup
 - [x] **2.1 GitHub**: Initial commit and push to client repository (`websiteserver2026-oss/Bhavnagar-Ecom`).
 - [x] **2.2 Supabase**: Connected project (`vwnboqjddkaenolrjkwj`), created all 8 database tables, Row Level Security (RLS) policies, and storage buckets (`product-images`, `product-videos`).
-- [x] **2.3 Razorpay**: Test API keys connected locally for development.
+- [x] **2.3 Razorpay**: Test API keys connected and configured in production environment.
 - [x] **2.4 Resend**: API key connected and configured for transactional order emails.
-- [ ] **2.5 Vercel**: Connect GitHub repository once client OTP is received.
-- [ ] **2.6 GoDaddy**: Configure domain & DNS once Vercel is connected.
+- [x] **2.5 Vercel**: Connected GitHub repository, configured environment variables, and successfully deployed to production!
+- [ ] **2.6 GoDaddy**: Configure custom domain & DNS (pointing to Vercel).
 
 ### Phase 3: Codebase Migration & Local Setup
 - [x] **3.1** Cleanly copy existing codebase into new repository (zero impact to original project).
 - [x] **3.2** Installed all dependencies cleanly.
 - [x] **3.3** Configured `.env.local` with new Supabase, Resend, and Razorpay test credentials.
-- [x] **3.4** Server running live on `http://localhost:3000` (Status: 200 OK).
+- [x] **3.4** Server running live locally on `http://localhost:3000` (Status: 200 OK).
 
-### Phase 4: Customization & Branding (Client Specifics - Ready to Start!)
+### Phase 4: Customization & Branding (Waiting for Client Details)
 - [ ] **4.1 Branding**: Update store name, logo, favicon, colors, banners, and typography.
 - [ ] **4.2 Catalog Setup**: Setup product categories, dummy/real products, prices, and stock.
 - [ ] **4.3 Content & Legal Pages**: About Us, Contact, Privacy Policy, Terms, Refund/Return Policy, Shipping Policy.
@@ -52,8 +52,8 @@ Welcome to the project! This document is our single source of truth. As we finis
 - [ ] **5.5 Admin Dashboard**: Verify admin panel for product management and order status updates.
 
 ### Phase 6: Production Deployment & Domain Setup
-- [ ] **6.1** Push updated codebase to new GitHub repository.
-- [ ] **6.2** Deploy to Vercel and add production environment variables.
+- [x] **6.1** Push updated codebase to GitHub repository.
+- [x] **6.2** Deploy to Vercel and configure production environment variables (`https://bhavnagar-ecom.vercel.app/`).
 - [ ] **6.3** Connect GoDaddy custom domain to Vercel (Configure A / CNAME records).
 - [ ] **6.4** Configure Resend DNS records on GoDaddy (SPF, DKIM, DMARC) for branded email sending.
 - [ ] **6.5** Verify SSL certificate and HTTPS live site access.
