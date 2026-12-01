@@ -58,4 +58,24 @@ h1, h2, h3, h4, h5, h6 {
   scrollbar-color: rgba(58, 45, 39, 0.18) transparent;
 }
 
+/* Smooth infinite right-to-left announcement marquee */
+@keyframes announcement-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-announcement-marquee {
+  display: flex;
+  width: max-content;
+  animation: announcement-marquee 36s linear infinite;
+}
+
+.animate-announcement-marquee:hover {
+  animation-play-state: paused;
+}
+
 

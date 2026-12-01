@@ -41,7 +41,7 @@ Welcome to the project! This document is our single source of truth. As we finis
 ### Phase 4: US Luxury Transformation (In Progress)
 *Reference Benchmarks: Grown Brilliance, Brilliant Earth, VRAI, Clean Origin | Approved Theme: Blush & Pearl*
 - [x] **Step 1: US Core Foundation & Units**: Applied Blush & Pearl colors (`#FDFCFB`, `#E8DFD8`, `#3A2D27`, `#CFA886`, `#F5EFEB`), converted currency & gold-rate pricing to `$ USD`, updated spelling ("Jewelry"), set 14K/18K/Platinum & US ring sizes (3–10 with half-sizes), and applied placeholder brand ("Blush & Brilliance").
-- [ ] **Step 2: Header, Navbar & Announcement Bar**: Multi-slide luxury announcement bar (Free Insured FedEx + 30-Day Returns), clean brand logo, US phone/chat, and luxury mega-menu.
+- [x] **Step 2: Header, Navbar & Announcement Bar**: Upgraded continuous right-to-left scrolling marquee announcement bar (`#E8DFD8`), redesigned centered-logo luxury navbar (`BLUSH & BRILLIANCE`) with transparent-on-hero scroll behavior and 6 US navigation menus (`Fine Jewelry`, `Engagement`, `Gifts For Her`, `Custom Design`, `Our Story`, `Contact`).
 - [ ] **Step 3: Homepage Redesign**: Editorial Hero section, "Big 4" US trust badges, "Shop by Diamond Shape" interactive visualizer, "Shop by Style", interactive metal switcher, and "Why Lab-Grown?" comparison.
 - [ ] **Step 4: Product Detail Page (PDP)**: Dynamic `$ USD` pricing, 14K/18K/Platinum metal selector, carat weight selector, US ring size picker + "Find My Size" guide, and IGI/GIA certificate badges.
 - [ ] **Step 5: Cart, US Checkout & Payments**: Slide-out drawer cart, 50 US States address validation, USD payment gateway setup (Stripe/Razorpay Int'l/PayPal), and automated Resend receipts.
