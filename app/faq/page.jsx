@@ -42,7 +42,7 @@ export default function FAQPage() {
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  Shipping times typically range from 5-7 business days depending on your location. You can track your shipment&apos;s progress at any time on our <Link href="/track-order" className="text-[#CFA886] hover:underline font-medium">Track Order</Link> page.
+                  FedEx&reg; Insured Standard shipping (4&ndash;6 business days) is complimentary on every US order, or you may upgrade to FedEx&reg; Overnight Express Insured ($25, 1&ndash;2 business days). Track your shipment anytime on our <Link href="/track-order" className="text-[#CFA886] hover:underline font-medium">Track Order</Link> page.
                 </p>
               </details>
 
@@ -54,7 +54,7 @@ export default function FAQPage() {
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  We offer a hassle-free return and exchange process within our designated window. Please read the full details and eligibility criteria in our <Link href="/return-refund-policy" className="text-[#CFA886] hover:underline font-medium">Return Policy</Link>.
+                  We offer a 30-day hassle-free US return window with a prepaid, pre-insured FedEx&reg; return label on eligible pieces. Read full details in our <Link href="/return-refund-policy" className="text-[#CFA886] hover:underline font-medium">30-Day Return Policy</Link>.
                 </p>
               </details>
 
@@ -78,7 +78,7 @@ export default function FAQPage() {
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  Yes, absolutely. Our larger diamonds are graded and certified by reputable organizations like IGI. Find more detailed information on our <Link href="/certificate" className="text-[#CFA886] hover:underline font-medium">Certificate Info</Link> page.
+                  Yes, absolutely. Our center and featured lab-grown diamonds are independently graded and certified by IGI or GIA. Find more detailed information on our <Link href="/certificate" className="text-[#CFA886] hover:underline font-medium">Certificate Info</Link> page.
                 </p>
               </details>
 
@@ -109,12 +109,12 @@ export default function FAQPage() {
               {/* Q7 */}
               <details className="group border-b border-[#F5EFEB] py-5 cursor-pointer">
                 <summary className="flex justify-between items-center list-none [&::-webkit-details-marker]:hidden font-cormorant text-[20px] text-[#3A2D27] font-medium focus:outline-none">
-                  <span>Do you offer international shipping?</span>
+                  <span>Do you ship across the United States?</span>
                   <span className="text-[#CFA886] font-light text-[22px] block group-open:hidden leading-none">+</span>
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  Currently, we ship across India. We are working on expanding our delivery network globally in the near future.
+                  Yes! We provide complimentary, fully insured FedEx&reg; delivery across all 50 US states and Washington, D.C., with adult signature required on receipt. See our <Link href="/shipping-warranty" className="text-[#CFA886] hover:underline font-medium">Shipping &amp; Lifetime Warranty</Link> page for full details.
                 </p>
               </details>
 
@@ -126,7 +126,7 @@ export default function FAQPage() {
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  We accept all major credit and debit cards, UPI, Net Banking, and select mobile wallets through our secure payment gateway.
+                  All prices are billed in US Dollars ($ USD). We accept major credit and debit cards (Visa, Mastercard, American Express, Discover) and digital wallets through our encrypted payment gateway. Cash on Delivery is not supported.
                 </p>
               </details>
 
@@ -150,7 +150,19 @@ export default function FAQPage() {
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  Orders can usually be modified or cancelled within 24 hours of placement. Please contact our support team immediately at <a href="mailto:verifytatvaan@gmail.com" className="text-[#CFA886] hover:underline font-medium">verifytatvaan@gmail.com</a>.
+                  Orders can usually be modified or canceled within 24 hours of placement. Please contact our support team immediately at <a href="mailto:verifytatvaan@gmail.com" className="text-[#CFA886] hover:underline font-medium">verifytatvaan@gmail.com</a>.
+                </p>
+              </details>
+
+              {/* Q11 */}
+              <details className="group border-b border-[#F5EFEB] py-5 cursor-pointer">
+                <summary className="flex justify-between items-center list-none [&::-webkit-details-marker]:hidden font-cormorant text-[20px] text-[#3A2D27] font-medium focus:outline-none">
+                  <span>Is my jewelry covered by a Lifetime Warranty and free resizing?</span>
+                  <span className="text-[#CFA886] font-light text-[22px] block group-open:hidden leading-none">+</span>
+                  <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
+                </summary>
+                <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
+                  Yes! Every solid 14K, 18K Gold, and Platinum piece carries our Lifetime Manufacturing Warranty plus complimentary 1st-year ring resizing (within 1 full US size). Visit our <Link href="/shipping-warranty" className="text-[#CFA886] hover:underline font-medium">Shipping &amp; Lifetime Warranty</Link> page to learn more.
                 </p>
               </details>
 

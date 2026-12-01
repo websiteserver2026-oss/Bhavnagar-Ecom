@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -151,7 +152,7 @@ export default function SizeGuidePage() {
                     Measure the Length
                   </h3>
                   <p className="font-inter text-[14px] text-[#555] leading-relaxed font-light">
-                    Lay the paper flat and measure in millimetres with a ruler.
+                    Lay the paper flat and measure in millimeters with a ruler (or divide by 25.4 for inches).
                   </p>
                 </div>
               </div>
@@ -172,11 +173,29 @@ export default function SizeGuidePage() {
               </div>
             </div>
 
-            {/* Tip Box */}
-            <div className="bg-[#F5EFEB] rounded-lg p-6 border-l-4 border-[#CFA886]">
-              <p className="font-inter text-[15px] text-[#555] leading-relaxed font-normal">
-                💡 <strong className="text-[#3A2D27] font-medium">Tip:</strong> Measure your finger in the evening &mdash; fingers are slightly larger later in the day.
-              </p>
+            {/* Tip & Complimentary Resizing Box */}
+            <div className="space-y-4">
+              <div className="bg-[#F5EFEB] rounded-lg p-6 border-l-4 border-[#CFA886]">
+                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-normal">
+                  💡 <strong className="text-[#3A2D27] font-medium">Pro Tip:</strong> Measure your finger in the evening when fingers are slightly warmer. For wide bands (5mm or thicker), we recommend sizing up 0.5 US size for comfort.
+                </p>
+              </div>
+              <div className="border border-[#E8DFD8] bg-white rounded-lg p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h3 className="font-cormorant text-[22px] text-[#3A2D27] font-normal">
+                    Complimentary 1st-Year Ring Resizing
+                  </h3>
+                  <p className="font-inter text-[13.5px] text-[#555] font-light mt-1">
+                    Surprise proposal? Enjoy one complimentary resize within 1 full US size during your first year.
+                  </p>
+                </div>
+                <Link
+                  href="/shipping-warranty"
+                  className="shrink-0 px-5 py-2.5 bg-[#3A2D27] text-white font-inter text-[11px] font-medium uppercase tracking-[1.6px] hover:bg-[#CFA886] hover:text-[#211814] transition-colors text-center"
+                >
+                  Warranty Details
+                </Link>
+              </div>
             </div>
           </div>
         </section>

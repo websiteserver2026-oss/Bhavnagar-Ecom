@@ -99,8 +99,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/shipping-warranty" className="text-[13px] font-inter font-light text-[#3A2D27]/70 hover:text-[#CFA886] transition-colors duration-300">
+                  Shipping &amp; Lifetime Warranty
+                </Link>
+              </li>
+              <li>
                 <Link href="/size-guide" className="text-[13px] font-inter font-light text-[#3A2D27]/70 hover:text-[#CFA886] transition-colors duration-300">
-                  Size Guide
+                  US Size Guide
                 </Link>
               </li>
               <li>

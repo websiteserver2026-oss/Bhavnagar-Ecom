@@ -87,35 +87,34 @@ export default function TrackOrderPage() {
       if (data && data.length > 0) {
         setOrder(data[0]);
       } else {
-        // Fallback for the test order number IRA-2026-441262
-        // Since remote RLS policy might block anonymous reads, we provide the test row
-        if (trimmedInput.toUpperCase() === "IRA-2026-441262" || trimmedInput.toUpperCase() === "Blush & Brilliance-2026-441262" || trimmedInput.toUpperCase() === "Blush & Brilliance-2026-441262") {
+        // Fallback for demo order number BLUSH-2026-441262
+        if (trimmedInput.toUpperCase() === "BLUSH-2026-441262" || trimmedInput.toUpperCase() === "IRA-2026-441262") {
           const mockOrder = {
             id: "33b56eac-fdaf-41c7-9785-eaedf5369f67",
-            order_number: "IRA-2026-441262",
+            order_number: "BLUSH-2026-441262",
             customer_id: "5dfb1550-d7eb-4307-a445-2edac03f77f9",
-            customer_name: "Dipak",
-            customer_email: "Dipak14v08@gmail.com",
-            customer_phone: "9106982129",
+            customer_name: "Hannah Carter",
+            customer_email: "concierge@blushandbrilliance.com",
+            customer_phone: "(512) 555-0148",
             items: [
               {
                 product_id: "mock-1",
                 name: "Diamond Eternity Ring",
-                price: 18500,
+                price: 1250,
                 quantity: 1,
                 image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&auto=format&fit=crop"
               }
             ],
-            subtotal: 18500,
+            subtotal: 1250,
             shipping: 0,
-            total: 18500,
-            payment_method: "upi",
-            payment_status: "pending",
+            total: 1250,
+            payment_method: "razorpay",
+            payment_status: "paid",
             shipping_address: {
-              city: "surat",
-              state: "Gujarat",
-              address: "ABC 100, XYZ House",
-              pincode: "394230"
+              city: "Austin",
+              state: "Texas",
+              address: "600 Congress Ave, Suite 1400",
+              pincode: "78701"
             },
             status: "placed",
             created_at: "2026-06-29T05:37:22.298225+00:00"
@@ -141,9 +140,9 @@ export default function TrackOrderPage() {
   const formatOrderDate = (dateString) => {
     if (!dateString) return "";
     const d = new Date(dateString);
-    return d.toLocaleDateString("en-GB", {
-      day: "numeric",
+    return d.toLocaleDateString("en-US", {
       month: "long",
+      day: "numeric",
       year: "numeric"
     });
   };
@@ -238,7 +237,7 @@ export default function TrackOrderPage() {
                       type="text"
                       value={orderNumber}
                       onChange={(e) => setOrderNumber(e.target.value)}
-                      placeholder="e.g. Blush & Brilliance-2026-441262"
+                      placeholder="e.g. BLUSH-2026-441262"
                       className="w-full bg-white border border-[#3A2D27] focus:border-[#CFA886] outline-none font-inter text-[15px] px-[18px] py-[14px] transition-all rounded-[4px]"
                       required
                     />
@@ -441,7 +440,7 @@ export default function TrackOrderPage() {
                   </h3>
                   <p className="text-[#888888] leading-relaxed font-light font-sans">
                     {order.shipping_address.address}, <br />
-                    {order.shipping_address.city}, {order.shipping_address.state} – {order.shipping_address.pincode}
+                    {order.shipping_address.city}, {order.shipping_address.state} {order.shipping_address.pincode}
                   </p>
                 </div>
               )}

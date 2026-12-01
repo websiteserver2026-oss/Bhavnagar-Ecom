@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong className="text-[#3A2D27] font-medium">Razorpay</strong>, to process payments securely
                 </li>
-                <li>Our delivery/courier partners, to fulfil and ship your orders</li>
+                <li>Our US &amp; international insured courier partners (including FedEx&reg;), to fulfill and deliver your orders</li>
                 <li>
                   <strong className="text-[#3A2D27] font-medium">Resend</strong>, our email service provider, to send order and account-related emails
                 </li>
@@ -98,17 +98,17 @@ export default function PrivacyPolicyPage() {
                 Data Security
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light">
-                We take reasonable technical and organisational measures to protect your personal data from unauthorised access, loss, or misuse.
+                We take reasonable technical and organizational measures to protect your personal data from unauthorized access, loss, or misuse.
               </p>
             </div>
 
             {/* Your Rights */}
             <div className="border-t border-[#F5EFEB] pt-8">
               <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
-                Your Rights
+                Your Privacy Rights (Including US State Laws)
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light">
-                You may request access to, correction of, or deletion of your personal data at any time by contacting us using the details below. Note that we may need to retain certain order records as required by Indian tax and business law.
+                Depending on your location (including residents of California and other US states with applicable consumer privacy laws), you may request access to, correction of, or deletion of your personal data at any time by contacting us using the details below. We do not sell your personal information. Note that we may retain certain order records as required for warranty tracking, fraud prevention, and applicable tax and commercial law.
               </p>
             </div>
 

@@ -29,7 +29,7 @@ export default function TermsAndConditionsPage() {
           <div className="max-w-[860px] mx-auto space-y-10">
             <div>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                These Website Terms of Use and Sale govern access to and use of www.iratva.com and purchases made through the website.
+                These Website Terms of Use and Sale govern access to and use of the Blush &amp; Brilliance storefront and purchases made through our website.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Blush & Brilliance Jewels is owned and operated by Ira Jewels Pvt Ltd, operating under the brand name Blush & Brilliance (details in Section 24). In these Terms, &quot;Blush & Brilliance&quot;, &quot;we&quot;, &quot;our&quot; and &quot;us&quot; refer to that entity, and &quot;customer&quot;, &quot;you&quot; and &quot;your&quot; refer to a person accessing the website or purchasing from us.
@@ -77,7 +77,7 @@ export default function TermsAndConditionsPage() {
                 3. Hallmarking, Invoice and Certification
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Gold jewelry will be BIS hallmarked and carry a HUID wherever required under applicable Indian law. Customers may verify an eligible HUID through the BIS CARE application or another official BIS facility.
+                All solid gold and platinum jewelry is stamped for metal purity (such as 14K, 18K, or PT950) in accordance with US Federal Trade Commission (FTC) jewelry standards and carries BIS hallmarking where required under applicable law.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 The invoice will state the product description, metal purity and relevant weight, diamond or stone details, charges, taxes and other information required by law.
@@ -109,7 +109,7 @@ export default function TermsAndConditionsPage() {
                 5. Pricing, Taxes and Obvious Errors
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Prices are displayed in Indian Rupees unless otherwise stated. The product page or checkout will show the total amount payable, including all compulsory charges and applicable taxes. Blush & Brilliance may also separately show components such as metal value, diamond value, making charges, certification, hallmarking and delivery charges.
+                Prices on our US storefront are displayed in US Dollars (USD) unless otherwise stated. The product page and checkout will show the total amount payable, including any applicable taxes and shipping charges.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Market prices may change without notice. Once a standard order has been finally accepted and fully paid, later market movements will not change its confirmed price unless the customer requests a modification or approves a changed specification.
@@ -141,13 +141,13 @@ export default function TermsAndConditionsPage() {
                 7. Payments and Verification
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Available payment methods will be shown at checkout and may include cards, UPI, net banking, approved wallets, EMI, bank transfer or other authorised options.
+                Available payment methods are shown at checkout in USD and include major credit and debit cards (Visa, Mastercard, American Express, Discover) and approved digital wallets. Cash on Delivery is not available.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Payments may be processed by authorised third-party payment providers. Customers must be authorised to use the selected payment method.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light">
-                Blush & Brilliance may request PAN, identity, bank or other verification documents where required for high-value transactions, refunds, delivery, exchange, buyback, fraud prevention or legal compliance.
+                Blush & Brilliance may request government-issued identification or billing verification documents where required for high-value transactions, refunds, delivery, fraud prevention or legal compliance.
               </p>
             </div>
 
@@ -176,7 +176,7 @@ export default function TermsAndConditionsPage() {
                 9. Shipping and Delivery
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Blush & Brilliance provides insured delivery to serviceable locations in India. Shipping charges, if any, will be shown before the order is placed.
+                Blush & Brilliance provides complimentary insured FedEx&reg; US shipping across all 50 states and the District of Columbia (with optional overnight express upgrades shown before the order is placed). Adult signature is required upon delivery.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Delivery estimates depend on product availability, manufacturing, hallmarking, certification, payment and identity verification, customisation, customer location and courier serviceability. Unless expressly guaranteed in writing, an estimated delivery date is not a guaranteed date.
@@ -211,19 +211,19 @@ export default function TermsAndConditionsPage() {
                 11. Returns and Refunds
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Blush & Brilliance offers a 15-calendar-day return period for eligible D2C website purchases delivered within India. The period begins on the delivery date.
+                Blush & Brilliance offers a 30-calendar-day return window for eligible US purchases from the date of delivery.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                To qualify, the product must be unworn, unused, undamaged and unaltered, and returned with its invoice, certificate, tags, packaging, warranty documents and promotional gifts, where supplied. Returns must be arranged through Customer Care; jewelry should not be independently couriered without written instructions.
+                To qualify, the product must be unworn, unused, undamaged and unaltered, and returned with its invoice, IGI or GIA certificate, tags, packaging, warranty documents and promotional gifts, where supplied. Returns must be arranged through Customer Care; jewelry should not be independently shipped without written RMA instructions.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Blush & Brilliance will arrange one complimentary insured return pickup for an eligible return from a serviceable Indian location. Where pickup is not available, Blush & Brilliance will provide written return instructions and disclose any applicable logistics arrangement before the product is sent.
+                Blush & Brilliance will email a prepaid, pre-insured FedEx&reg; return shipping label for eligible US returns.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Customised, engraved, personalised, altered, resized, final-sale or clearly marked non-returnable products are not eligible for change-of-mind returns. This does not limit remedies for an incorrect, damaged, defective or materially misdescribed product.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
-                Returned products are subject to identity and quality inspection. If approved, Blush & Brilliance will ordinarily initiate the refund within 7 to 10 business days to the original payment method, after which the bank or payment provider may require additional processing time.
+                Returned products are subject to identity and quality inspection. If approved, Blush & Brilliance will ordinarily initiate the refund in USD within 5 to 7 business days to the original payment method, after which the bank or card issuer may require additional processing time.
               </p>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
                 Unless a different treatment was clearly disclosed before purchase, an approved eligible return will receive the amount paid for the returned product, including applicable taxes. Premium delivery or other optional service charges may be non-refundable, except where the return results from an incorrect, damaged, defective or materially misdescribed product supplied by Blush & Brilliance.
@@ -418,7 +418,7 @@ export default function TermsAndConditionsPage() {
                 <li><strong className="text-[#3A2D27] font-medium">Registered Address:</strong> 3rd Floor, P 2557, 301, 302, 303, Sumantra Complex, Opp. Ram Mandir, Bhavnagar, Gujarat, 364002</li>
                 <li><strong className="text-[#3A2D27] font-medium">Customer Care:</strong> 9023454014</li>
                 <li><strong className="text-[#3A2D27] font-medium">Email:</strong> verifytatvaan@gmail.com</li>
-                <li><strong className="text-[#3A2D27] font-medium">Website:</strong> www.iratva.com</li>
+                <li><strong className="text-[#3A2D27] font-medium">Website:</strong> Blush &amp; Brilliance US Storefront</li>
                 <li><strong className="text-[#3A2D27] font-medium">GSTIN:</strong> 24AAHCI5512M1ZH</li>
                 <li><strong className="text-[#3A2D27] font-medium">CIN/Registration Number:</strong> U32111GJ2024PTC149063</li>
               </ul>

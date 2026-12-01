@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -161,13 +162,19 @@ export default function CarePage() {
         <section className="py-[60px] bg-white border-t border-[#F5EFEB] px-4 md:px-0">
           <div className="max-w-[860px] mx-auto text-center">
             <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal">
-              Professional Servicing
+              Professional Servicing &amp; Lifetime Warranty
             </h2>
             <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
 
-            <p className="font-inter text-[16px] text-[#555] leading-[1.8] font-light max-w-2xl mx-auto">
-              We recommend having your jewelry professionally cleaned and checked every 12 months. A jeweller can inspect the settings, re-polish the metal, and ensure your diamonds are secure. Bring it back to us &mdash; we&apos;ll take care of it.
+            <p className="font-inter text-[16px] text-[#555] leading-[1.8] font-light max-w-2xl mx-auto mb-8">
+              We recommend having your jewelry professionally cleaned and checked every 12 months. A master jeweler inspects prong tension, re-polishes precious metal, and verifies diamond security. Under our Lifetime Manufacturing Warranty, annual inspection, cleaning, and White Gold rhodium re-plating are complimentary.
             </p>
+            <Link
+              href="/shipping-warranty"
+              className="inline-block px-7 py-3.5 bg-[#3A2D27] text-white font-inter text-[11px] font-medium uppercase tracking-[2px] hover:bg-[#CFA886] hover:text-[#211814] transition-colors"
+            >
+              View Lifetime Warranty Coverage
+            </Link>
           </div>
         </section>
       </main>

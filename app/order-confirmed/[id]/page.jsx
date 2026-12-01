@@ -84,7 +84,7 @@ export default function OrderConfirmedPage() {
           <p style={{color:'#CFA886', fontSize:'13px', letterSpacing:'1px', marginBottom: order.estimated_delivery_date ? '12px' : '48px'}}>ORDER #{order.order_number}</p>
           {order.estimated_delivery_date && (
             <p style={{color:'#166534', fontSize:'13px', fontWeight: 500, marginBottom:'48px'}}>
-              Estimated delivery by {new Date(order.estimated_delivery_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+              Estimated delivery by {new Date(order.estimated_delivery_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
             </p>
           )}
 

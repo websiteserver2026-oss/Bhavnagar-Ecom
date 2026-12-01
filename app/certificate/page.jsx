@@ -33,7 +33,7 @@ export default function CertificatePage() {
             <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
 
             <p className="font-inter text-[16px] text-[#555] leading-[1.8] font-light max-w-3xl mx-auto">
-              A diamond grading certificate is an independent assessment of your diamond&apos;s quality, issued by a certified gemological laboratory. At Blush & Brilliance, every lab-grown diamond comes with an IGI (International Gemological Institute) certificate &mdash; the world&apos;s leading authority on lab-grown diamond grading.
+              A diamond grading certificate is an independent assessment of your diamond&apos;s quality, issued by a certified gemological laboratory. At Blush &amp; Brilliance, every center lab-grown diamond is certified by IGI (International Gemological Institute) or GIA (Gemological Institute of America) &mdash; the global authorities in diamond grading.
             </p>
           </div>
         </section>
@@ -69,14 +69,14 @@ export default function CertificatePage() {
                 </p>
               </div>
 
-              {/* Colour */}
+              {/* Color */}
               <div className="bg-[#F5EFEB] rounded-lg p-6 transition-all duration-300 hover:shadow-sm">
                 <span className="font-cormorant text-[24px] text-[#3A2D27] font-normal block mb-1">
-                  Colour
+                  Color
                 </span>
                 <div className="w-[20px] h-[1px] bg-[#CFA886] mb-3"></div>
                 <p className="font-inter text-[14px] text-[#555] leading-relaxed font-light">
-                  Graded from D (colourless) to Z. Our diamonds are typically D&ndash;F range.
+                  Graded from D (colorless) to Z. Our diamonds are typically in the top D&ndash;F colorless range.
                 </p>
               </div>
 
@@ -114,7 +114,7 @@ export default function CertificatePage() {
                 </li>
                 <li className="flex items-start">
                   <span className="text-[#CFA886] mr-3 font-semibold text-lg leading-none">&checkmark;</span>
-                  <span>IGI certificates are accepted worldwide by jewellers, insurers, and resellers.</span>
+                  <span>IGI &amp; GIA certificates are accepted worldwide by jewelers, insurers, and appraisers.</span>
                 </li>
               </ul>
             </div>

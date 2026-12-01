@@ -60,10 +60,10 @@ export default function LearnPage() {
                   Method 01
                 </span>
                 <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  CVD (Chemical Vapour Deposition)
+                  CVD (Chemical Vapor Deposition)
                 </h3>
                 <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  A diamond seed is placed in a chamber filled with carbon-rich gas. The gas is energised, causing carbon atoms to crystallise onto the seed, layer by layer, forming a diamond.
+                  A diamond seed is placed in a chamber filled with carbon-rich gas. The gas is energized, causing carbon atoms to crystallize onto the seed, layer by layer, forming a diamond.
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export default function LearnPage() {
                   </tr>
                   <tr className="bg-white">
                     <td className="py-4 px-6 font-medium text-[#3A2D27]">Certification</td>
-                    <td className="py-4 px-6">IGI certified</td>
+                    <td className="py-4 px-6">IGI &amp; GIA certified</td>
                     <td className="py-4 px-6">GIA / IGI certified</td>
                   </tr>
                 </tbody>
@@ -229,12 +229,12 @@ export default function LearnPage() {
               {/* Q3 */}
               <details className="group border-b border-[#F5EFEB] py-5 cursor-pointer">
                 <summary className="flex justify-between items-center list-none [&::-webkit-details-marker]:hidden font-cormorant text-[20px] text-[#3A2D27] font-medium focus:outline-none">
-                  <span>Can a jeweller tell the difference?</span>
+                  <span>Can a jeweler tell the difference?</span>
                   <span className="text-[#CFA886] font-light text-[22px] block group-open:hidden leading-none">+</span>
                   <span className="text-[#CFA886] font-light text-[22px] hidden group-open:block leading-none">&minus;</span>
                 </summary>
                 <p className="mt-3 font-inter text-[15px] text-[#555] leading-[1.8] font-light pl-2">
-                  Not with the naked eye. Even trained gemologists cannot tell the difference without specialised equipment. IGI certification confirms the diamond&apos;s origin.
+                  Not with the naked eye. Even trained gemologists cannot tell the difference without specialized laboratory equipment. IGI and GIA certification verifies the diamond&apos;s exact origin and 4C grade.
                 </p>
               </details>
 
