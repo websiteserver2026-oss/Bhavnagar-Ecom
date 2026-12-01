@@ -157,16 +157,15 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   const anyDropdownOpen = isJewelryOpen || isEngagementOpen || isStoryOpen;
-  const isTransparent = isHomepage && !isScrolled && !anyDropdownOpen;
-  const navPosition = isHomepage ? "fixed" : "sticky";
+  const isTransparent = false;
+  const navPosition = "sticky";
   const navBackground = anyDropdownOpen
     ? "bg-[#FDFCFB] border-b border-[#E8DFD8] shadow-sm"
-    : isTransparent
-      ? "bg-transparent border-b border-transparent"
-      : "bg-[#FDFCFB]/95 backdrop-blur-md border-b border-[#E8DFD8] shadow-[0_4px_20px_rgba(58,45,39,0.04)]";
+    : "bg-[#FDFCFB]/95 backdrop-blur-md border-b border-[#E8DFD8] shadow-[0_4px_20px_rgba(58,45,39,0.04)]";
 
+  const navForeground = "text-[#3A2D27]";
   const linkClass =
-    "text-[10px] xl:text-[11px] font-medium tracking-[0.08em] xl:tracking-[0.14em] text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300 uppercase whitespace-nowrap";
+    `text-[10px] xl:text-[11px] font-medium tracking-[0.08em] xl:tracking-[0.14em] ${navForeground} hover:text-[#CFA886] transition-colors duration-300 uppercase whitespace-nowrap`;
 
   return (
     <>
@@ -181,14 +180,14 @@ export default function Navbar() {
             <div className="flex lg:hidden items-center space-x-1">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 text-[#3A2D27] hover:text-[#CFA886] focus:outline-none transition-colors duration-300"
+                className={`p-2 ${navForeground} hover:text-[#CFA886] focus:outline-none transition-colors duration-300`}
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5 stroke-[1.5]" />
               </button>
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="p-2 text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300"
+                className={`p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300`}
                 aria-label="Search"
               >
                 <Search className="w-[18px] h-[18px] stroke-[1.5]" />
@@ -456,7 +455,7 @@ export default function Navbar() {
             href="/"
             className="group flex flex-col items-center justify-center text-center shrink-0 mx-auto"
           >
-            <span className="font-serif text-[16px] sm:text-[18px] lg:text-[17px] xl:text-[20px] font-normal tracking-[0.22em] text-[#3A2D27] uppercase leading-[1.15] transition-colors duration-300 group-hover:text-[#CFA886]">
+            <span className={`font-serif text-[16px] sm:text-[18px] lg:text-[17px] xl:text-[20px] font-normal tracking-[0.22em] ${navForeground} uppercase leading-[1.15] transition-colors duration-300 group-hover:text-[#CFA886]`}>
               Blush &amp;
               <span className="block">Brilliance</span>
             </span>
@@ -467,7 +466,11 @@ export default function Navbar() {
             {/* Desktop Search Trigger Pill (Hidden < lg) */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#3A2D27]/20 bg-[#FDFCFB]/70 hover:border-[#CFA886] text-[#3A2D27]/70 hover:text-[#3A2D27] transition-all duration-300 text-[11px] font-inter tracking-wider"
+              className={`hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full border transition-all duration-300 text-[11px] font-inter tracking-wider ${
+                isTransparent
+                  ? "border-[#FDFCFB]/35 bg-[#211814]/35 text-[#FDFCFB]/90 hover:border-[#CFA886] hover:text-[#FDFCFB]"
+                  : "border-[#3A2D27]/20 bg-[#FDFCFB]/70 text-[#3A2D27]/70 hover:border-[#CFA886] hover:text-[#3A2D27]"
+              }`}
               aria-label="Search jewelry"
             >
               <Search className="w-3.5 h-3.5 stroke-[1.5]" />
@@ -477,7 +480,7 @@ export default function Navbar() {
             {/* Compact Desktop Search Icon (lg only) */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="hidden lg:inline-flex xl:hidden p-2 text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300"
+              className={`hidden lg:inline-flex xl:hidden p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300`}
               aria-label="Search"
             >
               <Search className="w-[18px] h-[18px] stroke-[1.5]" />
@@ -486,14 +489,14 @@ export default function Navbar() {
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className="p-2 text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300 flex items-center"
+              className={`p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300 flex items-center`}
             >
               <Heart className="w-[18px] h-[18px] stroke-[1.5]" />
             </Link>
 
             <Link
               href={accountLink}
-              className="p-2 text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300 hidden sm:flex items-center"
+              className={`p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300 hidden sm:flex items-center`}
               aria-label="Account"
             >
               <User className="w-[18px] h-[18px] stroke-[1.5]" />
@@ -501,7 +504,7 @@ export default function Navbar() {
 
             <Link
               href="/cart"
-              className="p-2 text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300 flex items-center relative"
+              className={`p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300 flex items-center relative`}
               aria-label="Shopping Bag"
             >
               <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5]" />

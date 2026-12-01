@@ -1,41 +1,103 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/CartContext";
-import { supabase } from '@/lib/supabase';
+import { supabase } from "@/lib/supabase";
 import { calculateProductPrice, formatUSD } from "@/lib/priceUtils";
+
+const DEFAULT_METAL_SWATCHES = {
+  "white gold": "#E5E7EB",
+  "14k white gold": "#E5E7EB",
+  "yellow gold": "#E6CA97",
+  "14k yellow gold": "#E6CA97",
+  gold: "#E6CA97",
+  "rose gold": "#E8B4A8",
+  "14k rose gold": "#E8B4A8",
+  platinum: "#D1D5DB",
+  silver: "#E2E8F0",
+};
+
+function resolveSwatchHex(name, customHex) {
+  if (customHex) return customHex;
+  const key = String(name || "").toLowerCase().trim();
+  return DEFAULT_METAL_SWATCHES[key] || "#E6CA97";
+}
 
 export default function ProductCard({ product, rate_999 }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const router = useRouter();
   const { addToCart } = useCart();
 
-  const [rating, setRating] = useState({ avg: 0, count: 0 })
+  const [rating, setRating] = useState({ avg: 0, count: 0 });
+
+  // Build normalized metal swatch list from colour_variants or colour_options
+  const metalSwatches = useMemo(() => {
+    if (!product) return [];
+
+    if (Array.isArray(product.colour_variants) && product.colour_variants.length > 0) {
+      return product.colour_variants
+        .filter((v) => v?.colour)
+        .map((v) => ({
+          name: v.colour,
+          hex: resolveSwatchHex(v.colour, v.swatch_hex),
+          image: Array.isArray(v.images) && v.images.find(Boolean) ? v.images.find(Boolean) : null,
+        }));
+    }
+
+    if (Array.isArray(product.colour_options) && product.colour_options.length > 0) {
+      return product.colour_options.map((col) => ({
+        name: col,
+        hex: resolveSwatchHex(col, product.colour_swatches?.[col]),
+        image: null,
+      }));
+    }
+
+    // Fallback default US trio display if product doesn't define colours yet
+    const fallbackLabel = product.metalType || product.metal_type || "White Gold";
+    return [
+      {
+        name: fallbackLabel,
+        hex: resolveSwatchHex(fallbackLabel),
+        image: null,
+      },
+    ];
+  }, [product]);
+
+  const [activeMetal, setActiveMetal] = useState(null);
 
   useEffect(() => {
-    if (!product?.id) return
+    if (metalSwatches.length > 0) {
+      setActiveMetal(metalSwatches[0]);
+    }
+  }, [metalSwatches]);
+
+  useEffect(() => {
+    if (!product?.id) return;
     async function fetchRating() {
       try {
         const { data, error } = await supabase
-          .from('reviews')
-          .select('rating')
-          .eq('product_id', product.id)
-          .eq('is_approved', true)
+          .from("reviews")
+          .select("rating")
+          .eq("product_id", product.id)
+          .eq("is_approved", true);
         if (!error && data && data.length > 0) {
-          const avg = data.reduce((sum, r) => sum + r.rating, 0) / data.length
-          setRating({ avg: avg.toFixed(1), count: data.length })
+          const avg = data.reduce((sum, r) => sum + r.rating, 0) / data.length;
+          setRating({ avg: avg.toFixed(1), count: data.length });
         }
       } catch (err) {
-        console.error('[ProductCard] rating fetch error:', err)
+        console.error("[ProductCard] rating fetch error:", err);
       }
     }
-    fetchRating()
-  }, [product?.id])
+    fetchRating();
+  }, [product?.id]);
 
-  const { priceVal: calculatedPriceVal, price: calculatedPrice, hasLivePrice } = calculateProductPrice(product, rate_999);
+  const { priceVal: calculatedPriceVal, price: calculatedPrice, hasLivePrice } = calculateProductPrice(
+    product,
+    rate_999
+  );
   const displayPriceVal = calculatedPriceVal;
   const displayPrice = calculatedPrice;
 
@@ -47,7 +109,7 @@ export default function ProductCard({ product, rate_999 }) {
 
     const checkWishlist = () => {
       try {
-        if (typeof window !== 'undefined') {
+        if (typeof window !== "undefined") {
           const stored = localStorage.getItem("ira-wishlist");
           if (stored) {
             const list = JSON.parse(stored);
@@ -66,11 +128,11 @@ export default function ProductCard({ product, rate_999 }) {
 
     checkWishlist();
 
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       window.addEventListener("wishlist-updated", checkWishlist);
     }
     return () => {
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         window.removeEventListener("wishlist-updated", checkWishlist);
       }
     };
@@ -82,7 +144,7 @@ export default function ProductCard({ product, rate_999 }) {
     if (!product) return;
 
     try {
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         const stored = localStorage.getItem("ira-wishlist");
         let list = stored ? JSON.parse(stored) : [];
         if (!Array.isArray(list)) list = [];
@@ -98,8 +160,6 @@ export default function ProductCard({ product, rate_999 }) {
 
         localStorage.setItem("ira-wishlist", JSON.stringify(list));
         setIsWishlisted(!isCurrentlyWishlisted);
-
-        // Dispatch custom event to notify all listeners
         window.dispatchEvent(new Event("wishlist-updated"));
       }
     } catch (err) {
@@ -111,96 +171,122 @@ export default function ProductCard({ product, rate_999 }) {
     e.preventDefault();
     e.stopPropagation();
     const defaultSize = product.size_options?.[0] || null;
-    const defaultColour = product.colour_options?.[0] || null;
-    addToCart(product, defaultSize, defaultColour);
+    const chosenColour = activeMetal?.name || product.colour_options?.[0] || null;
+    addToCart(product, defaultSize, chosenColour);
   };
 
-  const handleCardClick = (e) => {
-    // Navigate to product page
+  const handleCardClick = () => {
     router.push(`/shop/${product.slug}`);
   };
 
   if (!product) return null;
 
+  const displayImage = activeMetal?.image || product.image;
+  const activeMetalDisplay = activeMetal?.name
+    ? `${product.karat ? `${product.karat} ` : ""}${activeMetal.name}`.trim()
+    : product.metal;
+
   return (
-    <div 
+    <div
       onClick={handleCardClick}
-      className="group bg-[#FDFCFB] relative flex flex-col transition-all duration-300 border-t-[3px] border-t-transparent hover:border-t-[#CFA886] hover:shadow-[0_15px_35px_rgba(0,0,0,0.06)] overflow-hidden h-full cursor-pointer"
+      className="group bg-[#FDFCFB] border border-[#E8DFD8]/80 rounded-sm relative flex flex-col transition-all duration-300 hover:border-[#CFA886] hover:shadow-[0_15px_35px_rgba(58,45,39,0.07)] overflow-hidden h-full cursor-pointer"
     >
-      
       {/* Image Container (1:1 square ratio) */}
       <div className="aspect-square w-full overflow-hidden relative bg-[#F5EFEB]">
-        
-        {/* Badges (Top left corner of image) */}
         {isOutOfStock ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
+          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FDFCFB] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
             OUT OF STOCK
           </div>
         ) : isOnSale ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
-            SALE
+          <div className="absolute top-4 left-4 z-10 bg-[#CFA886] text-[#211814] px-2.5 py-1 text-[10px] font-inter font-semibold tracking-[1.5px] uppercase">
+            LIMITED OFFER
           </div>
         ) : null}
 
-        {/* Wishlist Heart Icon (Top right corner of image) */}
+        {/* Wishlist Heart Icon */}
         <button
           onClick={toggleWishlist}
           className={`absolute top-4 right-4 z-10 p-2.5 rounded-full shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 ${
             isWishlisted
               ? "bg-[#CFA886] hover:bg-[#CFA886]/90 text-[#3A2D27]"
-              : "bg-white/90 backdrop-blur-sm hover:bg-white text-[#3A2D27]"
+              : "bg-[#FDFCFB]/90 backdrop-blur-sm hover:bg-[#FDFCFB] text-[#3A2D27]"
           }`}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart
             className={`w-[18px] h-[18px] transition-colors duration-300 ${
-              isWishlisted
-                ? "fill-[#3A2D27] stroke-[#3A2D27]"
-                : "stroke-[#3A2D27] fill-none"
+              isWishlisted ? "fill-[#3A2D27] stroke-[#3A2D27]" : "stroke-[#3A2D27] fill-none"
             }`}
           />
         </button>
 
-        {/* Product Image with Hover Zoom */}
         <Link href={`/shop/${product.slug}`} className="block w-full h-full">
           <img
-            src={product.image}
+            src={displayImage}
             alt={product.name}
-            className="w-full h-full object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03]"
+            className="w-full h-full object-cover transition-transform duration-[450ms] ease-out group-hover:scale-[1.04]"
             loading="lazy"
           />
         </Link>
       </div>
 
-      {/* Product Details Container */}
+      {/* Product Details */}
       <div className="p-6 flex flex-col flex-grow relative pb-16 min-w-0">
-        {/* Category Tag */}
-        <span className="font-inter font-medium text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-2 block">
+        <span className="font-inter font-medium text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-1.5 block">
           {product.category}
         </span>
 
-        {/* Product Name */}
-        <h3 className="font-cormorant font-normal text-[19px] text-[#3A2D27] leading-snug mb-3 hover:text-[#CFA886] transition-colors duration-300 truncate lg:whitespace-normal">
-          <Link href={`/shop/${product.slug}`}>
-            {product.name}
-          </Link>
+        <h3 className="font-cormorant font-medium text-[20px] text-[#3A2D27] leading-snug mb-2.5 hover:text-[#CFA886] transition-colors duration-300 truncate lg:whitespace-normal">
+          <Link href={`/shop/${product.slug}`}>{product.name}</Link>
         </h3>
 
         {rating.count > 0 && (
-          <div style={{display:'flex', alignItems:'center', gap:'4px', marginBottom:'6px'}}>
-            <span style={{color:'#CFA886', fontSize:'12px', letterSpacing:'1px'}}>
-              {'★'.repeat(Math.round(rating.avg))}{'☆'.repeat(5 - Math.round(rating.avg))}
+          <div className="flex items-center gap-1.5 mb-2.5">
+            <span className="text-[#CFA886] text-[12px] tracking-wider">
+              {"★".repeat(Math.round(rating.avg))}
+              {"☆".repeat(5 - Math.round(rating.avg))}
             </span>
-            <span style={{fontSize:'11px', color:'#888'}}>({rating.count})</span>
+            <span className="text-[11px] text-[#888]">({rating.count})</span>
           </div>
         )}
 
-        {/* Price & Metal type */}
+        {/* Interactive Metal Swatches (Grown Brilliance style) */}
+        {metalSwatches.length > 0 && (
+          <div className="flex items-center gap-2 mb-3.5" onClick={(e) => e.stopPropagation()}>
+            {metalSwatches.map((swatch) => {
+              const isSelected = activeMetal?.name === swatch.name;
+              return (
+                <button
+                  key={swatch.name}
+                  type="button"
+                  title={swatch.name}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setActiveMetal(swatch);
+                  }}
+                  aria-label={`Select ${swatch.name}`}
+                  className={`w-4 h-4 rounded-full transition-all duration-200 border ${
+                    isSelected
+                      ? "ring-2 ring-offset-2 ring-[#3A2D27] border-[#3A2D27]/40 scale-105"
+                      : "border-[#3A2D27]/25 hover:scale-110"
+                  }`}
+                  style={{ backgroundColor: swatch.hex }}
+                />
+              );
+            })}
+            <span className="text-[11px] font-inter font-light text-[#3A2D27]/70 ml-1 capitalize truncate">
+              {activeMetalDisplay}
+            </span>
+          </div>
+        )}
+
+        {/* Price */}
         <div className="mt-auto space-y-1">
           {isOnSale ? (
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-inter font-medium text-[16px] text-[#3A2D27]">
+                <span className="font-inter font-semibold text-[16px] text-[#3A2D27]">
                   {displayPrice}
                 </span>
                 <span className="font-inter line-through text-[14px] text-[#888888]">
@@ -208,40 +294,40 @@ export default function ProductCard({ product, rate_999 }) {
                 </span>
               </div>
               {hasLivePrice && Number(product.gst_percentage) > 0 && (
-                <p className="text-[11px] text-[#888888] font-light -mt-1">
-                  Incl. Tax
-                </p>
+                <p className="text-[11px] text-[#888888] font-light -mt-1">Incl. Tax</p>
               )}
-              <p className="font-inter font-normal text-[13px] text-[#CFA886]">
+              <p className="font-inter font-normal text-[12px] text-[#CFA886]">
                 You save {formatUSD(product.comparePriceVal - displayPriceVal)}
               </p>
             </div>
           ) : (
             <div className="space-y-1">
-              <p className="font-inter font-medium text-[16px] text-[#3A2D27]">
+              <p className="font-inter font-semibold text-[16px] text-[#3A2D27]">
                 {displayPrice}
               </p>
               {hasLivePrice && Number(product.gst_percentage) > 0 && (
-                <p className="text-[11px] text-[#888888] font-light">
-                  Incl. Tax
-                </p>
+                <p className="text-[11px] text-[#888888] font-light">Incl. Tax</p>
               )}
             </div>
           )}
-          <p className="font-inter font-light text-[13px] text-[#888888]">
-            {product.metal}
-          </p>
         </div>
 
-        {/* "Add to Cart" button (full width of card, slides in on hover) */}
+        {/* Slide-in Quick Add Button */}
         <div className="absolute bottom-0 left-0 w-full overflow-hidden transition-all duration-300 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 h-[48px]">
           <button
-            onClick={isOutOfStock ? (e) => { e.preventDefault(); e.stopPropagation(); } : handleAddToCart}
+            onClick={
+              isOutOfStock
+                ? (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }
+                : handleAddToCart
+            }
             disabled={isOutOfStock}
-            className={`w-full h-full font-inter font-medium text-[12px] tracking-[1.5px] uppercase transition-colors duration-300 ${
+            className={`w-full h-full font-inter font-medium text-[11px] tracking-[1.8px] uppercase transition-colors duration-300 ${
               isOutOfStock
                 ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                : "bg-[#3A2D27] text-[#FFFFFF] hover:bg-[#CFA886]"
+                : "bg-[#3A2D27] text-[#FDFCFB] hover:bg-[#CFA886] hover:text-[#211814]"
             }`}
           >
             {isOutOfStock ? "Out of Stock" : "Add to Bag"}

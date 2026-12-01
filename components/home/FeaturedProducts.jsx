@@ -69,16 +69,16 @@ export default function FeaturedProducts() {
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-14 text-center">
           <span className="font-inter font-medium text-[11px] tracking-[2.5px] uppercase text-[#CFA886] mb-3">
-            The Curated Collection
+            The Curated Edit
           </span>
-          <h2 className="font-cormorant font-normal text-[32px] sm:text-[38px] md:text-[42px] text-[#3A2D27] tracking-wide leading-tight max-w-[600px]">
-            Everyday Fine Jewelry
+          <h2 className="font-cormorant font-normal text-[34px] sm:text-[40px] md:text-[44px] text-[#3A2D27] tracking-wide leading-tight max-w-[640px]">
+            Bestsellers &amp; Fine Gifts
           </h2>
-          <div className="w-12 h-[1px] bg-[#3A2D27]/20 my-5"></div>
-          <p className="font-inter font-light text-[14px] sm:text-[15px] text-[#888888] max-w-[480px]">
-            Ethically grown lab diamonds set in handcrafted gold. Premium designs created for modern elegance.
+          <div className="w-12 h-[1px] bg-[#CFA886] my-5"></div>
+          <p className="font-inter font-light text-[14px] sm:text-[15px] text-[#3A2D27]/70 max-w-[500px]">
+            Ethically grown IGI &amp; GIA certified diamonds set in solid 14K gold and platinum. Crafted for everyday radiance.
           </p>
         </div>
 
