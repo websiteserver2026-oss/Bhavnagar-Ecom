@@ -18,9 +18,13 @@ export const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
   const [buyNowItem, setBuyNowItem] = useState(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const [goldRate, setGoldRate] = useState(null);
   const fetchPromiseRef = useRef(null);
   const lastFetchTimeRef = useRef(0);
+
+  const openCart = () => setIsCartOpen(true);
+  const closeCart = () => setIsCartOpen(false);
 
   // Helper to fetch latest gold rate with caching and promise-sharing to avoid concurrent duplicate requests
   const fetchLatestRate = async () => {
@@ -140,6 +144,7 @@ export const CartProvider = ({ children }) => {
         },
       ];
     });
+    setIsCartOpen(true);
   };
 
   // Buy Now function
@@ -221,6 +226,10 @@ export const CartProvider = ({ children }) => {
         items,
         totalCount,
         totalPrice,
+        goldRate,
+        isCartOpen,
+        openCart,
+        closeCart,
         addToCart,
         buyNow,
         buyNowItem,

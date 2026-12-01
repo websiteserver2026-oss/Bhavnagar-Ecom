@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { CATEGORIES, DIAMOND_SHAPES } from "@/lib/constants";
 import SearchOverlay from "@/components/layout/SearchOverlay";
 import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
+import CartDrawer from "@/components/layout/CartDrawer";
 
 const US_NAV_CATEGORIES = CATEGORIES.filter((c) =>
   ["rings", "necklaces", "earrings", "bracelets", "pendants", "sets"].includes(c.slug)
@@ -46,7 +47,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMobileSection, setOpenMobileSection] = useState(null);
   const [openMobileSub, setOpenMobileSub] = useState(null);
-  const { totalCount } = useCart();
+  const { totalCount, openCart } = useCart();
   const [accountLink, setAccountLink] = useState("/account/login");
   const pathname = usePathname();
   const isHomepage = pathname === "/";
@@ -502,8 +503,9 @@ export default function Navbar() {
               <User className="w-[18px] h-[18px] stroke-[1.5]" />
             </Link>
 
-            <Link
-              href="/cart"
+            <button
+              type="button"
+              onClick={openCart}
               className={`p-2 ${navForeground} hover:text-[#CFA886] transition-colors duration-300 flex items-center relative`}
               aria-label="Shopping Bag"
             >
@@ -513,7 +515,7 @@ export default function Navbar() {
                   {totalCount}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
       </header>
@@ -776,6 +778,7 @@ export default function Navbar() {
       )}
 
       <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <CartDrawer />
     </>
   );
 }

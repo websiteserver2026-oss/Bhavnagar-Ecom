@@ -126,7 +126,7 @@ export default function CartPage() {
               <div className="border-t border-[#F5EFEB]">
                 {cartItemsWithPrice.map((item) => {
                   const specs = [
-                    { label: 'Size', value: item.selectedSize },
+                    { label: 'Size', value: item.selectedSize ? `US ${item.selectedSize}` : null },
                     { label: 'Colour', value: item.selectedColour },
                     { label: 'Shape', value: item.selectedShape ? item.selectedShape.charAt(0).toUpperCase() + item.selectedShape.slice(1) : null },
                     { label: 'Karat', value: item.karat },
@@ -268,7 +268,7 @@ export default function CartPage() {
                 </span>
               </div>
               <p className="font-inter font-light text-[11px] text-[#888888] text-right mb-6">
-                Inclusive of all taxes
+                Taxes calculated at checkout &bull; Prices in USD
               </p>
 
               {/* Checkout Button */}
@@ -283,11 +283,11 @@ export default function CartPage() {
               <div className="flex flex-col items-center justify-center space-y-2 text-[#888888] text-[11px] font-inter font-light">
                 <div className="flex items-center space-x-1.5">
                   <Truck className="w-3.5 h-3.5 stroke-[#888888]" />
-                  <span>Free delivery across India</span>
+                  <span>Complimentary insured FedEx&reg; US delivery</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 stroke-[#888888]" />
-                  <span>Secure checkout</span>
+                  <span>30-Day Free Returns &amp; Lifetime Warranty</span>
                 </div>
               </div>
             </div>

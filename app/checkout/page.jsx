@@ -1,54 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Script from "next/script";
-import { Lock, CreditCard, Landmark, Banknote, Smartphone, ShieldCheck } from "lucide-react";
+import { Lock, CreditCard, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { useCart } from "@/lib/CartContext";
 import { supabase } from "@/lib/supabase";
 import { calculateProductPrice } from "@/lib/priceUtils";
-
-const INDIAN_STATES = [
-  "Andhra Pradesh",
-  "Arunachal Pradesh",
-  "Assam",
-  "Bihar",
-  "Chhattisgarh",
-  "Goa",
-  "Gujarat",
-  "Haryana",
-  "Himachal Pradesh",
-  "Jharkhand",
-  "Karnataka",
-  "Kerala",
-  "Madhya Pradesh",
-  "Maharashtra",
-  "Manipur",
-  "Meghalaya",
-  "Mizoram",
-  "Nagaland",
-  "Odisha",
-  "Punjab",
-  "Rajasthan",
-  "Sikkim",
-  "Tamil Nadu",
-  "Telangana",
-  "Tripura",
-  "Uttar Pradesh",
-  "Uttarakhand",
-  "West Bengal",
-  "Andaman and Nicobar Islands",
-  "Chandigarh",
-  "Dadra and Nagar Haveli and Daman and Diu",
-  "Delhi",
-  "Jammu and Kashmir",
-  "Ladakh",
-  "Lakshadweep",
-  "Puducherry"
-];
+import { US_STATES } from "@/lib/constants";
 
 export default function CheckoutPage() {
   const { items, isLoaded, clearCart, buyNowItem, clearBuyNowItem } = useCart();
@@ -57,7 +19,7 @@ export default function CheckoutPage() {
   const [authLoading, setAuthLoading] = useState(true);
   const [rate999, setRate999] = useState(null);
 
-  const activeItems = buyNowItem ? [buyNowItem] : items;
+  const activeItems = useMemo(() => (buyNowItem ? [buyNowItem] : items), [buyNowItem, items]);
 
   // Form Field States
   const [formData, setFormData] = useState({
@@ -73,7 +35,6 @@ export default function CheckoutPage() {
 
   const [errors, setErrors] = useState({});
   const [deliveryPref, setDeliveryPref] = useState("standard"); // "standard" or "express"
-  const [paymentMethod, setPaymentMethod] = useState("razorpay"); // "razorpay", "cod"
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
@@ -202,7 +163,7 @@ export default function CheckoutPage() {
 
     if (appliedPromo && item.collection_ids?.includes(appliedPromo.collection_id)) {
       const discountPreTax = calculated.subtotal * (1 - appliedPromo.discount_percentage / 100);
-      const discountGst = discountPreTax * ((parseFloat(item.gst_percentage) || 3) / 100);
+      const discountGst = discountPreTax * ((parseFloat(item.gst_percentage) || 0) / 100);
       finalPriceVal = discountPreTax + discountGst;
       finalSubtotal = discountPreTax;
       finalGstAmount = discountGst;
@@ -234,13 +195,14 @@ export default function CheckoutPage() {
 
   const validateForm = () => {
     const tempErrors = {};
+    const phoneDigits = formData.phone.replace(/[^\d]/g, "");
     if (!formData.fullName.trim()) {
       tempErrors.fullName = "Full name is required";
     }
     if (!formData.phone.trim()) {
       tempErrors.phone = "Phone number is required";
-    } else if (!/^\d{10}$/.test(formData.phone.trim()) && !/^\+?\d{10,12}$/.test(formData.phone.trim())) {
-      tempErrors.phone = "Enter a valid 10-digit phone number";
+    } else if (!(phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.startsWith("1")))) {
+      tempErrors.phone = "Enter a valid 10-digit US phone number";
     }
     if (!formData.email.trim()) {
       tempErrors.email = "Email address is required";
@@ -248,18 +210,18 @@ export default function CheckoutPage() {
       tempErrors.email = "Enter a valid email address";
     }
     if (!formData.address1.trim()) {
-      tempErrors.address1 = "Address line 1 is required";
+      tempErrors.address1 = "Street address is required";
     }
     if (!formData.city.trim()) {
       tempErrors.city = "City is required";
     }
     if (!formData.state) {
-      tempErrors.state = "State selection is required";
+      tempErrors.state = "US state selection is required";
     }
     if (!formData.pinCode.trim()) {
-      tempErrors.pinCode = "PIN Code is required";
-    } else if (!/^\d{6}$/.test(formData.pinCode.trim())) {
-      tempErrors.pinCode = "PIN Code must be exactly 6 digits";
+      tempErrors.pinCode = "ZIP code is required";
+    } else if (!/^\d{5}(-\d{4})?$/.test(formData.pinCode.trim())) {
+      tempErrors.pinCode = "Enter a valid 5-digit US ZIP code (e.g. 10001)";
     }
 
     setErrors(tempErrors);
@@ -318,7 +280,7 @@ export default function CheckoutPage() {
 
         if (appliedPromo && item.collection_ids?.includes(appliedPromo.collection_id)) {
           const discountPreTax = calculated.subtotal * (1 - appliedPromo.discount_percentage / 100);
-          const discountGst = discountPreTax * ((parseFloat(item.gst_percentage) || 3) / 100);
+          const discountGst = discountPreTax * ((parseFloat(item.gst_percentage) || 0) / 100);
           finalPriceVal = discountPreTax + discountGst;
           finalSubtotal = discountPreTax;
           finalGstAmount = discountGst;
@@ -334,7 +296,7 @@ export default function CheckoutPage() {
           discount_amount: discountAmount,
           quantity: item.quantity,
           image: item.image,
-          gst_percentage: parseFloat(item.gst_percentage) || 3,
+          gst_percentage: parseFloat(item.gst_percentage) || 0,
           gst_amount: finalGstAmount,
           pre_tax_price: finalSubtotal,
           selectedSize: item.selectedSize || null,
@@ -368,160 +330,103 @@ export default function CheckoutPage() {
         pincode: formData.pinCode,
       };
 
-      let estimated_delivery_date = null;
-      try {
-        const checkRes = await fetch(`/api/check-pincode?pincode=${formData.pinCode}`);
-        const checkData = await checkRes.json();
-        if (checkData.deliverable) {
-          const d = new Date();
-          d.setDate(d.getDate() + 10);
-          estimated_delivery_date = d.toISOString().split('T')[0];
-        }
-      } catch (err) {
-        console.warn("Delivery date check failed, proceeding without it.", err);
+      const deliveryDays = deliveryPref === "express" ? 2 : 5;
+      const estimatedDateObj = new Date();
+      estimatedDateObj.setDate(estimatedDateObj.getDate() + deliveryDays);
+      const estimated_delivery_date = estimatedDateObj.toISOString().split("T")[0];
+
+      // Online USD Razorpay Checkout Flow
+      const createOrderRes = await fetch("/api/razorpay/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: finalTotal }),
+      });
+      const orderData = await createOrderRes.json();
+
+      if (!createOrderRes.ok) {
+        throw new Error(orderData.error || "Failed to create Razorpay order");
       }
 
-      if (paymentMethod === "cod") {
-        const { data: newOrder, error } = await supabase
-          .from("orders")
-          .insert([
-            {
-              order_number: orderNumber,
-              customer_id: customerId,
-              customer_name: formData.fullName,
-              customer_email: formData.email,
-              customer_phone: formData.phone,
-              items: orderItems,
-              subtotal: subtotal,
-              pre_tax_subtotal: preTaxSubtotal,
-              total_gst_amount: totalGstAmount,
-              shipping: shippingCost,
-              total: finalTotal,
-              payment_method: "cod",
-              payment_status: "cod_pending",
-              shipping_address: shippingAddress,
-              status: "placed",
-              promo_code_used: appliedPromo?.code || null,
-              total_discount_amount: totalDiscountAmount,
-              estimated_delivery_date: estimated_delivery_date,
-            },
-          ])
-          .select();
-
-        if (error) {
-          throw error;
-        }
-
-        if (!newOrder || newOrder.length === 0) {
-          throw new Error("No order data returned from Supabase");
-        }
-
-        // Send order confirmation and alert emails (fire and forget)
-        fetch("/api/send-order-emails", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderData: newOrder[0] }),
-        }).catch(err => console.error("Error triggering COD emails:", err));
-
-        // On success: clear cart and redirect
-        setIsSuccess(true);
-        if (!buyNowItem) clearCart();
-        clearBuyNowItem();
-        router.push(`/order-confirmed/${newOrder[0].id}`);
-      } else {
-        // Razorpay Flow
-        const createOrderRes = await fetch("/api/razorpay/create-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: finalTotal }),
-        });
-        const orderData = await createOrderRes.json();
-
-        if (!createOrderRes.ok) {
-          throw new Error(orderData.error || "Failed to create Razorpay order");
-        }
-
-        const options = {
-          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-          amount: finalTotal * 100,
-          currency: "USD",
-          name: "Blush & Brilliance",
-          description: "Fine Lab-Grown Diamond Jewelry",
-          order_id: orderData.orderId,
-          handler: async function (response) {
-            try {
-              const verifyRes = await fetch("/api/razorpay/verify", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: finalTotal * 100,
+        currency: "USD",
+        name: "Blush & Brilliance",
+        description: "Fine Lab-Grown Diamond Jewelry",
+        order_id: orderData.orderId,
+        handler: async function (response) {
+          try {
+            const verifyRes = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                orderData: {
+                  order_number: orderNumber,
+                  customer_id: customerId,
+                  customer_name: formData.fullName,
+                  customer_email: formData.email,
+                  customer_phone: formData.phone,
+                  items: orderItems,
+                  subtotal: subtotal,
+                  pre_tax_subtotal: preTaxSubtotal,
+                  total_gst_amount: totalGstAmount,
+                  shipping: shippingCost,
+                  total: finalTotal,
+                  payment_method: "razorpay",
+                  payment_status: "paid",
+                  shipping_address: shippingAddress,
+                  status: "placed",
                   razorpay_order_id: response.razorpay_order_id,
                   razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  orderData: {
-                    order_number: orderNumber,
-                    customer_id: customerId,
-                    customer_name: formData.fullName,
-                    customer_email: formData.email,
-                    customer_phone: formData.phone,
-                    items: orderItems,
-                    subtotal: subtotal,
-                    pre_tax_subtotal: preTaxSubtotal,
-                    total_gst_amount: totalGstAmount,
-                    shipping: shippingCost,
-                    total: finalTotal,
-                    payment_method: "razorpay",
-                    payment_status: "paid",
-                    shipping_address: shippingAddress,
-                    status: "placed",
-                    razorpay_order_id: response.razorpay_order_id,
-                    razorpay_payment_id: response.razorpay_payment_id,
-                    promo_code_used: appliedPromo?.code || null,
-                    total_discount_amount: totalDiscountAmount,
-                    estimated_delivery_date: estimated_delivery_date,
-                  },
-                }),
-              });
+                  promo_code_used: appliedPromo?.code || null,
+                  total_discount_amount: totalDiscountAmount,
+                  estimated_delivery_date: estimated_delivery_date,
+                },
+              }),
+            });
 
-              const verifyData = await verifyRes.json();
+            const verifyData = await verifyRes.json();
 
-              if (!verifyRes.ok) {
-                throw new Error(verifyData.error || "Payment verification failed");
-              }
-
-              setIsSuccess(true);
-              if (!buyNowItem) clearCart();
-              clearBuyNowItem();
-              router.push(`/order-confirmed/${verifyData.order.id}`);
-            } catch (err) {
-              console.error("Verification error:", err);
-              setSubmitError("Payment verification failed. Please contact support if amount was deducted.");
-              setIsPlacingOrder(false);
+            if (!verifyRes.ok) {
+              throw new Error(verifyData.error || "Payment verification failed");
             }
-          },
-          prefill: {
-            name: formData.fullName,
-            email: formData.email,
-            contact: formData.phone,
-          },
-          theme: {
-            color: "#3A2D27",
-          },
-          modal: {
-            ondismiss: function () {
-              setSubmitError("Payment cancelled.");
-              setIsPlacingOrder(false);
-            },
-          },
-        };
 
-        const rzp = new window.Razorpay(options);
-        rzp.on("payment.failed", function (response) {
-          console.error("Payment Failed:", response.error);
-          setSubmitError(response.error.description || "Payment failed. Please try again.");
-          setIsPlacingOrder(false);
-        });
-        rzp.open();
-      }
+            setIsSuccess(true);
+            if (!buyNowItem) clearCart();
+            clearBuyNowItem();
+            router.push(`/order-confirmed/${verifyData.order.id}`);
+          } catch (err) {
+            console.error("Verification error:", err);
+            setSubmitError("Payment verification failed. Please contact support if amount was deducted.");
+            setIsPlacingOrder(false);
+          }
+        },
+        prefill: {
+          name: formData.fullName,
+          email: formData.email,
+          contact: formData.phone,
+        },
+        theme: {
+          color: "#3A2D27",
+        },
+        modal: {
+          ondismiss: function () {
+            setSubmitError("Payment cancelled.");
+            setIsPlacingOrder(false);
+          },
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function (response) {
+        console.error("Payment Failed:", response.error);
+        setSubmitError(response.error.description || "Payment failed. Please try again.");
+        setIsPlacingOrder(false);
+      });
+      rzp.open();
     } catch (err) {
       console.error("Error creating order:", err);
       setSubmitError(err.message || "Something went wrong. Please try again.");
@@ -552,7 +457,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const shippingCost = deliveryPref === "express" ? 199 : 0;
+  const shippingCost = deliveryPref === "express" ? 25 : 0;
   const finalTotal = subtotal + shippingCost;
 
   return (
@@ -616,13 +521,13 @@ export default function CheckoutPage() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="Enter 10-digit mobile number"
+                    placeholder="(555) 234-5678"
                     className={`w-full h-12 border ${
                       errors.phone ? "border-[#E53E3E]" : "border-[#E0E0E0]"
                     } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                   />
                   <p className="mt-1 font-inter font-light text-[12px] text-[#888888]">
-                    For delivery updates
+                    For FedEx&reg; signature &amp; delivery updates
                   </p>
                   {errors.phone && (
                     <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.phone}</p>
@@ -654,20 +559,20 @@ export default function CheckoutPage() {
             {/* Section 2: Delivery Address */}
             <div>
               <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
-                DELIVERY ADDRESS
+                US SHIPPING ADDRESS
               </h2>
               <div className="space-y-6">
                 {/* Address Line 1 */}
                 <div>
                   <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
-                    Address Line 1 <span className="text-[#E53E3E]">*</span>
+                    Street Address <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
                     type="text"
                     name="address1"
                     value={formData.address1}
                     onChange={handleInputChange}
-                    placeholder="House / Flat / Building"
+                    placeholder="580 Fifth Avenue"
                     className={`w-full h-12 border ${
                       errors.address1 ? "border-[#E53E3E]" : "border-[#E0E0E0]"
                     } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
@@ -680,19 +585,19 @@ export default function CheckoutPage() {
                 {/* Address Line 2 */}
                 <div>
                   <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
-                    Address Line 2 (Optional)
+                    Apt, Suite, Unit (Optional)
                   </label>
                   <input
                     type="text"
                     name="address2"
                     value={formData.address2}
                     onChange={handleInputChange}
-                    placeholder="Street / Area / Locality"
+                    placeholder="Apt 4B, Suite 210"
                     className="w-full h-12 border border-[#E0E0E0] rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all"
                   />
                 </div>
 
-                {/* City, State, PIN Code Grid */}
+                {/* City, State, ZIP Code Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* City */}
                   <div>
@@ -704,7 +609,7 @@ export default function CheckoutPage() {
                       name="city"
                       value={formData.city}
                       onChange={handleInputChange}
-                      placeholder="City"
+                      placeholder="New York"
                       className={`w-full h-12 border ${
                         errors.city ? "border-[#E53E3E]" : "border-[#E0E0E0]"
                       } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
@@ -717,7 +622,7 @@ export default function CheckoutPage() {
                   {/* State */}
                   <div>
                     <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
-                      State <span className="text-[#E53E3E]">*</span>
+                      US State <span className="text-[#E53E3E]">*</span>
                     </label>
                     <div className="relative">
                       <select
@@ -728,8 +633,8 @@ export default function CheckoutPage() {
                           errors.state ? "border-[#E53E3E]" : "border-[#E0E0E0]"
                         } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] bg-white transition-all appearance-none`}
                       >
-                        <option value="">Select State</option>
-                        {INDIAN_STATES.map((st) => (
+                        <option value="">Select US State</option>
+                        {US_STATES.map((st) => (
                           <option key={st} value={st}>
                             {st}
                           </option>
@@ -746,18 +651,18 @@ export default function CheckoutPage() {
                     )}
                   </div>
 
-                  {/* PIN Code */}
+                  {/* ZIP Code */}
                   <div>
                     <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
-                      PIN Code <span className="text-[#E53E3E]">*</span>
+                      ZIP Code <span className="text-[#E53E3E]">*</span>
                     </label>
                     <input
                       type="text"
                       name="pinCode"
                       value={formData.pinCode}
                       onChange={handleInputChange}
-                      maxLength={6}
-                      placeholder="6 digits"
+                      maxLength={10}
+                      placeholder="10001"
                       className={`w-full h-12 border ${
                         errors.pinCode ? "border-[#E53E3E]" : "border-[#E0E0E0]"
                       } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
@@ -773,7 +678,7 @@ export default function CheckoutPage() {
             {/* Section 3: Delivery Preference */}
             <div>
               <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
-                DELIVERY PREFERENCE
+                INSURED FEDEX&reg; US SHIPPING
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Standard Delivery */}
@@ -787,10 +692,10 @@ export default function CheckoutPage() {
                 >
                   <div>
                     <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mb-1">
-                      Standard Delivery
+                      FedEx&reg; Insured Standard
                     </span>
                     <span className="block font-inter font-light text-[13px] text-[#888888]">
-                      5–7 business days
+                      4–6 business days &bull; Signature Required
                     </span>
                   </div>
                   <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mt-4">
@@ -809,10 +714,10 @@ export default function CheckoutPage() {
                 >
                   <div>
                     <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mb-1">
-                      Express Delivery
+                      FedEx&reg; Overnight Express Insured
                     </span>
                     <span className="block font-inter font-light text-[13px] text-[#888888]">
-                      2–3 business days
+                      1–2 business days &bull; Priority Signature
                     </span>
                   </div>
                   <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mt-4">
@@ -827,48 +732,29 @@ export default function CheckoutPage() {
               <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
                 PAYMENT METHOD
               </h2>
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                {/* Pay Online */}
-                <div
-                  onClick={() => setPaymentMethod("razorpay")}
-                  className={`cursor-pointer rounded-lg p-4 transition-all duration-300 flex flex-col items-center justify-center text-center ${
-                    paymentMethod === "razorpay"
-                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
-                  }`}
-                >
-                  <CreditCard className="w-6 h-6 text-[#3A2D27] mb-2 stroke-[1.5]" />
-                  <span className="block font-inter font-medium text-[13px] text-[#3A2D27]">
-                    Pay Online
-                  </span>
-                  <span className="block font-inter font-light text-[11px] text-[#888888]">
-                    UPI, Cards, Net Banking
-                  </span>
+              <div className="rounded-lg border-2 border-[#3A2D27] bg-[#F5EFEB] p-5 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center border border-[#E8DFD8] shrink-0">
+                    <CreditCard className="w-5 h-5 text-[#3A2D27] stroke-[1.5]" />
+                  </div>
+                  <div>
+                    <span className="block font-inter font-medium text-[14px] text-[#3A2D27]">
+                      Credit / Debit Card &amp; Digital Wallets (USD)
+                    </span>
+                    <span className="block font-inter font-light text-[12px] text-[#3A2D27]/70 mt-0.5">
+                      Visa, Mastercard, American Express, Discover &bull; Encrypted Checkout
+                    </span>
+                  </div>
                 </div>
-
-                {/* Cash on Delivery */}
-                <div
-                  onClick={() => setPaymentMethod("cod")}
-                  className={`cursor-pointer rounded-lg p-4 transition-all duration-300 flex flex-col items-center justify-center text-center ${
-                    paymentMethod === "cod"
-                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
-                  }`}
-                >
-                  <Banknote className="w-6 h-6 text-[#3A2D27] mb-2 stroke-[1.5]" />
-                  <span className="block font-inter font-medium text-[13px] text-[#3A2D27]">
-                    Cash on Delivery
-                  </span>
-                  <span className="block font-inter font-light text-[11px] text-[#888888]">
-                    Pay at your doorstep
-                  </span>
-                </div>
+                <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-white border border-[#CFA886]/50 text-[10px] font-inter font-semibold uppercase tracking-[1.5px] text-[#3A2D27]">
+                  Secured
+                </span>
               </div>
 
               {/* Secure Payments Lock Note */}
               <div className="flex items-center space-x-2 text-[#888888] font-inter font-light text-[12px] mt-4">
                 <Lock className="w-3.5 h-3.5" />
-                <span>Secure payments powered by Razorpay</span>
+                <span>256-bit SSL encrypted USD checkout &bull; Cash on Delivery is not available</span>
               </div>
             </div>
 
@@ -1043,7 +929,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 <p className="font-light text-[12px] text-[#888888] text-right mt-1">
-                  Inclusive of all taxes
+                  All prices in USD &bull; Signature required on delivery
                 </p>
               </div>
             </div>
