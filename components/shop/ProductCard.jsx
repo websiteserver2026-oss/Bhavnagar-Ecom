@@ -40,11 +40,18 @@ export default function ProductCard({ product, rate_999 }) {
     if (Array.isArray(product.colour_variants) && product.colour_variants.length > 0) {
       return product.colour_variants
         .filter((v) => v?.colour)
-        .map((v) => ({
-          name: v.colour,
-          hex: resolveSwatchHex(v.colour, v.swatch_hex),
-          image: Array.isArray(v.images) && v.images.find(Boolean) ? v.images.find(Boolean) : null,
-        }));
+        .map((v) => {
+          const directImg = Array.isArray(v.images) ? v.images.find((u) => u && u.trim() !== "") : null;
+          const shapeImg =
+            !directImg && Array.isArray(v.shapes)
+              ? v.shapes.flatMap((s) => s?.images || []).find((u) => u && u.trim() !== "")
+              : null;
+          return {
+            name: v.colour,
+            hex: resolveSwatchHex(v.colour, v.swatch_hex),
+            image: directImg || shapeImg || null,
+          };
+        });
     }
 
     if (Array.isArray(product.colour_options) && product.colour_options.length > 0) {

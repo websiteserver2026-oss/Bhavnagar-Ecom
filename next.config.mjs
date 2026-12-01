@@ -6,6 +6,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'source.unsplash.com' },
       { protocol: 'https', hostname: 'plus.unsplash.com' },
       { protocol: 'https', hostname: 'vlfxeyrhbsftlxczlgrs.supabase.co' },
+      { protocol: 'https', hostname: 'vwnboqjddkaenolrjkwj.supabase.co' },
     ]
   }
 };
