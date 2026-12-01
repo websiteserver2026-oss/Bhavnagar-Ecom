@@ -146,12 +146,12 @@ function LoginForm() {
   };
 
   return (
-    <div className="max-w-md w-full bg-[#FFFFFF] p-8 sm:p-10 border border-[#2E3135]/10 shadow-sm rounded-none">
+    <div className="max-w-md w-full bg-[#FDFCFB] p-8 sm:p-10 border border-[#3A2D27]/10 shadow-sm rounded-none">
       <div className="text-center mb-8">
-        <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#2E3135] uppercase mb-2">
-          IRATVA
+        <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#3A2D27] uppercase mb-2">
+          Blush & Brilliance
         </h1>
-        <p className="font-inter text-sm text-[#2E3135]/70">
+        <p className="font-inter text-sm text-[#3A2D27]/70">
           {showReset ? "Reset your password" : "Sign in to your account"}
         </p>
       </div>
@@ -162,7 +162,7 @@ function LoginForm() {
             <div>
               <label 
                 htmlFor="resetEmail" 
-                className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+                className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
               >
                 Email
               </label>
@@ -173,7 +173,7 @@ function LoginForm() {
                 required
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+                className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
                 placeholder="you@example.com"
               />
             </div>
@@ -182,7 +182,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={resetLoading}
-                className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CDB38B] transition-colors duration-300 disabled:opacity-50"
+                className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CFA886] transition-colors duration-300 disabled:opacity-50"
               >
                 {resetLoading ? "SENDING..." : "SEND RESET LINK"}
               </button>
@@ -209,7 +209,7 @@ function LoginForm() {
                 setResetMsg("");
                 setResetEmail("");
               }}
-              className="font-inter text-[11px] text-[#2E3135]/60 hover:text-[#CDB38B] underline transition-colors"
+              className="font-inter text-[11px] text-[#3A2D27]/60 hover:text-[#CFA886] underline transition-colors"
             >
               Back to Sign In
             </button>
@@ -221,7 +221,7 @@ function LoginForm() {
         <div>
           <label 
             htmlFor="email" 
-            className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+            className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
           >
             Email
           </label>
@@ -232,7 +232,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+            className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
             placeholder="you@example.com"
           />
         </div>
@@ -240,7 +240,7 @@ function LoginForm() {
         <div>
           <label 
             htmlFor="password" 
-            className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+            className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
           >
             Password
           </label>
@@ -251,7 +251,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+            className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
             placeholder="••••••••"
           />
         </div>
@@ -260,7 +260,7 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CDB38B] transition-colors duration-300 disabled:opacity-50"
+            className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CFA886] transition-colors duration-300 disabled:opacity-50"
           >
             {loading ? "SIGNING IN..." : "SIGN IN"}
           </button>
@@ -278,7 +278,7 @@ function LoginForm() {
               type="button"
               onClick={handleResendConfirmation}
               disabled={resendLoading}
-              className="text-[#2E3135] font-inter font-medium text-[12px] uppercase tracking-wider underline hover:text-[#CDB38B] transition-colors disabled:opacity-50"
+              className="text-[#3A2D27] font-inter font-medium text-[12px] uppercase tracking-wider underline hover:text-[#CFA886] transition-colors disabled:opacity-50"
             >
               {resendLoading ? "Sending..." : "Resend confirmation email"}
             </button>
@@ -296,19 +296,19 @@ function LoginForm() {
         <button
           type="button"
           onClick={() => setShowReset(true)}
-          className="font-inter text-[11px] text-[#2E3135]/60 hover:text-[#CDB38B] underline transition-colors"
+          className="font-inter text-[11px] text-[#3A2D27]/60 hover:text-[#CFA886] underline transition-colors"
         >
           Forgot Password?
         </button>
       </div>
 
-      <div className="my-6 text-center text-xs font-inter text-[#2E3135]/50 uppercase tracking-widest">— or —</div>
+      <div className="my-6 text-center text-xs font-inter text-[#3A2D27]/50 uppercase tracking-widest">— or —</div>
 
       <button
         type="button"
         disabled={googleLoading || loading}
         onClick={handleGoogleSignIn}
-        className="w-full bg-[#FFFFFF] text-[#2E3135] border border-[#2E3135] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#F3F1EC] transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-2 rounded-none"
+        className="w-full bg-[#FDFCFB] text-[#3A2D27] border border-[#3A2D27] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#F5EFEB] transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-2 rounded-none"
       >
         {googleLoading ? (
           "Redirecting..."
@@ -325,12 +325,12 @@ function LoginForm() {
         )}
       </button>
 
-      <div className="mt-8 pt-6 border-t border-[#F3F1EC] text-center space-y-4">
-        <p className="font-inter text-xs text-[#2E3135]/70">
+      <div className="mt-8 pt-6 border-t border-[#F5EFEB] text-center space-y-4">
+        <p className="font-inter text-xs text-[#3A2D27]/70">
           Don&apos;t have an account?{" "}
           <Link 
             href={redirect !== "/account" ? `/account/register?redirect=${encodeURIComponent(redirect)}` : "/account/register"} 
-            className="font-medium text-[#2E3135] hover:text-[#CDB38B] underline transition-colors"
+            className="font-medium text-[#3A2D27] hover:text-[#CFA886] underline transition-colors"
           >
             Create one
           </Link>
@@ -338,7 +338,7 @@ function LoginForm() {
         <p className="font-inter text-xs">
           <Link 
             href="/shop" 
-            className="font-medium text-[#2E3135]/50 hover:text-[#CDB38B] transition-colors uppercase tracking-wider text-[10px]"
+            className="font-medium text-[#3A2D27]/50 hover:text-[#CFA886] transition-colors uppercase tracking-wider text-[10px]"
           >
             Continue as Guest
           </Link>
@@ -352,12 +352,12 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F1EC]">
+    <div className="min-h-screen flex flex-col bg-[#F5EFEB]">
       <Navbar />
       
       <main className="flex-grow flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
         <Suspense fallback={
-          <div className="text-[#2E3135] font-inter text-sm tracking-wider uppercase animate-pulse">
+          <div className="text-[#3A2D27] font-inter text-sm tracking-wider uppercase animate-pulse">
             Loading...
           </div>
         }>

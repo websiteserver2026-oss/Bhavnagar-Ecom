@@ -5,8 +5,8 @@ import Link from "next/link";
 // .
 
 export const metadata = {
-  title: "Stories & Insights | IRATVA",
-  description: "Jewellery care, diamond education, and style inspiration. Learn how to care for your pieces, understand the 4Cs, and get style inspiration.",
+  title: "Stories & Insights | Blush & Brilliance",
+  description: "Jewelry care, diamond education, and style inspiration. Learn how to care for your pieces, understand the 4Cs, and get style inspiration.",
 };
 
 const articles = [
@@ -21,7 +21,7 @@ const articles = [
   {
     id: 2,
     category: "JEWELLERY CARE",
-    title: "How to Keep Your Gold Jewellery Shining Every Day",
+    title: "How to Keep Your Gold Jewelry Shining Every Day",
     excerpt: "Simple habits that protect your pieces and maintain their brilliance for years to come.",
     date: "June 10, 2026",
     image: "https://labs.google/fx/api/og-image/shared/1adedbf0-21b7-426e-b840-2623822ae3f6"
@@ -45,15 +45,15 @@ const articles = [
   {
     id: 5,
     category: "BEHIND THE SCENES",
-    title: "How Every IRATVA Piece Is Made",
-    excerpt: "From raw lab-grown diamond to finished jewellery — a look at our crafting process and quality standards.",
+    title: "How Every Blush & Brilliance Piece Is Made",
+    excerpt: "From raw lab-grown diamond to finished jewelry — a look at our crafting process and quality standards.",
     date: "May 20, 2026",
     image: "https://labs.google/fx/api/og-image/shared/2b2b474c-4608-46ba-9fd5-bbf092cb9409"
   },
   {
     id: 6,
     category: "GIFT GUIDE",
-    title: "Gifting Fine Jewellery: A Complete Guide for Every Occasion",
+    title: "Gifting Fine Jewelry: A Complete Guide for Every Occasion",
     excerpt: "Anniversaries, birthdays, milestones — find the right piece for every moment that matters.",
     date: "May 12, 2026",
     image: "https://labs.google/fx/api/og-image/shared/f6ebf556-93c6-4128-a9d9-af09a4254be6"
@@ -62,18 +62,18 @@ const articles = [
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
       <Navbar />
 
       <main className="flex-grow">
         {/* PAGE HERO */}
-        <section className="bg-[#F3F1EC] py-20 text-center px-4" id="blog-hero">
+        <section className="bg-[#F5EFEB] py-20 text-center px-4" id="blog-hero">
           <div className="max-w-4xl mx-auto">
-            <h1 className="font-cormorant text-[52px] font-normal text-[#2E3135] leading-tight">
+            <h1 className="font-cormorant text-[52px] font-normal text-[#3A2D27] leading-tight">
               Stories & Insights
             </h1>
             <p className="font-inter text-[16px] text-[#888] mt-3 font-normal">
-              Jewellery care, diamond education, and style inspiration.
+              Jewelry care, diamond education, and style inspiration.
             </p>
           </div>
         </section>
@@ -100,12 +100,12 @@ export default function BlogPage() {
                   {/* Content wrapper */}
                   <div className="flex flex-col flex-grow mt-6">
                     {/* Category tag */}
-                    <span className="font-inter font-medium text-[10px] uppercase tracking-[1.5px] text-[#CDB38B]">
+                    <span className="font-inter font-medium text-[10px] uppercase tracking-[1.5px] text-[#CFA886]">
                       {article.category}
                     </span>
 
                     {/* Article title */}
-                    <h2 className="font-cormorant text-[22px] font-normal text-[#2E3135] mt-3 line-clamp-2 leading-snug">
+                    <h2 className="font-cormorant text-[22px] font-normal text-[#3A2D27] mt-3 line-clamp-2 leading-snug">
                       {article.title}
                     </h2>
 

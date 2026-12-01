@@ -167,16 +167,16 @@ export default function AdminOrdersPage() {
       itemsList = "Items: No items";
     }
       
-    const message = `Hello ${order.customer_name || 'Customer'}, thank you for your order from IRATVA! 🎉
+    const message = `Hello ${order.customer_name || 'Customer'}, thank you for your order from Blush & Brilliance! 🎉
 
 Order Number: ${order.order_number}
 
 ${itemsList}
 
-Total: ₹${Number(order.total).toLocaleString("en-IN")}
+Total: $${Number(order.total).toLocaleString("en-US")}
 Payment: ${order.payment_status || order.payment_method || 'Pending'}
 
-We're preparing your order with care. Thank you for choosing IRATVA!`;
+We're preparing your order with care. Thank you for choosing Blush & Brilliance!`;
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   };
@@ -184,9 +184,9 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="pb-5 border-b border-[#2E3135]/10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div className="pb-5 border-b border-[#3A2D27]/10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
             Orders
             <span className="font-inter text-[13px] text-[#888888] block mt-1 font-light normal-case">
               Track customer transactions and order statuses.
@@ -194,29 +194,29 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
           </h1>
         </div>
         {!loading && orders.length > 0 && (
-          <div className="font-inter text-[13px] text-[#2E3135]/80 bg-[#F3F1EC] px-4 py-2 border border-[#2E3135]/5 font-medium tracking-wide">
+          <div className="font-inter text-[13px] text-[#3A2D27]/80 bg-[#F5EFEB] px-4 py-2 border border-[#3A2D27]/5 font-medium tracking-wide">
             {orders.length} orders total
           </div>
         )}
       </div>
 
       {/* Content Area */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 overflow-hidden">
         {loading ? (
           /* Loading Skeleton */
           <div className="p-8 space-y-4">
             <div className="flex space-x-4 border-b border-gray-100 pb-4">
               {Array.from({ length: 7 }).map((_, i) => (
-                <div key={i} className="h-4 bg-[#F3F1EC] rounded w-full animate-pulse"></div>
+                <div key={i} className="h-4 bg-[#F5EFEB] rounded w-full animate-pulse"></div>
               ))}
             </div>
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex space-x-4 pt-2">
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
               </div>
             ))}
           </div>
@@ -225,33 +225,33 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Order #</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Customer</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Date</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-right">Total</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Payment</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Status</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Actions</th>
+                <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Order #</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Customer</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Date</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-right">Total</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Payment</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Status</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+              <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                 {orders.map((order) => {
                   const isExpanded = expandedOrderIds.has(order.id);
                   const items = Array.isArray(order.items) ? order.items : [];
                   return (
                     <React.Fragment key={order.id}>
-                      <tr className="hover:bg-[#F3F1EC]/20 transition-colors">
+                      <tr className="hover:bg-[#F5EFEB]/20 transition-colors">
                         <td className="p-5 font-medium tracking-wide">
                           <button
                             onClick={() => toggleOrderExpand(order.id)}
                             className="flex items-center gap-2 text-left focus:outline-none group"
                           >
-                            <span className="font-mono text-[12px] group-hover:text-[#CDB38B] transition-colors">{order.order_number}</span>
+                            <span className="font-mono text-[12px] group-hover:text-[#CFA886] transition-colors">{order.order_number}</span>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-[#CDB38B]" />
+                              <ChevronUp className="w-4 h-4 text-[#CFA886]" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-[#888] group-hover:text-[#CDB38B]" />
+                              <ChevronDown className="w-4 h-4 text-[#888] group-hover:text-[#CFA886]" />
                             )}
                           </button>
                           <span className="block font-mono text-[9px] text-gray-400 mt-0.5">{order.id}</span>
@@ -262,14 +262,14 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                           {order.customer_phone && <div className="text-[10px] text-gray-400 mt-0.5">{order.customer_phone}</div>}
                         </td>
                         <td className="p-5 text-gray-500">
-                          {new Date(order.created_at).toLocaleDateString("en-IN", {
-                            day: "numeric",
+                          {new Date(order.created_at).toLocaleDateString("en-US", {
                             month: "short",
+                            day: "numeric",
                             year: "numeric",
                           })}
                         </td>
                         <td className="p-5 text-right font-medium text-[14px]">
-                          ₹{Number(order.total).toLocaleString("en-IN")}
+                          ${Number(order.total).toLocaleString("en-US")}
                         </td>
                         <td className="p-5 text-center">
                           <span className="font-medium">{getPaymentMethodLabel(order.payment_method)}</span>
@@ -285,7 +285,7 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                             <select
                               value={order.status || "placed"}
                               onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                              className="bg-white border border-[#E0E0E0] rounded px-2.5 py-1.5 font-inter text-[12px] text-[#2E3135] focus:outline-none focus:border-[#2E3135] cursor-pointer w-[110px]"
+                              className="bg-white border border-[#E0E0E0] rounded px-2.5 py-1.5 font-inter text-[12px] text-[#3A2D27] focus:outline-none focus:border-[#3A2D27] cursor-pointer w-[110px]"
                             >
                               <option value="placed">Placed</option>
                               <option value="confirmed">Confirmed</option>
@@ -313,13 +313,13 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                       {/* Expanded Items Row */}
                       {isExpanded && (
                         <tr>
-                          <td colSpan="7" className="p-0 border-b border-[#2E3135]/10 bg-[#FAFAFA]">
+                          <td colSpan="7" className="p-0 border-b border-[#3A2D27]/10 bg-[#FAFAFA]">
                             <div className="p-6">
                               <div className="flex justify-between items-center mb-4">
                                 <h4 className="font-inter font-medium text-[11px] tracking-[1.5px] text-[#888] uppercase">Order Items</h4>
                                 {order.estimated_delivery_date && (
                                   <span className="font-inter font-medium text-[12px] text-[#166534]">
-                                    Estimated Delivery: {new Date(order.estimated_delivery_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                                    Estimated Delivery: {new Date(order.estimated_delivery_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                                   </span>
                                 )}
                               </div>
@@ -342,15 +342,15 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                                   return (
                                     <div key={idx} className="flex gap-4 items-start bg-white p-4 border border-[#E0E0E0] rounded-md shadow-sm">
                                       {item.image && (
-                                        <div className="w-16 h-16 flex-shrink-0 bg-[#F3F1EC] rounded overflow-hidden border border-[#E5E5E5]">
+                                        <div className="w-16 h-16 flex-shrink-0 bg-[#F5EFEB] rounded overflow-hidden border border-[#E5E5E5]">
                                           <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                                         </div>
                                       )}
                                       <div className="flex-grow">
                                         <div className="flex justify-between items-start">
-                                          <h5 className="font-inter font-medium text-[14px] text-[#2E3135]">{item.name}</h5>
-                                          <span className="font-inter font-medium text-[14px] text-[#2E3135]">
-                                            {item.quantity} x ₹{Number(item.price).toLocaleString("en-IN")}
+                                          <h5 className="font-inter font-medium text-[14px] text-[#3A2D27]">{item.name}</h5>
+                                          <span className="font-inter font-medium text-[14px] text-[#3A2D27]">
+                                            {item.quantity} x ${Number(item.price).toLocaleString("en-US")}
                                           </span>
                                         </div>
                                         
@@ -358,19 +358,19 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                                           <div className="mt-2">
                                             <button
                                               onClick={() => toggleOrderItemExpand(itemKey)}
-                                              className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#2E3135] hover:text-[#CDB38B] transition-colors py-1 focus:outline-none"
+                                              className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#3A2D27] hover:text-[#CFA886] transition-colors py-1 focus:outline-none"
                                             >
                                               <span>View Details</span>
                                               <ChevronDown 
-                                                className={`w-3.5 h-3.5 text-[#CDB38B] transition-transform duration-200 ${isItemExpanded ? 'rotate-180' : ''}`} 
+                                                className={`w-3.5 h-3.5 text-[#CFA886] transition-transform duration-200 ${isItemExpanded ? 'rotate-180' : ''}`} 
                                               />
                                             </button>
                                             
                                             {isItemExpanded && (
-                                              <div className="mt-2 text-[12px] font-inter text-[#888888] space-y-1 border-l-2 border-[#F3F1EC] pl-3">
+                                              <div className="mt-2 text-[12px] font-inter text-[#888888] space-y-1 border-l-2 border-[#F5EFEB] pl-3">
                                                 {specs.map((spec, specIdx) => (
                                                   <div key={specIdx} className="flex">
-                                                    <span className="w-20 font-medium text-[#2E3135]">{spec.label}:</span>
+                                                    <span className="w-20 font-medium text-[#3A2D27]">{spec.label}:</span>
                                                     <span>{spec.value}</span>
                                                   </div>
                                                 ))}
@@ -407,7 +407,7 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
         ) : (
           /* Empty State */
           <div className="flex flex-col items-center justify-center py-24 text-center px-6">
-            <div className="w-16 h-16 rounded-full bg-[#F3F1EC] flex items-center justify-center mb-6 text-[#CDB38B]">
+            <div className="w-16 h-16 rounded-full bg-[#F5EFEB] flex items-center justify-center mb-6 text-[#CFA886]">
               <svg
                 className="w-7 h-7 stroke-[1.5]"
                 fill="none"
@@ -421,7 +421,7 @@ We're preparing your order with care. Thank you for choosing IRATVA!`;
                 />
               </svg>
             </div>
-            <h3 className="font-serif font-normal text-[24px] text-[#2E3135] mb-3 uppercase">
+            <h3 className="font-serif font-normal text-[24px] text-[#3A2D27] mb-3 uppercase">
               No Orders Found
             </h3>
             <p className="font-inter font-light text-[14px] text-[#888888] max-w-[420px] leading-relaxed">

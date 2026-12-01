@@ -126,17 +126,17 @@ export default function ShopCarousel({ title, subtitle, items, filterKey, direct
   const itemWidthPercent = 100 / (Math.floor(visibleItems) === 1 ? 1 : visibleItems);
 
   return (
-    <section className="w-full bg-[#FFFFFF] pt-10 pb-16 px-6 sm:px-8 lg:px-12 md:pt-12 md:pb-20 border-t border-[#F3F1EC]">
+    <section className="w-full bg-[#FDFCFB] pt-10 pb-16 px-6 sm:px-8 lg:px-12 md:pt-12 md:pb-20 border-t border-[#F5EFEB]">
       <div className="max-w-[1600px] mx-auto">
         
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
           {subtitle && (
-            <span className="font-inter font-medium text-[11px] tracking-[2.5px] uppercase text-[#CDB38B] mb-3">
+            <span className="font-inter font-medium text-[11px] tracking-[2.5px] uppercase text-[#CFA886] mb-3">
               {subtitle}
             </span>
           )}
-          <h2 className="font-cormorant font-normal text-[32px] sm:text-[38px] text-[#2E3135] tracking-wide leading-tight">
+          <h2 className="font-cormorant font-normal text-[32px] sm:text-[38px] text-[#3A2D27] tracking-wide leading-tight">
             {title}
           </h2>
         </div>
@@ -147,7 +147,7 @@ export default function ShopCarousel({ title, subtitle, items, filterKey, direct
           {/* Desktop Left Arrow */}
           <button
             onClick={handlePrev}
-            className="hidden lg:flex absolute -left-10 xl:-left-12 top-0 bottom-[40px] z-10 items-center justify-center text-[#2E3135] hover:text-[#CDB38B] transition-colors cursor-pointer opacity-70 hover:opacity-100"
+            className="hidden lg:flex absolute -left-10 xl:-left-12 top-0 bottom-[40px] z-10 items-center justify-center text-[#3A2D27] hover:text-[#CFA886] transition-colors cursor-pointer opacity-70 hover:opacity-100"
             aria-label="Previous items"
           >
             <ChevronLeft className="w-9 h-9" strokeWidth={1.2} />
@@ -175,7 +175,7 @@ export default function ShopCarousel({ title, subtitle, items, filterKey, direct
                   style={{ width: `${itemWidthPercent}%` }}
                 >
                   <Link href={directLink ? `/shop/${item.slug}` : `/shop?${filterKey}=${item.slug}`} className="group block h-full">
-                    <div className="aspect-square w-full overflow-hidden bg-[#F9F8F6] mb-5">
+                    <div className="aspect-square w-full overflow-hidden bg-[#F5EFEB] mb-5">
                       <img 
                         src={item.image} 
                         alt={item.name} 
@@ -184,7 +184,7 @@ export default function ShopCarousel({ title, subtitle, items, filterKey, direct
                       />
                     </div>
                     <div className="text-center">
-                      <h3 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] group-hover:text-[#CDB38B] transition-colors">
+                      <h3 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] group-hover:text-[#CFA886] transition-colors">
                         {item.name}
                       </h3>
                     </div>
@@ -197,7 +197,7 @@ export default function ShopCarousel({ title, subtitle, items, filterKey, direct
           {/* Desktop Right Arrow */}
           <button
             onClick={handleNext}
-            className="hidden lg:flex absolute -right-10 xl:-right-12 top-0 bottom-[40px] z-10 items-center justify-center text-[#2E3135] hover:text-[#CDB38B] transition-colors cursor-pointer opacity-70 hover:opacity-100"
+            className="hidden lg:flex absolute -right-10 xl:-right-12 top-0 bottom-[40px] z-10 items-center justify-center text-[#3A2D27] hover:text-[#CFA886] transition-colors cursor-pointer opacity-70 hover:opacity-100"
             aria-label="Next items"
           >
             <ChevronRight className="w-9 h-9" strokeWidth={1.2} />

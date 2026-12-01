@@ -4,12 +4,13 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #FFFFFF;
-  --color-accent: #CDB38B;
-  --color-text: #2E3135;
-  --color-bg-secondary: #F3F1EC;
-  --background: #FFFFFF;
-  --foreground: #2E3135;
+  --color-primary: #FDFCFB;
+  --color-blush: #E8DFD8;
+  --color-accent: #CFA886;
+  --color-text: #3A2D27;
+  --color-bg-secondary: #F5EFEB;
+  --background: #FDFCFB;
+  --foreground: #3A2D27;
 }
 
 * {
@@ -20,8 +21,8 @@
 
 body {
   font-family: var(--font-inter), sans-serif;
-  background-color: #FFFFFF;
-  color: #2E3135;
+  background-color: #FDFCFB;
+  color: #3A2D27;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -46,15 +47,15 @@ h1, h2, h3, h4, h5, h6 {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(46, 49, 53, 0.15);
+  background: rgba(58, 45, 39, 0.18);
   border-radius: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(205, 179, 139, 0.6);
+  background: rgba(207, 168, 134, 0.75);
 }
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(46, 49, 53, 0.15) transparent;
+  scrollbar-color: rgba(58, 45, 39, 0.18) transparent;
 }
 
 

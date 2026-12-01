@@ -128,7 +128,7 @@ export default function CheckoutPage() {
   }, [mounted, router]);
 
   const formatPrice = (amount) => {
-    return "₹" + Number(amount).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    return "$" + Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 });
   };
 
   const handleApplyPromo = async () => {
@@ -305,7 +305,7 @@ export default function CheckoutPage() {
 
       const year = new Date().getFullYear();
       const datePart = String(Date.now()).slice(-6);
-      const orderNumber = `IRATVA-${year}-${datePart}`;
+      const orderNumber = `BLUSH-${year}-${datePart}`;
 
       const orderItems = activeItems.map((item) => {
         const calculated = calculateProductPrice(item, freshRate);
@@ -358,7 +358,7 @@ export default function CheckoutPage() {
       const preTaxSubtotal = orderItems.reduce((sum, item) => sum + (item.pre_tax_price * item.quantity), 0);
       const totalGstAmount = orderItems.reduce((sum, item) => sum + (item.gst_amount * item.quantity), 0);
       const totalDiscountAmount = orderItems.reduce((sum, item) => sum + (item.discount_amount || 0) * item.quantity, 0);
-      const shippingCost = deliveryPref === "express" ? 199 : 0;
+      const shippingCost = deliveryPref === "express" ? 25 : 0;
       const finalTotal = subtotal + shippingCost;
 
       const shippingAddress = {
@@ -444,9 +444,9 @@ export default function CheckoutPage() {
         const options = {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
           amount: finalTotal * 100,
-          currency: "INR",
-          name: "IRATVA",
-          description: "Jewelry Purchase",
+          currency: "USD",
+          name: "Blush & Brilliance",
+          description: "Fine Lab-Grown Diamond Jewelry",
           order_id: orderData.orderId,
           handler: async function (response) {
             try {
@@ -504,7 +504,7 @@ export default function CheckoutPage() {
             contact: formData.phone,
           },
           theme: {
-            color: "#2E3135",
+            color: "#3A2D27",
           },
           modal: {
             ondismiss: function () {
@@ -539,11 +539,11 @@ export default function CheckoutPage() {
   // Prevent hydration mismatch or premature display while redirecting empty cart or verifying auth
   if (!mounted || !isLoaded || authLoading || (activeItems.length === 0 && !isSuccess)) {
     return (
-      <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+      <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
         <Navbar />
         <main className="flex-grow py-16 px-4 max-w-[1600px] mx-auto w-full flex flex-col items-center justify-center">
           <div className="flex flex-col items-center space-y-4">
-            <div className="w-8 h-8 rounded-full border-2 border-t-[#CDB38B] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+            <div className="w-8 h-8 rounded-full border-2 border-t-[#CFA886] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
             <p className="text-[14px] font-inter font-light text-[#888888] tracking-wider uppercase">Loading Checkout...</p>
           </div>
         </main>
@@ -556,21 +556,21 @@ export default function CheckoutPage() {
   const finalTotal = subtotal + shippingCost;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <Navbar />
 
       <main className="flex-grow py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full">
         {/* Page Title & Breadcrumbs */}
         <div className="mb-10">
-          <h1 className="font-cormorant font-normal text-[40px] text-[#2E3135] leading-tight mb-2">
+          <h1 className="font-cormorant font-normal text-[40px] text-[#3A2D27] leading-tight mb-2">
             Checkout
           </h1>
           <nav className="font-inter text-[13px] text-[#888888]">
-            <Link href="/cart" className="hover:text-[#2E3135] transition-colors">
+            <Link href="/cart" className="hover:text-[#3A2D27] transition-colors">
               Cart
             </Link>{" "}
-            &gt; <span className="text-[#2E3135]">Checkout</span>
+            &gt; <span className="text-[#3A2D27]">Checkout</span>
           </nav>
         </div>
 
@@ -582,13 +582,13 @@ export default function CheckoutPage() {
             
             {/* Section 1: Contact Information */}
             <div>
-              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] pb-3 border-b border-[#F3F1EC] mb-6">
+              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
                 CONTACT INFORMATION
               </h2>
               <div className="space-y-6">
                 {/* Full Name */}
                 <div>
-                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                     Full Name <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
@@ -599,7 +599,7 @@ export default function CheckoutPage() {
                     placeholder="Enter your full name"
                     className={`w-full h-12 border ${
                       errors.fullName ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                    } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                    } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                   />
                   {errors.fullName && (
                     <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.fullName}</p>
@@ -608,7 +608,7 @@ export default function CheckoutPage() {
 
                 {/* Phone Number */}
                 <div>
-                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                     Phone Number <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
@@ -619,7 +619,7 @@ export default function CheckoutPage() {
                     placeholder="Enter 10-digit mobile number"
                     className={`w-full h-12 border ${
                       errors.phone ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                    } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                    } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                   />
                   <p className="mt-1 font-inter font-light text-[12px] text-[#888888]">
                     For delivery updates
@@ -631,7 +631,7 @@ export default function CheckoutPage() {
 
                 {/* Email */}
                 <div>
-                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                     Email Address <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
@@ -642,7 +642,7 @@ export default function CheckoutPage() {
                     placeholder="name@example.com"
                     className={`w-full h-12 border ${
                       errors.email ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                    } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                    } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                   />
                   {errors.email && (
                     <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.email}</p>
@@ -653,13 +653,13 @@ export default function CheckoutPage() {
 
             {/* Section 2: Delivery Address */}
             <div>
-              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] pb-3 border-b border-[#F3F1EC] mb-6">
+              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
                 DELIVERY ADDRESS
               </h2>
               <div className="space-y-6">
                 {/* Address Line 1 */}
                 <div>
-                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                     Address Line 1 <span className="text-[#E53E3E]">*</span>
                   </label>
                   <input
@@ -670,7 +670,7 @@ export default function CheckoutPage() {
                     placeholder="House / Flat / Building"
                     className={`w-full h-12 border ${
                       errors.address1 ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                    } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                    } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                   />
                   {errors.address1 && (
                     <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.address1}</p>
@@ -679,7 +679,7 @@ export default function CheckoutPage() {
 
                 {/* Address Line 2 */}
                 <div>
-                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                  <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                     Address Line 2 (Optional)
                   </label>
                   <input
@@ -688,7 +688,7 @@ export default function CheckoutPage() {
                     value={formData.address2}
                     onChange={handleInputChange}
                     placeholder="Street / Area / Locality"
-                    className="w-full h-12 border border-[#E0E0E0] rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all"
+                    className="w-full h-12 border border-[#E0E0E0] rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all"
                   />
                 </div>
 
@@ -696,7 +696,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* City */}
                   <div>
-                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                       City <span className="text-[#E53E3E]">*</span>
                     </label>
                     <input
@@ -707,7 +707,7 @@ export default function CheckoutPage() {
                       placeholder="City"
                       className={`w-full h-12 border ${
                         errors.city ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                      } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                      } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                     />
                     {errors.city && (
                       <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.city}</p>
@@ -716,7 +716,7 @@ export default function CheckoutPage() {
 
                   {/* State */}
                   <div>
-                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                       State <span className="text-[#E53E3E]">*</span>
                     </label>
                     <div className="relative">
@@ -726,7 +726,7 @@ export default function CheckoutPage() {
                         onChange={handleInputChange}
                         className={`w-full h-12 border ${
                           errors.state ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                        } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] bg-white transition-all appearance-none`}
+                        } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] bg-white transition-all appearance-none`}
                       >
                         <option value="">Select State</option>
                         {INDIAN_STATES.map((st) => (
@@ -735,7 +735,7 @@ export default function CheckoutPage() {
                           </option>
                         ))}
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#2E3135]">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#3A2D27]">
                         <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                           <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
                         </svg>
@@ -748,7 +748,7 @@ export default function CheckoutPage() {
 
                   {/* PIN Code */}
                   <div>
-                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#2E3135] mb-1.5">
+                    <label className="block font-inter font-medium text-[13px] tracking-[1px] uppercase text-[#3A2D27] mb-1.5">
                       PIN Code <span className="text-[#E53E3E]">*</span>
                     </label>
                     <input
@@ -760,7 +760,7 @@ export default function CheckoutPage() {
                       placeholder="6 digits"
                       className={`w-full h-12 border ${
                         errors.pinCode ? "border-[#E53E3E]" : "border-[#E0E0E0]"
-                      } rounded focus:outline-none focus:border-[#2E3135] px-4 font-inter font-normal text-[15px] text-[#2E3135] placeholder-[#999999] transition-all`}
+                      } rounded focus:outline-none focus:border-[#3A2D27] px-4 font-inter font-normal text-[15px] text-[#3A2D27] placeholder-[#999999] transition-all`}
                     />
                     {errors.pinCode && (
                       <p className="mt-1.5 font-inter text-[12px] text-[#E53E3E]">{errors.pinCode}</p>
@@ -772,7 +772,7 @@ export default function CheckoutPage() {
 
             {/* Section 3: Delivery Preference */}
             <div>
-              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] pb-3 border-b border-[#F3F1EC] mb-6">
+              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
                 DELIVERY PREFERENCE
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -781,19 +781,19 @@ export default function CheckoutPage() {
                   onClick={() => setDeliveryPref("standard")}
                   className={`cursor-pointer rounded-lg p-5 transition-all duration-300 flex flex-col justify-between ${
                     deliveryPref === "standard"
-                      ? "border-2 border-[#2E3135] bg-[#F3F1EC]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#2E3135]/50"
+                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
+                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
                   }`}
                 >
                   <div>
-                    <span className="block font-inter font-medium text-[14px] text-[#2E3135] mb-1">
+                    <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mb-1">
                       Standard Delivery
                     </span>
                     <span className="block font-inter font-light text-[13px] text-[#888888]">
                       5–7 business days
                     </span>
                   </div>
-                  <span className="block font-inter font-medium text-[14px] text-[#2E3135] mt-4">
+                  <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mt-4">
                     FREE
                   </span>
                 </div>
@@ -803,20 +803,20 @@ export default function CheckoutPage() {
                   onClick={() => setDeliveryPref("express")}
                   className={`cursor-pointer rounded-lg p-5 transition-all duration-300 flex flex-col justify-between ${
                     deliveryPref === "express"
-                      ? "border-2 border-[#2E3135] bg-[#F3F1EC]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#2E3135]/50"
+                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
+                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
                   }`}
                 >
                   <div>
-                    <span className="block font-inter font-medium text-[14px] text-[#2E3135] mb-1">
+                    <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mb-1">
                       Express Delivery
                     </span>
                     <span className="block font-inter font-light text-[13px] text-[#888888]">
                       2–3 business days
                     </span>
                   </div>
-                  <span className="block font-inter font-medium text-[14px] text-[#2E3135] mt-4">
-                    ₹199
+                  <span className="block font-inter font-medium text-[14px] text-[#3A2D27] mt-4">
+                    $25
                   </span>
                 </div>
               </div>
@@ -824,7 +824,7 @@ export default function CheckoutPage() {
 
             {/* Section 4: Payment Method */}
             <div>
-              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] pb-3 border-b border-[#F3F1EC] mb-6">
+              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] pb-3 border-b border-[#F5EFEB] mb-6">
                 PAYMENT METHOD
               </h2>
               <div className="grid grid-cols-2 gap-4 mb-4">
@@ -833,12 +833,12 @@ export default function CheckoutPage() {
                   onClick={() => setPaymentMethod("razorpay")}
                   className={`cursor-pointer rounded-lg p-4 transition-all duration-300 flex flex-col items-center justify-center text-center ${
                     paymentMethod === "razorpay"
-                      ? "border-2 border-[#2E3135] bg-[#F3F1EC]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#2E3135]/50"
+                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
+                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
                   }`}
                 >
-                  <CreditCard className="w-6 h-6 text-[#2E3135] mb-2 stroke-[1.5]" />
-                  <span className="block font-inter font-medium text-[13px] text-[#2E3135]">
+                  <CreditCard className="w-6 h-6 text-[#3A2D27] mb-2 stroke-[1.5]" />
+                  <span className="block font-inter font-medium text-[13px] text-[#3A2D27]">
                     Pay Online
                   </span>
                   <span className="block font-inter font-light text-[11px] text-[#888888]">
@@ -851,12 +851,12 @@ export default function CheckoutPage() {
                   onClick={() => setPaymentMethod("cod")}
                   className={`cursor-pointer rounded-lg p-4 transition-all duration-300 flex flex-col items-center justify-center text-center ${
                     paymentMethod === "cod"
-                      ? "border-2 border-[#2E3135] bg-[#F3F1EC]"
-                      : "border border-[#E0E0E0] bg-white hover:border-[#2E3135]/50"
+                      ? "border-2 border-[#3A2D27] bg-[#F5EFEB]"
+                      : "border border-[#E0E0E0] bg-white hover:border-[#3A2D27]/50"
                   }`}
                 >
-                  <Banknote className="w-6 h-6 text-[#2E3135] mb-2 stroke-[1.5]" />
-                  <span className="block font-inter font-medium text-[13px] text-[#2E3135]">
+                  <Banknote className="w-6 h-6 text-[#3A2D27] mb-2 stroke-[1.5]" />
+                  <span className="block font-inter font-medium text-[13px] text-[#3A2D27]">
                     Cash on Delivery
                   </span>
                   <span className="block font-inter font-light text-[11px] text-[#888888]">
@@ -884,33 +884,33 @@ export default function CheckoutPage() {
                   type="button"
                   onClick={handleCancelCheckout}
                   disabled={isPlacingOrder}
-                  className="w-1/2 h-14 bg-white border border-[#2E3135] text-[#2E3135] font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#F3F1EC] transition-all duration-300 shadow-sm"
+                  className="w-1/2 h-14 bg-white border border-[#3A2D27] text-[#3A2D27] font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#F5EFEB] transition-all duration-300 shadow-sm"
                 >
                   CANCEL
                 </button>
                 <button
                   type="submit"
                   disabled={isPlacingOrder}
-                  className="w-1/2 h-14 bg-[#2E3135] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#CDB38B] disabled:bg-[#888888] transition-all duration-300 shadow-sm"
+                  className="w-1/2 h-14 bg-[#3A2D27] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#CFA886] disabled:bg-[#888888] transition-all duration-300 shadow-sm"
                 >
                   {isPlacingOrder ? "PLACING..." : "PLACE ORDER"}
                 </button>
               </div>
               <p className="text-center font-inter font-light text-[12px] text-[#888888]">
-                ✦ Free delivery across India on all orders
+                ✦ Complimentary insured US shipping on all orders
               </p>
             </div>
 
           </form>
 
           {/* Right Column: Order Summary (42% width) - Sticky */}
-          <div className="w-full lg:w-[42%] lg:sticky lg:top-28 bg-[#F3F1EC] p-7 md:p-8 rounded">
-            <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] mb-6">
+          <div className="w-full lg:w-[42%] lg:sticky lg:top-28 bg-[#F5EFEB] p-7 md:p-8 rounded">
+            <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] mb-6">
               ORDER SUMMARY
             </h2>
 
             {/* Items List */}
-            <div className="divide-y divide-[#E8E6E1] border-b border-[#E8E6E1] mb-6 max-h-[300px] overflow-y-auto pr-2">
+            <div className="divide-y divide-[#E8DFD8] border-b border-[#E8DFD8] mb-6 max-h-[300px] overflow-y-auto pr-2">
               {cartItemsWithPrice.map((item) => {
                 const variationDetails = [
                   item.selectedSize ? `Size: ${item.selectedSize}` : null,
@@ -926,7 +926,7 @@ export default function CheckoutPage() {
                   <div key={item.productId} className="py-4 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       {/* Image */}
-                      <div className="w-16 h-16 rounded overflow-hidden flex-shrink-0 bg-white border border-[#E8E6E1]">
+                      <div className="w-16 h-16 rounded overflow-hidden flex-shrink-0 bg-white border border-[#E8DFD8]">
                         <img
                           src={item.image}
                           alt={item.name}
@@ -935,7 +935,7 @@ export default function CheckoutPage() {
                       </div>
                       {/* Product details */}
                       <div>
-                        <h4 className="font-inter font-medium text-[14px] text-[#2E3135] leading-snug">
+                        <h4 className="font-inter font-medium text-[14px] text-[#3A2D27] leading-snug">
                           {item.name}
                         </h4>
                         {variationDetails && (
@@ -960,7 +960,7 @@ export default function CheckoutPage() {
                           </span>
                         </>
                       ) : (
-                        <span className="font-inter font-medium text-[14px] text-[#2E3135] text-right">
+                        <span className="font-inter font-medium text-[14px] text-[#3A2D27] text-right">
                           {formatPrice(item.livePriceVal * item.quantity)}
                         </span>
                       )}
@@ -971,8 +971,8 @@ export default function CheckoutPage() {
             </div>
 
             {/* Promo Code Section */}
-            <div className="mb-6 pb-6 border-b border-[#E8E6E1]">
-              <h3 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] mb-3">
+            <div className="mb-6 pb-6 border-b border-[#E8DFD8]">
+              <h3 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] mb-3">
                 HAVE A PROMO CODE?
               </h3>
               
@@ -1001,13 +1001,13 @@ export default function CheckoutPage() {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Enter code"
-                    className={`flex-grow h-10 border ${promoError ? "border-[#E53E3E]" : "border-[#E0E0E0]"} rounded px-3 font-inter text-[13px] uppercase focus:outline-none focus:border-[#2E3135]`}
+                    className={`flex-grow h-10 border ${promoError ? "border-[#E53E3E]" : "border-[#E0E0E0]"} rounded px-3 font-inter text-[13px] uppercase focus:outline-none focus:border-[#3A2D27]`}
                   />
                   <button
                     type="button"
                     onClick={handleApplyPromo}
                     disabled={isApplyingPromo || !promoInput.trim()}
-                    className="h-10 px-4 bg-[#2E3135] text-white font-inter font-medium text-[12px] tracking-[1px] rounded hover:bg-[#CDB38B] disabled:bg-[#888888] transition-colors"
+                    className="h-10 px-4 bg-[#3A2D27] text-white font-inter font-medium text-[12px] tracking-[1px] rounded hover:bg-[#CFA886] disabled:bg-[#888888] transition-colors"
                   >
                     {isApplyingPromo ? "..." : "APPLY"}
                   </button>
@@ -1021,24 +1021,24 @@ export default function CheckoutPage() {
             {/* Summary lines */}
             <div className="space-y-3 font-inter">
               {/* Subtotal */}
-              <div className="flex justify-between items-center text-[15px] text-[#2E3135]">
+              <div className="flex justify-between items-center text-[15px] text-[#3A2D27]">
                 <span className="font-light">Subtotal</span>
                 <span className="font-medium">{formatPrice(subtotal)}</span>
               </div>
 
               {/* Delivery */}
-              <div className="flex justify-between items-center text-[15px] text-[#2E3135]">
+              <div className="flex justify-between items-center text-[15px] text-[#3A2D27]">
                 <span className="font-light">Delivery</span>
                 <span className="font-medium">
-                  {deliveryPref === "express" ? formatPrice(199) : "FREE"}
+                  {deliveryPref === "express" ? formatPrice(25) : "FREE"}
                 </span>
               </div>
 
-              <div className="border-t border-[#E8E6E1] my-2 pt-3">
+              <div className="border-t border-[#E8DFD8] my-2 pt-3">
                 {/* Total */}
                 <div className="flex justify-between items-baseline">
-                  <span className="font-medium text-[16px] text-[#2E3135]">Total</span>
-                  <span className="font-semibold text-[20px] text-[#2E3135]">
+                  <span className="font-medium text-[16px] text-[#3A2D27]">Total</span>
+                  <span className="font-semibold text-[20px] text-[#3A2D27]">
                     {formatPrice(finalTotal)}
                   </span>
                 </div>

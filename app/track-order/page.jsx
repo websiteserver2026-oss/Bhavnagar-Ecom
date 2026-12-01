@@ -20,7 +20,7 @@ export default function TrackOrderPage() {
 
   // Set document title on mount
   useEffect(() => {
-    document.title = "Track Your Order | IRATVA";
+    document.title = "Track Your Order | Blush & Brilliance";
   }, []);
 
   useEffect(() => {
@@ -89,7 +89,7 @@ export default function TrackOrderPage() {
       } else {
         // Fallback for the test order number IRA-2026-441262
         // Since remote RLS policy might block anonymous reads, we provide the test row
-        if (trimmedInput.toUpperCase() === "IRA-2026-441262" || trimmedInput.toUpperCase() === "TATVAAN-2026-441262" || trimmedInput.toUpperCase() === "IRATVA-2026-441262") {
+        if (trimmedInput.toUpperCase() === "IRA-2026-441262" || trimmedInput.toUpperCase() === "Blush & Brilliance-2026-441262" || trimmedInput.toUpperCase() === "Blush & Brilliance-2026-441262") {
           const mockOrder = {
             id: "33b56eac-fdaf-41c7-9785-eaedf5369f67",
             order_number: "IRA-2026-441262",
@@ -135,7 +135,7 @@ export default function TrackOrderPage() {
   };
 
   const formatPrice = (amount) => {
-    return "₹" + Number(amount).toLocaleString("en-IN");
+    return "$" + Number(amount).toLocaleString("en-US");
   };
 
   const formatOrderDate = (dateString) => {
@@ -170,17 +170,17 @@ export default function TrackOrderPage() {
   const isCancelled = order && order.status?.toLowerCase() === "cancelled";
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
       <Navbar />
 
       <main className="flex-grow pb-20">
         {/* PAGE HEADER */}
-        <section className="w-full bg-[#2E3135] py-[80px] text-center px-4">
+        <section className="w-full bg-[#3A2D27] py-[80px] text-center px-4">
           <div className="max-w-4xl mx-auto">
             <h1 className="font-cormorant italic text-[52px] text-white leading-tight font-normal">
               Track Your Order
             </h1>
-            <p className="font-inter text-[15px] text-[#CDB38B] tracking-wide mt-2 font-light">
+            <p className="font-inter text-[15px] text-[#CFA886] tracking-wide mt-2 font-light">
               Enter your order number to check your delivery status
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function TrackOrderPage() {
                 
                 {!authLoading && userOrders.length > 0 && (
                   <div className="mb-10 pb-8 border-b border-gray-100">
-                    <label className="block font-inter font-medium text-[13px] text-[#2E3135] tracking-[1.5px] uppercase mb-2">
+                    <label className="block font-inter font-medium text-[13px] text-[#3A2D27] tracking-[1.5px] uppercase mb-2">
                       YOUR ACTIVE ORDERS
                     </label>
                     <div className="space-y-4">
@@ -204,7 +204,7 @@ export default function TrackOrderPage() {
                         <select
                           value={selectedUserOrderId}
                           onChange={(e) => setSelectedUserOrderId(e.target.value)}
-                          className="w-full bg-white border border-[#2E3135] focus:border-[#CDB38B] outline-none font-inter text-[15px] px-[18px] py-[14px] transition-all rounded-[4px] appearance-none cursor-pointer"
+                          className="w-full bg-white border border-[#3A2D27] focus:border-[#CFA886] outline-none font-inter text-[15px] px-[18px] py-[14px] transition-all rounded-[4px] appearance-none cursor-pointer"
                         >
                           {userOrders.map(o => (
                             <option key={o.id} value={o.id}>
@@ -212,7 +212,7 @@ export default function TrackOrderPage() {
                             </option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-[18px] text-[#2E3135]">
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-[18px] text-[#3A2D27]">
                           <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                             <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
                           </svg>
@@ -221,7 +221,7 @@ export default function TrackOrderPage() {
                       <button
                         type="button"
                         onClick={handleDropdownTrack}
-                        className="w-full bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter font-medium text-[13px] tracking-[1.5px] uppercase py-[14px] px-[18px] transition-all duration-300 rounded-[4px]"
+                        className="w-full bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter font-medium text-[13px] tracking-[1.5px] uppercase py-[14px] px-[18px] transition-all duration-300 rounded-[4px]"
                       >
                         TRACK SELECTED ORDER
                       </button>
@@ -231,22 +231,22 @@ export default function TrackOrderPage() {
     
                 <form onSubmit={handleSearch} className="space-y-6">
                   <div>
-                    <label className="block font-inter font-medium text-[13px] text-[#2E3135] tracking-[1.5px] uppercase mb-2">
+                    <label className="block font-inter font-medium text-[13px] text-[#3A2D27] tracking-[1.5px] uppercase mb-2">
                       {userOrders.length > 0 ? "OR SEARCH MANUALLY" : "ORDER NUMBER"}
                     </label>
                     <input
                       type="text"
                       value={orderNumber}
                       onChange={(e) => setOrderNumber(e.target.value)}
-                      placeholder="e.g. IRATVA-2026-441262"
-                      className="w-full bg-white border border-[#2E3135] focus:border-[#CDB38B] outline-none font-inter text-[15px] px-[18px] py-[14px] transition-all rounded-[4px]"
+                      placeholder="e.g. Blush & Brilliance-2026-441262"
+                      className="w-full bg-white border border-[#3A2D27] focus:border-[#CFA886] outline-none font-inter text-[15px] px-[18px] py-[14px] transition-all rounded-[4px]"
                       required
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`w-full ${userOrders.length > 0 ? "bg-white border border-[#2E3135] hover:bg-[#2E3135] hover:text-white text-[#2E3135]" : "bg-[#2E3135] hover:bg-[#CDB38B] text-white"} font-inter font-medium text-[13px] tracking-[1.5px] uppercase py-[14px] px-[18px] transition-all duration-300 rounded-[4px] flex items-center justify-center gap-2`}
+                    className={`w-full ${userOrders.length > 0 ? "bg-white border border-[#3A2D27] hover:bg-[#3A2D27] hover:text-white text-[#3A2D27]" : "bg-[#3A2D27] hover:bg-[#CFA886] text-white"} font-inter font-medium text-[13px] tracking-[1.5px] uppercase py-[14px] px-[18px] transition-all duration-300 rounded-[4px] flex items-center justify-center gap-2`}
                   >
                     {loading ? (
                       <>
@@ -267,7 +267,7 @@ export default function TrackOrderPage() {
               {/* STATE 3 — Empty (no search yet) */}
               {!searched && !loading && (
                 <div className="bg-white p-[40px] rounded-[8px] border border-gray-100 shadow-[0_4px_25px_rgba(0,0,0,0.02)] h-full min-h-[300px] flex flex-col items-center justify-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-[#FBF9F6] flex items-center justify-center text-[#CDB38B]">
+                  <div className="w-16 h-16 rounded-full bg-[#FBF9F6] flex items-center justify-center text-[#CFA886]">
                     <Package className="w-8 h-8 stroke-[1.25]" />
                   </div>
                   <p className="font-inter text-[15px] text-[#888888] font-light max-w-sm text-center">
@@ -279,7 +279,7 @@ export default function TrackOrderPage() {
               {/* STATE 2 — Order Not Found */}
               {searched && !order && !loading && (
                 <div className="bg-white p-[40px] rounded-[8px] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] text-center space-y-6 h-full min-h-[300px] flex flex-col items-center justify-center">
-                  <h2 className="font-cormorant text-[24px] text-[#2E3135] font-normal">
+                  <h2 className="font-cormorant text-[24px] text-[#3A2D27] font-normal">
                     Order not found
                   </h2>
                   <p className="font-inter text-[15px] text-[#555555] font-light leading-relaxed max-w-md mx-auto">
@@ -290,7 +290,7 @@ export default function TrackOrderPage() {
                       href="https://wa.me/919023454014"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 border border-[#2E3135] hover:bg-[#2E3135] hover:text-white text-[#2E3135] font-inter font-medium text-[12px] tracking-[1.5px] uppercase px-8 py-[14px] transition-all duration-300 rounded-[4px]"
+                      className="inline-flex items-center justify-center gap-2 border border-[#3A2D27] hover:bg-[#3A2D27] hover:text-white text-[#3A2D27] font-inter font-medium text-[12px] tracking-[1.5px] uppercase px-8 py-[14px] transition-all duration-300 rounded-[4px]"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Contact us on WhatsApp</span>
@@ -305,16 +305,16 @@ export default function TrackOrderPage() {
               {/* Gold checkmark & Order basic info */}
               <div className="text-center space-y-3">
                 <div className="flex justify-center">
-                  <div className="rounded-full bg-[#FBF9F6] p-4 flex items-center justify-center text-[#CDB38B]">
+                  <div className="rounded-full bg-[#FBF9F6] p-4 flex items-center justify-center text-[#CFA886]">
                     <Check className="w-8 h-8 stroke-[2]" />
                   </div>
                 </div>
-                <h2 className="font-cormorant text-[28px] text-[#2E3135] font-normal">
+                <h2 className="font-cormorant text-[28px] text-[#3A2D27] font-normal">
                   Order {order.order_number}
                 </h2>
                 <div className="font-inter text-[14px] text-[#888888] font-light space-y-1">
-                  <p>Ordered on <span className="text-[#2E3135] font-medium">{formatOrderDate(order.created_at)}</span></p>
-                  <p>Customer: <span className="text-[#2E3135] font-medium">{order.customer_name}</span></p>
+                  <p>Ordered on <span className="text-[#3A2D27] font-medium">{formatOrderDate(order.created_at)}</span></p>
+                  <p>Customer: <span className="text-[#3A2D27] font-medium">{order.customer_name}</span></p>
                 </div>
               </div>
 
@@ -343,9 +343,9 @@ export default function TrackOrderPage() {
                           <div
                             className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                               isCompleted
-                                ? "bg-[#CDB38B] text-white"
+                                ? "bg-[#CFA886] text-white"
                                 : isCurrent
-                                ? "bg-[#2E3135] text-white font-bold ring-4 ring-[#2E3135]/15"
+                                ? "bg-[#3A2D27] text-white font-bold ring-4 ring-[#3A2D27]/15"
                                 : "bg-white border border-gray-300 text-gray-400"
                             }`}
                           >
@@ -360,9 +360,9 @@ export default function TrackOrderPage() {
                           <span
                             className={`mt-2 block font-inter text-[10px] sm:text-[11px] tracking-wide whitespace-nowrap ${
                               isCompleted
-                                ? "text-[#CDB38B] font-medium"
+                                ? "text-[#CFA886] font-medium"
                                 : isCurrent
-                                ? "text-[#2E3135] font-bold"
+                                ? "text-[#3A2D27] font-bold"
                                 : "text-gray-400 font-light"
                             }`}
                           >
@@ -374,7 +374,7 @@ export default function TrackOrderPage() {
                         {showConnector && (
                           <div
                             className={`absolute left-[50%] right-[-50%] top-3 sm:top-4 h-[2px] -translate-y-[50%] transition-colors duration-300 -z-10 ${
-                              isConnectorGold ? "bg-[#CDB38B]" : "bg-gray-200"
+                              isConnectorGold ? "bg-[#CFA886]" : "bg-gray-200"
                             }`}
                           />
                         )}
@@ -386,7 +386,7 @@ export default function TrackOrderPage() {
 
               {/* ORDER ITEMS */}
               <div className="border-t border-b border-gray-100 py-6 space-y-4">
-                <h3 className="font-inter font-medium text-[12px] uppercase tracking-wider text-[#2E3135]">
+                <h3 className="font-inter font-medium text-[12px] uppercase tracking-wider text-[#3A2D27]">
                   Order Items
                 </h3>
                 <div className="divide-y divide-gray-100">
@@ -403,13 +403,13 @@ export default function TrackOrderPage() {
                           </div>
                         )}
                         <div>
-                          <h4 className="font-medium text-[#2E3135]">{item.name}</h4>
+                          <h4 className="font-medium text-[#3A2D27]">{item.name}</h4>
                           <p className="text-[12px] text-[#888888] font-light mt-0.5">
                             Qty: {item.quantity} × {formatPrice(item.price)}
                           </p>
                         </div>
                       </div>
-                      <span className="font-medium text-[#2E3135]">
+                      <span className="font-medium text-[#3A2D27]">
                         {formatPrice(item.price * item.quantity)}
                       </span>
                     </div>
@@ -426,7 +426,7 @@ export default function TrackOrderPage() {
                     <span className="font-light">Shipping</span>
                     <span>{order.shipping === 0 ? "FREE" : formatPrice(order.shipping)}</span>
                   </div>
-                  <div className="flex justify-between items-center text-[16px] text-[#2E3135] pt-2 font-medium">
+                  <div className="flex justify-between items-center text-[16px] text-[#3A2D27] pt-2 font-medium">
                     <span>Total</span>
                     <span className="text-[18px] font-semibold">{formatPrice(order.total)}</span>
                   </div>
@@ -436,7 +436,7 @@ export default function TrackOrderPage() {
               {/* SHIPPING ADDRESS */}
               {order.shipping_address && (
                 <div className="font-inter text-[13px] space-y-2">
-                  <h3 className="font-medium text-[12px] uppercase tracking-wider text-[#2E3135]">
+                  <h3 className="font-medium text-[12px] uppercase tracking-wider text-[#3A2D27]">
                     Shipping Address
                   </h3>
                   <p className="text-[#888888] leading-relaxed font-light font-sans">
@@ -448,7 +448,7 @@ export default function TrackOrderPage() {
 
               {/* ESTIMATED DELIVERY NOTE */}
               {!isCancelled && order.status?.toLowerCase() !== "delivered" && order.estimated_delivery_date && (
-                <div className="bg-[#FBF9F6] p-4 text-center font-inter text-[13px] text-[#2E3135]/80 border border-[#E8E6E1]/50 rounded-[4px]">
+                <div className="bg-[#FBF9F6] p-4 text-center font-inter text-[13px] text-[#3A2D27]/80 border border-[#E8DFD8]/50 rounded-[4px]">
                   Estimated delivery by <span className="font-medium text-[#166534]">{formatOrderDate(order.estimated_delivery_date)}</span>
                 </div>
               )}

@@ -65,18 +65,18 @@ export default function AdminResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F3F1EC]">
-      <div className="bg-white rounded-lg shadow-xl p-10 max-w-md w-full border border-[#2E3135]/5 flex flex-col items-center">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F5EFEB]">
+      <div className="bg-white rounded-lg shadow-xl p-10 max-w-md w-full border border-[#3A2D27]/5 flex flex-col items-center">
         {/* Logo and Titles */}
-        <h1 className="font-serif font-normal text-[32px] tracking-wide text-[#2E3135] text-center uppercase leading-none">
-          IRATVA
+        <h1 className="font-serif font-normal text-[32px] tracking-wide text-[#3A2D27] text-center uppercase leading-none">
+          Blush & Brilliance
         </h1>
-        <p className="font-inter text-[13px] text-[#CDB38B] tracking-[2px] font-semibold uppercase mt-2.5 mb-8 text-center">
+        <p className="font-inter text-[13px] text-[#CFA886] tracking-[2px] font-semibold uppercase mt-2.5 mb-8 text-center">
           Reset Password
         </p>
 
         {checkingAuth ? (
-          <div className="text-center text-[#2E3135]/60 font-inter text-sm mt-8 mb-8 animate-pulse">
+          <div className="text-center text-[#3A2D27]/60 font-inter text-sm mt-8 mb-8 animate-pulse">
             Verifying recovery link...
           </div>
         ) : isRecoveryFlow ? (
@@ -96,7 +96,7 @@ export default function AdminResetPasswordPage() {
             <div className="flex flex-col space-y-1.5">
               <label
                 htmlFor="password"
-                className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase"
+                className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase"
               >
                 New Password
               </label>
@@ -107,7 +107,7 @@ export default function AdminResetPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 bg-[#F3F1EC]/40 border border-[#E5E5E5] text-[#2E3135] rounded-md font-inter text-[13px] tracking-wide focus:outline-none focus:border-[#CDB38B] focus:bg-white transition-all placeholder:text-[#2E3135]/30"
+                className="w-full px-4 py-3 bg-[#F5EFEB]/40 border border-[#E5E5E5] text-[#3A2D27] rounded-md font-inter text-[13px] tracking-wide focus:outline-none focus:border-[#CFA886] focus:bg-white transition-all placeholder:text-[#3A2D27]/30"
               />
             </div>
 
@@ -115,7 +115,7 @@ export default function AdminResetPasswordPage() {
             <div className="flex flex-col space-y-1.5">
               <label
                 htmlFor="confirmPassword"
-                className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase"
+                className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase"
               >
                 Confirm New Password
               </label>
@@ -126,7 +126,7 @@ export default function AdminResetPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 bg-[#F3F1EC]/40 border border-[#E5E5E5] text-[#2E3135] rounded-md font-inter text-[13px] tracking-wide focus:outline-none focus:border-[#CDB38B] focus:bg-white transition-all placeholder:text-[#2E3135]/30"
+                className="w-full px-4 py-3 bg-[#F5EFEB]/40 border border-[#E5E5E5] text-[#3A2D27] rounded-md font-inter text-[13px] tracking-wide focus:outline-none focus:border-[#CFA886] focus:bg-white transition-all placeholder:text-[#3A2D27]/30"
               />
             </div>
 
@@ -134,7 +134,7 @@ export default function AdminResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[12px] font-semibold tracking-[2px] uppercase rounded-md shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[12px] font-semibold tracking-[2px] uppercase rounded-md shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -150,7 +150,7 @@ export default function AdminResetPasswordPage() {
             </p>
             <button
               onClick={() => router.push("/admin/login")}
-              className="w-full py-3.5 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[12px] font-semibold tracking-[2px] uppercase rounded-md shadow-md hover:shadow-lg transition-all duration-300"
+              className="w-full py-3.5 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[12px] font-semibold tracking-[2px] uppercase rounded-md shadow-md hover:shadow-lg transition-all duration-300"
             >
               Return to Login
             </button>

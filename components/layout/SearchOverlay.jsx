@@ -119,28 +119,28 @@ export default function SearchOverlay({ isOpen, onClose }) {
     <>
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 z-[100] bg-[#2E3135]/40 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] bg-[#3A2D27]/40 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Search Panel */}
       <div className="fixed top-0 left-0 w-full z-[101] flex justify-center pt-10 px-4 sm:px-6 pointer-events-none">
-        <div className="bg-white w-full max-w-3xl rounded-sm shadow-2xl p-6 pointer-events-auto max-h-[85vh] flex flex-col border border-[#F3F1EC]">
+        <div className="bg-white w-full max-w-3xl rounded-sm shadow-2xl p-6 pointer-events-auto max-h-[85vh] flex flex-col border border-[#F5EFEB]">
           
           {/* Header & Input */}
-          <div className="flex items-center border-b border-[#F3F1EC] pb-4 mb-4">
-            <Search className="w-5 h-5 text-[#2E3135]/40 mr-3 shrink-0" />
+          <div className="flex items-center border-b border-[#F5EFEB] pb-4 mb-4">
+            <Search className="w-5 h-5 text-[#3A2D27]/40 mr-3 shrink-0" />
             <input 
               type="text"
               autoFocus
-              placeholder="Search for jewellery..."
-              className="flex-1 text-lg md:text-xl text-[#2E3135] bg-transparent outline-none placeholder:text-[#2E3135]/30 font-medium font-sans"
+              placeholder="Search for jewelry..."
+              className="flex-1 text-lg md:text-xl text-[#3A2D27] bg-transparent outline-none placeholder:text-[#3A2D27]/30 font-medium font-sans"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <button 
               onClick={onClose}
-              className="p-2 ml-2 text-[#2E3135]/50 hover:text-[#2E3135] transition-colors duration-200"
+              className="p-2 ml-2 text-[#3A2D27]/50 hover:text-[#3A2D27] transition-colors duration-200"
               aria-label="Close search"
             >
               <X className="w-5 h-5 stroke-[1.5]" />
@@ -151,14 +151,14 @@ export default function SearchOverlay({ isOpen, onClose }) {
           <div className="overflow-y-auto flex-1 pr-2 custom-scrollbar">
             {isSearching && (
               <div className="py-12 flex justify-center items-center">
-                <div className="w-5 h-5 border-2 border-[#CDB38B]/30 border-t-[#CDB38B] rounded-full animate-spin"></div>
+                <div className="w-5 h-5 border-2 border-[#CFA886]/30 border-t-[#CFA886] rounded-full animate-spin"></div>
               </div>
             )}
 
             {!isSearching && searchTerm.trim() && results.length === 0 && categoryMatches.length === 0 && (
               <div className="py-16 text-center">
-                <p className="text-sm font-medium text-[#2E3135]">No products found</p>
-                <p className="text-xs text-[#2E3135]/50 mt-1">Try checking for spelling errors or using different keywords.</p>
+                <p className="text-sm font-medium text-[#3A2D27]">No products found</p>
+                <p className="text-xs text-[#3A2D27]/50 mt-1">Try checking for spelling errors or using different keywords.</p>
               </div>
             )}
 
@@ -167,15 +167,15 @@ export default function SearchOverlay({ isOpen, onClose }) {
                 
                 {categoryMatches.length > 0 && (
                   <div className="space-y-2">
-                    <h3 className="text-[10px] font-semibold tracking-widest text-[#2E3135]/40 uppercase mb-3">Categories</h3>
+                    <h3 className="text-[10px] font-semibold tracking-widest text-[#3A2D27]/40 uppercase mb-3">Categories</h3>
                     {categoryMatches.map((category) => (
                       <Link 
                         key={category.slug} 
                         href={`/shop?category=${category.slug}`}
                         onClick={onClose}
-                        className="flex items-center gap-4 p-2 -mx-2 rounded hover:bg-[#F9F8F6] transition-colors group"
+                        className="flex items-center gap-4 p-2 -mx-2 rounded hover:bg-[#F5EFEB] transition-colors group"
                       >
-                        <div className="w-[50px] h-[50px] bg-[#F3F1EC] shrink-0 overflow-hidden flex items-center justify-center">
+                        <div className="w-[50px] h-[50px] bg-[#F5EFEB] shrink-0 overflow-hidden flex items-center justify-center">
                           {category.image ? (
                             <img 
                               src={category.image} 
@@ -183,12 +183,12 @@ export default function SearchOverlay({ isOpen, onClose }) {
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                             />
                           ) : (
-                            <Search className="w-5 h-5 text-[#2E3135]/40" />
+                            <Search className="w-5 h-5 text-[#3A2D27]/40" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-[13px] font-medium text-[#2E3135] truncate">{category.name}</h4>
-                          <p className="text-[11px] text-[#2E3135]/60 mt-0.5">Shop all {category.name.toLowerCase()}</p>
+                          <h4 className="text-[13px] font-medium text-[#3A2D27] truncate">{category.name}</h4>
+                          <p className="text-[11px] text-[#3A2D27]/60 mt-0.5">Shop all {category.name.toLowerCase()}</p>
                         </div>
                       </Link>
                     ))}
@@ -197,15 +197,15 @@ export default function SearchOverlay({ isOpen, onClose }) {
 
                 {results.length > 0 && (
                   <div className="space-y-2">
-                    <h3 className="text-[10px] font-semibold tracking-widest text-[#2E3135]/40 uppercase mb-3">Products</h3>
+                    <h3 className="text-[10px] font-semibold tracking-widest text-[#3A2D27]/40 uppercase mb-3">Products</h3>
                     {results.map((product) => (
                       <Link 
                         key={product.id} 
                         href={`/shop/${product.slug}`}
                         onClick={onClose}
-                        className="flex items-center gap-4 p-2 -mx-2 rounded hover:bg-[#F9F8F6] transition-colors group"
+                        className="flex items-center gap-4 p-2 -mx-2 rounded hover:bg-[#F5EFEB] transition-colors group"
                       >
-                        <div className="w-[50px] h-[50px] bg-[#F3F1EC] shrink-0 overflow-hidden">
+                        <div className="w-[50px] h-[50px] bg-[#F5EFEB] shrink-0 overflow-hidden">
                           {product.image && (
                             <img 
                               src={product.image} 
@@ -215,10 +215,10 @@ export default function SearchOverlay({ isOpen, onClose }) {
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-[13px] font-medium text-[#2E3135] truncate">{product.name}</h4>
-                          <p className="text-[11px] text-[#2E3135]/60 mt-0.5 capitalize">{product.category}</p>
+                          <h4 className="text-[13px] font-medium text-[#3A2D27] truncate">{product.name}</h4>
+                          <p className="text-[11px] text-[#3A2D27]/60 mt-0.5 capitalize">{product.category}</p>
                         </div>
-                        <div className="text-[13px] font-medium text-[#2E3135] whitespace-nowrap">
+                        <div className="text-[13px] font-medium text-[#3A2D27] whitespace-nowrap">
                           {product.livePrice}
                         </div>
                       </Link>

@@ -46,14 +46,14 @@ export default function Sidebar({ isOpen, onClose }) {
       {/* Mobile Drawer Overlay Backdrop */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-[#2E3135]/40 backdrop-blur-sm z-30 md:hidden"
+          className="fixed inset-0 bg-[#3A2D27]/40 backdrop-blur-sm z-30 md:hidden"
           onClick={onClose}
         />
       )}
 
       {/* Sidebar aside panel */}
       <aside 
-        className={`w-[240px] shrink-0 bg-[#2E3135] flex flex-col justify-between h-dvh md:h-screen text-white z-40 shadow-xl border-r border-white/5 transition-transform duration-300
+        className={`w-[240px] shrink-0 bg-[#3A2D27] flex flex-col justify-between h-dvh md:h-screen text-white z-40 shadow-xl border-r border-white/5 transition-transform duration-300
           fixed md:sticky top-0 bottom-0 left-0 md:translate-x-0
           ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
         `}
@@ -62,10 +62,10 @@ export default function Sidebar({ isOpen, onClose }) {
         <div>
           <div className="p-6 border-b border-white/5 flex items-center justify-between">
             <div>
-              <h1 className="font-serif font-normal text-[20px] tracking-wide text-white leading-tight uppercase">
-                IRATVA
+              <h1 className="font-serif font-normal text-[18px] tracking-wide text-white leading-tight uppercase">
+                Blush &amp; Brilliance
               </h1>
-              <p className="font-inter text-[11px] text-[#CDB38B] tracking-wider mt-1 font-medium uppercase">
+              <p className="font-inter text-[11px] text-[#CFA886] tracking-wider mt-1 font-medium uppercase">
                 Admin Panel
               </p>
             </div>
@@ -86,9 +86,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/products"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isProductsActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -100,9 +100,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/products/new"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isAddProductActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -114,9 +114,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/collections"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 pathname.startsWith("/admin/collections")
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -128,9 +128,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/orders"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isOrdersActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -142,9 +142,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/gold-rate"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isGoldRateActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -156,9 +156,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/promo-codes"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isPromoCodesActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >
@@ -170,9 +170,9 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link
               href="/admin/admins"
               onClick={handleLinkClick}
-              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CDB38B] ${
+              className={`flex items-center gap-3 py-3 px-6 text-[12px] font-medium tracking-[1.5px] uppercase font-inter transition-all duration-200 hover:text-[#CFA886] ${
                 isAdminsActive
-                  ? "border-l-[3px] border-[#CDB38B] text-[#CDB38B] pl-[21px]"
+                  ? "border-l-[3px] border-[#CFA886] text-[#CFA886] pl-[21px]"
                   : "border-l-[3px] border-transparent text-white/70"
               }`}
             >

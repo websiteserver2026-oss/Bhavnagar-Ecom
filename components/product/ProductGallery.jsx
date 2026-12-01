@@ -8,7 +8,7 @@ export default function ProductGallery({ product }) {
   return (
     <div className="w-full lg:w-[55%] flex flex-col">
       {/* Main large image */}
-      <div className="aspect-square w-full bg-white border border-[#F3F1EC] overflow-hidden relative">
+      <div className="aspect-square w-full bg-white border border-[#F5EFEB] overflow-hidden relative">
         <img
           src={product.images[activeImageIndex]}
           alt={`${product.name} main view`}
@@ -24,8 +24,8 @@ export default function ProductGallery({ product }) {
             onClick={() => setActiveImageIndex(idx)}
             className={`w-20 h-20 flex-shrink-0 relative overflow-hidden bg-white cursor-pointer transition-all duration-300 ${
               activeImageIndex === idx
-                ? "border-2 border-[#CDB38B]"
-                : "border border-[#F3F1EC] hover:border-[#CDB38B]/50"
+                ? "border-2 border-[#CFA886]"
+                : "border border-[#F5EFEB] hover:border-[#CFA886]/50"
             }`}
             aria-label={`View detail image ${idx + 1}`}
           >

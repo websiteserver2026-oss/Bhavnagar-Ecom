@@ -19,10 +19,10 @@ export async function POST(request) {
     }
 
     const ownerHtml = `
-      <div style="font-family: 'Inter', Helvetica, sans-serif; max-width: 600px; margin: 0 auto; color: #2E3135;">
-        <h2 style="font-size: 20px; font-weight: 500; color: #CDB38B;">New Contact Enquiry</h2>
+      <div style="font-family: 'Inter', Helvetica, sans-serif; max-width: 600px; margin: 0 auto; color: #3A2D27;">
+        <h2 style="font-size: 20px; font-weight: 500; color: #CFA886;">New Contact Enquiry</h2>
         
-        <div style="padding: 24px; background-color: #F3F1EC; border-radius: 8px; margin: 24px 0;">
+        <div style="padding: 24px; background-color: #F5EFEB; border-radius: 8px; margin: 24px 0;">
           <h3 style="font-size: 14px; font-weight: 600; margin-top: 0;">Customer Information</h3>
           <p style="font-size: 14px; margin: 0; line-height: 1.6;">
             <strong>Name:</strong> ${name}<br>

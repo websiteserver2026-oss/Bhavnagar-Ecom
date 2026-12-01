@@ -100,15 +100,15 @@ export default function SettingStylesPage() {
   if (loading) {
     return (
       <div className="space-y-8">
-        <div className="pb-5 border-b border-[#2E3135]/10">
-          <div className="h-9 bg-[#2E3135]/10 rounded w-1/4 animate-pulse"></div>
-          <div className="h-4 bg-[#2E3135]/10 rounded w-1/3 mt-2 animate-pulse"></div>
+        <div className="pb-5 border-b border-[#3A2D27]/10">
+          <div className="h-9 bg-[#3A2D27]/10 rounded w-1/4 animate-pulse"></div>
+          <div className="h-4 bg-[#3A2D27]/10 rounded w-1/3 mt-2 animate-pulse"></div>
         </div>
-        <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 max-w-4xl space-y-6 animate-pulse">
-          <div className="h-4 bg-[#F3F1EC] rounded w-1/3"></div>
-          <div className="h-10 bg-[#F3F1EC] rounded w-full"></div>
-          <div className="h-10 bg-[#F3F1EC] rounded w-full"></div>
-          <div className="h-10 bg-[#F3F1EC] rounded w-full"></div>
+        <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 max-w-4xl space-y-6 animate-pulse">
+          <div className="h-4 bg-[#F5EFEB] rounded w-1/3"></div>
+          <div className="h-10 bg-[#F5EFEB] rounded w-full"></div>
+          <div className="h-10 bg-[#F5EFEB] rounded w-full"></div>
+          <div className="h-10 bg-[#F5EFEB] rounded w-full"></div>
         </div>
       </div>
     );
@@ -117,8 +117,8 @@ export default function SettingStylesPage() {
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="pb-5 border-b border-[#2E3135]/10">
-        <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+      <div className="pb-5 border-b border-[#3A2D27]/10">
+        <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
           Setting Styles
         </h1>
         <p className="font-inter text-[13px] text-[#888888] mt-1 font-light">
@@ -126,18 +126,18 @@ export default function SettingStylesPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 max-w-4xl">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 max-w-4xl">
         <form onSubmit={handleSave} className="space-y-6">
           
           <div className="flex flex-col space-y-3">
-            <label className="font-inter text-[13px] font-semibold tracking-wider text-[#2E3135] uppercase">
+            <label className="font-inter text-[13px] font-semibold tracking-wider text-[#3A2D27] uppercase">
               Homepage Carousel Visibility
             </label>
             <p className="font-inter text-[12px] text-[#888888] mb-4">
               Check the styles you want to display in the homepage Setting Styles carousel.
             </p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-6 mt-4 p-5 bg-[#F9F9F9] border border-[#E5E5E5] rounded-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-6 mt-4 p-5 bg-[#F5EFEB] border border-[#E5E5E5] rounded-md">
               {ALL_SETTING_STYLES.map((style) => (
                 <label key={style} className="flex items-center space-x-3 cursor-pointer group">
                   <div className="relative flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function SettingStylesPage() {
                       type="checkbox"
                       checked={visibleStyles.includes(style)}
                       onChange={() => handleToggle(style)}
-                      className="peer w-5 h-5 text-[#2E3135] bg-white border-2 border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer appearance-none checked:bg-[#2E3135] checked:border-[#2E3135] transition-all"
+                      className="peer w-5 h-5 text-[#3A2D27] bg-white border-2 border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer appearance-none checked:bg-[#3A2D27] checked:border-[#3A2D27] transition-all"
                     />
                     <svg
                       className="absolute w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"
@@ -159,7 +159,7 @@ export default function SettingStylesPage() {
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                   </div>
-                  <span className="font-inter text-[14px] text-[#2E3135] group-hover:text-[#CDB38B] transition-colors select-none">
+                  <span className="font-inter text-[14px] text-[#3A2D27] group-hover:text-[#CFA886] transition-colors select-none">
                     {style}
                   </span>
                 </label>
@@ -181,11 +181,11 @@ export default function SettingStylesPage() {
           )}
 
           {/* Submit Action */}
-          <div className="pt-6 border-t border-[#F3F1EC]">
+          <div className="pt-6 border-t border-[#F5EFEB]">
             <button
               type="submit"
               disabled={saving}
-              className="bg-[#2E3135] text-white font-inter text-[12px] font-medium uppercase tracking-[2px] px-8 py-3.5 rounded transition-all duration-300 hover:bg-[#CDB38B] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-[#3A2D27] text-white font-inter text-[12px] font-medium uppercase tracking-[2px] px-8 py-3.5 rounded transition-all duration-300 hover:bg-[#CFA886] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? "Saving..." : "Save Visibility Settings"}
             </button>

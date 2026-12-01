@@ -293,7 +293,7 @@ export default function AdminReportsPage() {
     const title = activeTab === "product" ? "Product Report" : "Order Report";
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
-    doc.text(`IRATVA \u2014 ${title}`, 14, 22);
+    doc.text(`Blush & Brilliance \u2014 ${title}`, 14, 22);
 
     // Filters info
     doc.setFontSize(10);
@@ -313,8 +313,8 @@ export default function AdminReportsPage() {
         row.style_number,
         row.category,
         row.unitsSold,
-        `Rs ${Number(row.totalRevenue).toLocaleString("en-IN")}`,
-        `Rs ${Number(row.avgPrice.toFixed(2)).toLocaleString("en-IN")}`
+        `$${Number(row.totalRevenue).toLocaleString("en-US")}`,
+        `$${Number(row.avgPrice.toFixed(2)).toLocaleString("en-US")}`
       ]);
       
       // Add Totals row
@@ -324,19 +324,19 @@ export default function AdminReportsPage() {
         "-",
         "-",
         productReportData.reduce((sum, item) => sum + item.unitsSold, 0),
-        `Rs ${Number(productReportData.reduce((sum, item) => sum + item.totalRevenue, 0)).toLocaleString("en-IN")}`,
+        `$${Number(productReportData.reduce((sum, item) => sum + item.totalRevenue, 0)).toLocaleString("en-US")}`,
         "-"
       ]);
     } else {
       head = [["Order #", "Date", "Customer", "Items", "Payment", "Status", "Total Amount"]];
       body = orderReportData.map(row => [
         row.order_number,
-        new Date(row.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        new Date(row.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         row.customer_name,
         row.itemsString,
         getPaymentMethodLabel(row.payment_method),
         row.status,
-        `Rs ${Number(row.total).toLocaleString("en-IN")}`
+        `$${Number(row.total).toLocaleString("en-US")}`
       ]);
       
       body.push([
@@ -346,7 +346,7 @@ export default function AdminReportsPage() {
         "-",
         "-",
         "-",
-        `Rs ${Number(orderReportData.reduce((sum, item) => sum + item.total, 0)).toLocaleString("en-IN")}`
+        `$${Number(orderReportData.reduce((sum, item) => sum + item.total, 0)).toLocaleString("en-US")}`
       ]);
     }
 
@@ -355,16 +355,16 @@ export default function AdminReportsPage() {
       head: head,
       body: body,
       theme: "grid",
-      headStyles: { fillColor: [46, 49, 53] },
+      headStyles: { fillColor: [58, 45, 39] },
       styles: { fontSize: 8, cellPadding: 3 },
     });
 
     const finalY = doc.lastAutoTable.finalY + 10;
     doc.setFontSize(9);
-    doc.text(`Generated on ${new Date().toLocaleDateString("en-IN")}`, 14, finalY);
+    doc.text(`Generated on ${new Date().toLocaleDateString("en-US")}`, 14, finalY);
 
     const dateStr = new Date().toISOString().split("T")[0];
-    const filename = `IRATVA-${title.replace(" ", "-")}-${dateStr}.pdf`;
+    const filename = `BLUSH-BRILLIANCE-${title.replace(" ", "-")}-${dateStr}.pdf`;
     doc.save(filename);
   };
 
@@ -398,7 +398,7 @@ export default function AdminReportsPage() {
     } else {
       excelData = orderReportData.map(row => ({
         "Order #": row.order_number,
-        "Date": new Date(row.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        "Date": new Date(row.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
         "Customer": row.customer_name,
         "Items": row.itemsString,
         "Payment": getPaymentMethodLabel(row.payment_method),
@@ -421,8 +421,8 @@ export default function AdminReportsPage() {
     
     // Create a filters info sheet
     const filtersData = [
-      ["IRATVA - " + title],
-      ["Generated on", new Date().toLocaleDateString("en-IN")],
+      ["Blush & Brilliance - " + title],
+      ["Generated on", new Date().toLocaleDateString("en-US")],
       [],
       ["Date Range", dateRangeStr],
       ["Category", appliedFilters.category],
@@ -436,14 +436,14 @@ export default function AdminReportsPage() {
     XLSX.utils.book_append_sheet(wb, wsFilters, "Filters Info");
 
     const dateStr = new Date().toISOString().split("T")[0];
-    const filename = `IRATVA-${title.replace(" ", "-")}-${dateStr}.xlsx`;
+    const filename = `BLUSH-BRILLIANCE-${title.replace(" ", "-")}-${dateStr}.xlsx`;
     XLSX.writeFile(wb, filename);
   };
 
   if (reportsEnabled === null) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 rounded-full border-2 border-t-[#CDB38B] border-r-transparent border-b-transparent border-l-transparent animate-spin mb-4"></div>
+        <div className="w-8 h-8 rounded-full border-2 border-t-[#CFA886] border-r-transparent border-b-transparent border-l-transparent animate-spin mb-4"></div>
         <p className="font-inter text-[13px] text-[#888888] font-light uppercase tracking-wider">Verifying access...</p>
       </div>
     );
@@ -451,8 +451,8 @@ export default function AdminReportsPage() {
 
   if (reportsEnabled === false) {
     return (
-      <div className="bg-white rounded-lg border border-[#2E3135]/5 p-12 text-center shadow-sm max-w-lg mx-auto my-12">
-        <h2 className="font-serif text-[24px] text-[#2E3135] mb-2 uppercase tracking-wide">Access Restricted</h2>
+      <div className="bg-white rounded-lg border border-[#3A2D27]/5 p-12 text-center shadow-sm max-w-lg mx-auto my-12">
+        <h2 className="font-serif text-[24px] text-[#3A2D27] mb-2 uppercase tracking-wide">Access Restricted</h2>
         <p className="font-inter font-light text-[14px] text-[#888888]">
           This feature is not currently available.
         </p>
@@ -463,20 +463,20 @@ export default function AdminReportsPage() {
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="pb-5 border-b border-[#2E3135]/10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div className="pb-5 border-b border-[#3A2D27]/10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
             Reports
             <span className="font-inter text-[13px] text-[#888888] block mt-1 font-light normal-case">
               Analyze product performance and order trends.
             </span>
           </h1>
         </div>
-        <div className="flex bg-[#F3F1EC] p-1 rounded-md">
+        <div className="flex bg-[#F5EFEB] p-1 rounded-md">
           <button
             onClick={() => { setActiveTab("product"); setSortConfig({key: null, direction: 'asc'}); }}
             className={`px-4 py-2 font-inter text-[12px] font-medium tracking-wider uppercase transition-colors rounded ${
-              activeTab === "product" ? "bg-white text-[#2E3135] shadow-sm" : "text-[#888888] hover:text-[#2E3135]"
+              activeTab === "product" ? "bg-white text-[#3A2D27] shadow-sm" : "text-[#888888] hover:text-[#3A2D27]"
             }`}
           >
             Product Report
@@ -484,7 +484,7 @@ export default function AdminReportsPage() {
           <button
             onClick={() => { setActiveTab("order"); setSortConfig({key: null, direction: 'asc'}); }}
             className={`px-4 py-2 font-inter text-[12px] font-medium tracking-wider uppercase transition-colors rounded ${
-              activeTab === "order" ? "bg-white text-[#2E3135] shadow-sm" : "text-[#888888] hover:text-[#2E3135]"
+              activeTab === "order" ? "bg-white text-[#3A2D27] shadow-sm" : "text-[#888888] hover:text-[#3A2D27]"
             }`}
           >
             Order Report
@@ -493,10 +493,10 @@ export default function AdminReportsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-5 rounded-lg shadow-sm border border-[#2E3135]/5 space-y-4">
-        <div className="flex items-center gap-2 mb-2 border-b border-[#2E3135]/5 pb-3">
-          <Filter className="w-4 h-4 text-[#CDB38B]" />
-          <h3 className="font-inter text-[12px] font-semibold tracking-wider text-[#2E3135] uppercase">
+      <div className="bg-white p-5 rounded-lg shadow-sm border border-[#3A2D27]/5 space-y-4">
+        <div className="flex items-center gap-2 mb-2 border-b border-[#3A2D27]/5 pb-3">
+          <Filter className="w-4 h-4 text-[#CFA886]" />
+          <h3 className="font-inter text-[12px] font-semibold tracking-wider text-[#3A2D27] uppercase">
             Filter Options
           </h3>
         </div>
@@ -508,7 +508,7 @@ export default function AdminReportsPage() {
               type="date" 
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B]"
+              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886]"
             />
           </div>
           <div className="flex flex-col">
@@ -517,7 +517,7 @@ export default function AdminReportsPage() {
               type="date" 
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B]"
+              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886]"
             />
           </div>
           <div className="flex flex-col">
@@ -525,7 +525,7 @@ export default function AdminReportsPage() {
             <select 
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B]"
+              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886]"
             >
               {categories.map(cat => (
                 <option key={cat} value={cat}>{cat}</option>
@@ -537,7 +537,7 @@ export default function AdminReportsPage() {
             <select 
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B]"
+              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886]"
             >
               <option value="All">All</option>
               <option value="razorpay">Razorpay</option>
@@ -549,7 +549,7 @@ export default function AdminReportsPage() {
             <select 
               value={orderStatus}
               onChange={(e) => setOrderStatus(e.target.value)}
-              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B]"
+              className="bg-white border border-[#E0E0E0] rounded px-3 py-2 font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886]"
             >
               <option value="All">All</option>
               <option value="placed">Placed</option>
@@ -565,14 +565,14 @@ export default function AdminReportsPage() {
           <div className="flex gap-3">
             <button 
               onClick={handleDownloadPDF}
-              className="flex items-center gap-2 px-4 py-2 border border-[#E0E0E0] text-[#2E3135] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F3F1EC] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 border border-[#E0E0E0] text-[#3A2D27] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F5EFEB] transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               Download PDF
             </button>
             <button 
               onClick={handleDownloadExcel}
-              className="flex items-center gap-2 px-4 py-2 border border-[#E0E0E0] text-[#2E3135] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F3F1EC] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 border border-[#E0E0E0] text-[#3A2D27] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F5EFEB] transition-colors"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               Download Excel
@@ -582,14 +582,14 @@ export default function AdminReportsPage() {
           <div className="flex justify-end gap-3">
             <button 
               onClick={handleResetFilters}
-              className="flex items-center gap-1.5 px-4 py-2 border border-[#E0E0E0] text-[#888888] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F3F1EC] transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 border border-[#E0E0E0] text-[#888888] font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#F5EFEB] transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset Filters
             </button>
             <button 
               onClick={handleApplyFilters}
-              className="px-6 py-2 bg-[#2E3135] text-white font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#CDB38B] transition-colors shadow-sm"
+              className="px-6 py-2 bg-[#3A2D27] text-white font-inter text-[11px] font-semibold tracking-wider uppercase rounded hover:bg-[#CFA886] transition-colors shadow-sm"
             >
               Apply Filters
             </button>
@@ -598,22 +598,22 @@ export default function AdminReportsPage() {
       </div>
 
       {/* Content Area */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 overflow-hidden">
         {loading ? (
           /* Loading Skeleton */
           <div className="p-8 space-y-4">
             <div className="flex space-x-4 border-b border-gray-100 pb-4">
               {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-4 bg-[#F3F1EC] rounded w-full animate-pulse"></div>
+                <div key={i} className="h-4 bg-[#F5EFEB] rounded w-full animate-pulse"></div>
               ))}
             </div>
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex space-x-4 pt-2">
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
               </div>
             ))}
           </div>
@@ -623,71 +623,71 @@ export default function AdminReportsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
+                  <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
                     <th 
                       onClick={() => handleSort('name')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Product Name <SortIcon columnKey="name" />
                     </th>
                     <th 
                       onClick={() => handleSort('sku')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       SKU <SortIcon columnKey="sku" />
                     </th>
                     <th 
                       onClick={() => handleSort('style_number')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Style Number <SortIcon columnKey="style_number" />
                     </th>
                     <th 
                       onClick={() => handleSort('category')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Category <SortIcon columnKey="category" />
                     </th>
                     <th 
                       onClick={() => handleSort('unitsSold')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Units Sold <SortIcon columnKey="unitsSold" />
                     </th>
                     <th 
                       onClick={() => handleSort('totalRevenue')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-right cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-right cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Total Revenue <SortIcon columnKey="totalRevenue" />
                     </th>
                     <th 
                       onClick={() => handleSort('avgPrice')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-right cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-right cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Average Price <SortIcon columnKey="avgPrice" />
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+                <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                   {productReportData.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#F3F1EC]/20 transition-colors">
+                    <tr key={row.id} className="hover:bg-[#F5EFEB]/20 transition-colors">
                       <td className="p-5 font-medium">{row.name}</td>
-                      <td className="p-5 font-mono text-[12px] text-[#2E3135] whitespace-nowrap">{row.sku}</td>
-                      <td className="p-5 font-mono text-[12px] text-[#2E3135]/80 whitespace-nowrap">{row.style_number}</td>
+                      <td className="p-5 font-mono text-[12px] text-[#3A2D27] whitespace-nowrap">{row.sku}</td>
+                      <td className="p-5 font-mono text-[12px] text-[#3A2D27]/80 whitespace-nowrap">{row.style_number}</td>
                       <td className="p-5 text-gray-500 uppercase text-[11px] font-semibold tracking-wider">{row.category}</td>
                       <td className="p-5 text-center font-medium">{row.unitsSold}</td>
-                      <td className="p-5 text-right font-medium text-[14px]">₹{Number(row.totalRevenue).toLocaleString("en-IN")}</td>
-                      <td className="p-5 text-right text-gray-500">₹{Number(row.avgPrice.toFixed(2)).toLocaleString("en-IN")}</td>
+                      <td className="p-5 text-right font-medium text-[14px]">${Number(row.totalRevenue).toLocaleString("en-US")}</td>
+                      <td className="p-5 text-right text-gray-500">${Number(row.avgPrice.toFixed(2)).toLocaleString("en-US")}</td>
                     </tr>
                   ))}
                   {/* Summary Row */}
-                  <tr className="bg-[#F3F1EC]/40 border-t-2 border-[#E0E0E0]">
-                    <td colSpan="4" className="p-5 font-inter text-[12px] font-bold uppercase tracking-wider text-[#2E3135] text-right">Totals:</td>
-                    <td className="p-5 text-center font-bold text-[#2E3135]">
+                  <tr className="bg-[#F5EFEB]/40 border-t-2 border-[#E0E0E0]">
+                    <td colSpan="4" className="p-5 font-inter text-[12px] font-bold uppercase tracking-wider text-[#3A2D27] text-right">Totals:</td>
+                    <td className="p-5 text-center font-bold text-[#3A2D27]">
                       {productReportData.reduce((sum, item) => sum + item.unitsSold, 0)}
                     </td>
-                    <td className="p-5 text-right font-bold text-[14px] text-[#2E3135]">
-                      ₹{Number(productReportData.reduce((sum, item) => sum + item.totalRevenue, 0)).toLocaleString("en-IN")}
+                    <td className="p-5 text-right font-bold text-[14px] text-[#3A2D27]">
+                      ${Number(productReportData.reduce((sum, item) => sum + item.totalRevenue, 0)).toLocaleString("en-US")}
                     </td>
                     <td className="p-5"></td>
                   </tr>
@@ -707,57 +707,57 @@ export default function AdminReportsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
+                  <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
                     <th 
                       onClick={() => handleSort('order_number')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Order # <SortIcon columnKey="order_number" />
                     </th>
                     <th 
                       onClick={() => handleSort('date')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Date <SortIcon columnKey="date" />
                     </th>
                     <th 
                       onClick={() => handleSort('customer_name')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Customer <SortIcon columnKey="customer_name" />
                     </th>
                     <th 
                       onClick={() => handleSort('itemsString')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase cursor-pointer hover:text-[#2E3135] transition-colors max-w-xs"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase cursor-pointer hover:text-[#3A2D27] transition-colors max-w-xs"
                     >
                       Items <SortIcon columnKey="itemsString" />
                     </th>
                     <th 
                       onClick={() => handleSort('payment_method')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Payment <SortIcon columnKey="payment_method" />
                     </th>
                     <th 
                       onClick={() => handleSort('status')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Status <SortIcon columnKey="status" />
                     </th>
                     <th 
                       onClick={() => handleSort('total')} 
-                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-right cursor-pointer hover:text-[#2E3135] transition-colors"
+                      className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-right cursor-pointer hover:text-[#3A2D27] transition-colors"
                     >
                       Total Amount <SortIcon columnKey="total" />
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+                <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                   {orderReportData.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#F3F1EC]/20 transition-colors">
+                    <tr key={row.id} className="hover:bg-[#F5EFEB]/20 transition-colors">
                       <td className="p-5 font-mono text-[12px] font-medium">{row.order_number}</td>
                       <td className="p-5 text-gray-500 whitespace-nowrap">
-                        {new Date(row.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                        {new Date(row.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </td>
                       <td className="p-5 font-medium">{row.customer_name}</td>
                       <td className="p-5 text-gray-500 max-w-xs truncate" title={row.itemsString}>{row.itemsString}</td>
@@ -767,14 +767,14 @@ export default function AdminReportsPage() {
                           {row.status}
                         </span>
                       </td>
-                      <td className="p-5 text-right font-medium text-[14px]">₹{Number(row.total).toLocaleString("en-IN")}</td>
+                      <td className="p-5 text-right font-medium text-[14px]">${Number(row.total).toLocaleString("en-US")}</td>
                     </tr>
                   ))}
                   {/* Summary Row */}
-                  <tr className="bg-[#F3F1EC]/40 border-t-2 border-[#E0E0E0]">
-                    <td colSpan="6" className="p-5 font-inter text-[12px] font-bold uppercase tracking-wider text-[#2E3135] text-right">Total Revenue:</td>
-                    <td className="p-5 text-right font-bold text-[14px] text-[#2E3135]">
-                      ₹{Number(orderReportData.reduce((sum, item) => sum + item.total, 0)).toLocaleString("en-IN")}
+                  <tr className="bg-[#F5EFEB]/40 border-t-2 border-[#E0E0E0]">
+                    <td colSpan="6" className="p-5 font-inter text-[12px] font-bold uppercase tracking-wider text-[#3A2D27] text-right">Total Revenue:</td>
+                    <td className="p-5 text-right font-bold text-[14px] text-[#3A2D27]">
+                      ${Number(orderReportData.reduce((sum, item) => sum + item.total, 0)).toLocaleString("en-US")}
                     </td>
                   </tr>
                 </tbody>

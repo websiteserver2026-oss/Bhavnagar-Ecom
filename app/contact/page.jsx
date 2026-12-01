@@ -38,7 +38,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
       <Navbar />
 
       {/* Main Container with 80px top and bottom padding */}
@@ -46,14 +46,14 @@ export default function ContactPage() {
         
         {/* Section 1: Page Header */}
         <div className="flex flex-col items-center mb-16 text-center">
-          <h1 className="font-cormorant font-normal text-[48px] text-[#2E3135] tracking-wide leading-tight mb-3">
+          <h1 className="font-cormorant font-normal text-[48px] text-[#3A2D27] tracking-wide leading-tight mb-3">
             Contact Us
           </h1>
           <p className="font-inter font-light text-[16px] text-[#888888]">
             We&apos;d love to hear from you
           </p>
           {/* Thin gold divider line */}
-          <div className="w-16 h-[1px] bg-[#CDB38B] mt-5"></div>
+          <div className="w-16 h-[1px] bg-[#CFA886] mt-5"></div>
         </div>
 
         {/* Page layout: two columns on desktop, stacked on mobile */}
@@ -78,27 +78,27 @@ export default function ContactPage() {
             
             {/* Section 3: Store Details */}
             <div className="space-y-3">
-              <div className="flex items-start gap-3.5 text-[14px] font-inter text-[#2E3135] leading-relaxed">
-                <MapPin className="w-5 h-5 text-[#CDB38B] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3.5 text-[14px] font-inter text-[#3A2D27] leading-relaxed">
+                <MapPin className="w-5 h-5 text-[#CFA886] shrink-0 mt-0.5" />
                 <span>Princess Plaza, Mini Bazar, 9th Floor, Office 905, Surat, Gujarat 395003</span>
               </div>
               
-              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#2E3135]">
-                <Phone className="w-5 h-5 text-[#CDB38B] shrink-0" />
-                <a href="tel:+919023454014" className="hover:text-[#CDB38B] transition-colors">
+              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#3A2D27]">
+                <Phone className="w-5 h-5 text-[#CFA886] shrink-0" />
+                <a href="tel:+919023454014" className="hover:text-[#CFA886] transition-colors">
                   +91 90234 54014
                 </a>
               </div>
               
-              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#2E3135]">
-                <Mail className="w-5 h-5 text-[#CDB38B] shrink-0" />
-                <a href="mailto:verifytatvaan@gmail.com" className="hover:text-[#CDB38B] transition-colors">
+              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#3A2D27]">
+                <Mail className="w-5 h-5 text-[#CFA886] shrink-0" />
+                <a href="mailto:verifytatvaan@gmail.com" className="hover:text-[#CFA886] transition-colors">
                   verifytatvaan@gmail.com
                 </a>
               </div>
               
-              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#2E3135]">
-                <Clock className="w-5 h-5 text-[#CDB38B] shrink-0" />
+              <div className="flex items-center gap-3.5 text-[14px] font-inter text-[#3A2D27]">
+                <Clock className="w-5 h-5 text-[#CFA886] shrink-0" />
                 <span>Monday – Saturday, 10:00 AM – 7:00 PM</span>
               </div>
             </div>
@@ -106,7 +106,7 @@ export default function ContactPage() {
             {/* Section 4: WhatsApp Button */}
             <div>
               <a
-                href="https://wa.me/919023454014?text=Hello%20IRATVA%2C%20I%20have%20an%20enquiry"
+                href="https://wa.me/919023454014?text=Hello%20Blush & Brilliance%2C%20I%20have%20an%20enquiry"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center bg-[#25D366] text-white py-[14px] text-[13px] font-inter font-medium tracking-[1.5px] uppercase hover:bg-[#20ba56] transition-colors rounded-none"
@@ -116,15 +116,15 @@ export default function ContactPage() {
             </div>
 
             {/* Section 5: Enquiry Form */}
-            <div className="border-t border-[#F3F1EC] pt-8">
+            <div className="border-t border-[#F5EFEB] pt-8">
               {submitted ? (
-                <div className="bg-white p-8 text-center rounded border border-[#CDB38B]/30 shadow-sm animate-in fade-in duration-300">
-                  <p className="font-inter font-medium text-[16px] text-[#CDB38B] leading-relaxed">
+                <div className="bg-white p-8 text-center rounded border border-[#CFA886]/30 shadow-sm animate-in fade-in duration-300">
+                  <p className="font-inter font-medium text-[16px] text-[#CFA886] leading-relaxed">
                     Thank you! We will get back to you within 24 hours.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 font-inter text-[12px] text-[#2E3135] hover:text-[#CDB38B] underline uppercase tracking-wider transition-colors"
+                    className="mt-6 font-inter text-[12px] text-[#3A2D27] hover:text-[#CFA886] underline uppercase tracking-wider transition-colors"
                   >
                     Send another message
                   </button>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                   <div>
                     <label 
                       htmlFor="name" 
-                      className="block font-inter font-medium text-[13px] text-[#2E3135] uppercase tracking-[1.5px] mb-2"
+                      className="block font-inter font-medium text-[13px] text-[#3A2D27] uppercase tracking-[1.5px] mb-2"
                     >
                       Full Name
                     </label>
@@ -145,7 +145,7 @@ export default function ContactPage() {
                       required
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-[#2E3135] px-3 py-3 text-[15px] font-inter text-[#2E3135] focus:outline-none focus:border-[#CDB38B] transition-colors rounded-none"
+                      className="w-full bg-white border border-[#3A2D27] px-3 py-3 text-[15px] font-inter text-[#3A2D27] focus:outline-none focus:border-[#CFA886] transition-colors rounded-none"
                       placeholder="Enter your full name"
                     />
                   </div>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                   <div>
                     <label 
                       htmlFor="email" 
-                      className="block font-inter font-medium text-[13px] text-[#2E3135] uppercase tracking-[1.5px] mb-2"
+                      className="block font-inter font-medium text-[13px] text-[#3A2D27] uppercase tracking-[1.5px] mb-2"
                     >
                       Email Address
                     </label>
@@ -164,7 +164,7 @@ export default function ContactPage() {
                       required
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-[#2E3135] px-3 py-3 text-[15px] font-inter text-[#2E3135] focus:outline-none focus:border-[#CDB38B] transition-colors rounded-none"
+                      className="w-full bg-white border border-[#3A2D27] px-3 py-3 text-[15px] font-inter text-[#3A2D27] focus:outline-none focus:border-[#CFA886] transition-colors rounded-none"
                       placeholder="Enter your email address"
                     />
                   </div>
@@ -172,7 +172,7 @@ export default function ContactPage() {
                   <div>
                     <label 
                       htmlFor="phone" 
-                      className="block font-inter font-medium text-[13px] text-[#2E3135] uppercase tracking-[1.5px] mb-2"
+                      className="block font-inter font-medium text-[13px] text-[#3A2D27] uppercase tracking-[1.5px] mb-2"
                     >
                       Phone Number
                     </label>
@@ -183,7 +183,7 @@ export default function ContactPage() {
                       required
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-[#2E3135] px-3 py-3 text-[15px] font-inter text-[#2E3135] focus:outline-none focus:border-[#CDB38B] transition-colors rounded-none"
+                      className="w-full bg-white border border-[#3A2D27] px-3 py-3 text-[15px] font-inter text-[#3A2D27] focus:outline-none focus:border-[#CFA886] transition-colors rounded-none"
                       placeholder="Enter your phone number"
                     />
                   </div>
@@ -191,7 +191,7 @@ export default function ContactPage() {
                   <div>
                     <label 
                       htmlFor="message" 
-                      className="block font-inter font-medium text-[13px] text-[#2E3135] uppercase tracking-[1.5px] mb-2"
+                      className="block font-inter font-medium text-[13px] text-[#3A2D27] uppercase tracking-[1.5px] mb-2"
                     >
                       Message
                     </label>
@@ -202,14 +202,14 @@ export default function ContactPage() {
                       rows={4}
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full bg-white border border-[#2E3135] px-3 py-3 text-[15px] font-inter text-[#2E3135] focus:outline-none focus:border-[#CDB38B] transition-colors rounded-none resize-none"
+                      className="w-full bg-white border border-[#3A2D27] px-3 py-3 text-[15px] font-inter text-[#3A2D27] focus:outline-none focus:border-[#CFA886] transition-colors rounded-none resize-none"
                       placeholder="Write your message here"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-[#2E3135] text-white py-[14px] text-[13px] font-inter font-medium tracking-[1.5px] uppercase hover:bg-[#CDB38B] transition-colors rounded-none cursor-pointer"
+                    className="w-full bg-[#3A2D27] text-white py-[14px] text-[13px] font-inter font-medium tracking-[1.5px] uppercase hover:bg-[#CFA886] transition-colors rounded-none cursor-pointer"
                   >
                     SEND MESSAGE
                   </button>

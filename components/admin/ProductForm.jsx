@@ -42,7 +42,7 @@ const settingStyles = [
   "Crown Setting", "Micro Pavé", "Channel Set Solitaire", "Floating Ring"
 ];
 
-const karats = ["9K", "10K", "14K", "18K", "22K"];
+const karats = ["14K", "18K", "10K", "9K", "Platinum"];
 
 const categoryPrefixMap = {
   "rings": "RIN",
@@ -145,23 +145,23 @@ function ImageUploadBox({ label, index, currentUrl, setImages, isRequired, hasEr
 
   return (
     <div className="flex flex-col space-y-2">
-      <label className="font-inter text-[10px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center min-h-[30px] flex items-center justify-center">
+      <label className="font-inter text-[10px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center min-h-[30px] flex items-center justify-center">
         {label} {isRequired && <span className="text-red-500 ml-1">*</span>}
       </label>
       
-      <div className={`relative aspect-square border-2 border-dashed rounded-md flex flex-col items-center justify-center bg-[#FBFBFA] overflow-hidden group hover:border-[#CDB38B] transition-colors ${
+      <div className={`relative aspect-square border-2 border-dashed rounded-md flex flex-col items-center justify-center bg-[#FDFCFB] overflow-hidden group hover:border-[#CFA886] transition-colors ${
         hasError ? "border-red-400" : "border-[#E5E5E5]"
       }`}>
         {uploading ? (
           <div className="flex flex-col items-center space-y-2">
-            <div className="w-5 h-5 border-2 border-[#CDB38B]/20 border-t-[#CDB38B] rounded-full animate-spin"></div>
+            <div className="w-5 h-5 border-2 border-[#CFA886]/20 border-t-[#CFA886] rounded-full animate-spin"></div>
             <span className="font-inter text-[10px] text-[#888] uppercase tracking-widest">Uploading...</span>
           </div>
         ) : currentUrl ? (
           <>
             <img src={currentUrl} alt={label} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <label className="cursor-pointer px-4 py-2 bg-white text-[#2E3135] font-inter text-[11px] uppercase tracking-wider font-semibold hover:bg-[#F3F1EC] transition-colors mb-2">
+              <label className="cursor-pointer px-4 py-2 bg-white text-[#3A2D27] font-inter text-[11px] uppercase tracking-wider font-semibold hover:bg-[#F5EFEB] transition-colors mb-2">
                 Change
                 <input type="file" className="hidden" accept="image/jpeg, image/png, image/webp" onChange={handleFileChange} />
               </label>
@@ -171,7 +171,7 @@ function ImageUploadBox({ label, index, currentUrl, setImages, isRequired, hasEr
             </div>
           </>
         ) : (
-          <label className="cursor-pointer w-full h-full flex flex-col items-center justify-center text-[#888] hover:text-[#CDB38B] transition-colors">
+          <label className="cursor-pointer w-full h-full flex flex-col items-center justify-center text-[#888] hover:text-[#CFA886] transition-colors">
             <svg className="w-6 h-6 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
             </svg>
@@ -260,27 +260,27 @@ function VideoUploadBox({ label, currentUrl, setVideoUrl }) {
 
   return (
     <div className="flex flex-col space-y-2">
-      <label className="font-inter text-[10px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center min-h-[30px] flex items-center justify-center">
+      <label className="font-inter text-[10px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center min-h-[30px] flex items-center justify-center">
         {label}
       </label>
       
-      <div className={`relative aspect-square border-2 border-dashed rounded-md flex flex-col items-center justify-center bg-[#FBFBFA] overflow-hidden group hover:border-[#CDB38B] transition-colors border-[#E5E5E5]`}>
+      <div className={`relative aspect-square border-2 border-dashed rounded-md flex flex-col items-center justify-center bg-[#FDFCFB] overflow-hidden group hover:border-[#CFA886] transition-colors border-[#E5E5E5]`}>
         {uploading ? (
           <div className="flex flex-col items-center space-y-2">
-            <div className="w-5 h-5 border-2 border-[#CDB38B]/20 border-t-[#CDB38B] rounded-full animate-spin"></div>
+            <div className="w-5 h-5 border-2 border-[#CFA886]/20 border-t-[#CFA886] rounded-full animate-spin"></div>
             <span className="font-inter text-[10px] text-[#888] uppercase tracking-widest">Uploading...</span>
           </div>
         ) : currentUrl ? (
           <>
             <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100">
-              <svg className="w-8 h-8 text-[#CDB38B] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <svg className="w-8 h-8 text-[#CFA886] mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span className="font-inter text-[10px] text-gray-500 truncate max-w-[80%]">Video Uploaded</span>
             </div>
             <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <label className="cursor-pointer px-4 py-2 bg-white text-[#2E3135] font-inter text-[11px] uppercase tracking-wider font-semibold hover:bg-[#F3F1EC] transition-colors mb-2">
+              <label className="cursor-pointer px-4 py-2 bg-white text-[#3A2D27] font-inter text-[11px] uppercase tracking-wider font-semibold hover:bg-[#F5EFEB] transition-colors mb-2">
                 Change
                 <input type="file" className="hidden" accept="video/mp4" onChange={handleFileChange} />
               </label>
@@ -290,7 +290,7 @@ function VideoUploadBox({ label, currentUrl, setVideoUrl }) {
             </div>
           </>
         ) : (
-          <label className="cursor-pointer w-full h-full flex flex-col items-center justify-center text-[#888] hover:text-[#CDB38B] transition-colors">
+          <label className="cursor-pointer w-full h-full flex flex-col items-center justify-center text-[#888] hover:text-[#CFA886] transition-colors">
             <svg className="w-6 h-6 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
@@ -852,15 +852,15 @@ export default function ProductForm({ productId }) {
 
   if (fetching) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 animate-pulse space-y-6">
-        <div className="h-8 bg-[#F3F1EC] rounded w-1/4"></div>
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 animate-pulse space-y-6">
+        <div className="h-8 bg-[#F5EFEB] rounded w-1/4"></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="h-12 bg-[#F3F1EC] rounded"></div>
-          <div className="h-12 bg-[#F3F1EC] rounded"></div>
-          <div className="h-12 bg-[#F3F1EC] rounded"></div>
-          <div className="h-12 bg-[#F3F1EC] rounded"></div>
+          <div className="h-12 bg-[#F5EFEB] rounded"></div>
+          <div className="h-12 bg-[#F5EFEB] rounded"></div>
+          <div className="h-12 bg-[#F5EFEB] rounded"></div>
+          <div className="h-12 bg-[#F5EFEB] rounded"></div>
         </div>
-        <div className="h-32 bg-[#F3F1EC] rounded"></div>
+        <div className="h-32 bg-[#F5EFEB] rounded"></div>
       </div>
     );
   }
@@ -902,11 +902,11 @@ export default function ProductForm({ productId }) {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
         
         {/* Left Column: Form Fields */}
-        <div className="xl:col-span-2 bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 space-y-6">
+        <div className="xl:col-span-2 bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Product Name */}
             <div className="flex flex-col space-y-1.5 md:col-span-2">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Product Name <span className="text-red-500">*</span>
               </label>
               <input
@@ -915,7 +915,7 @@ export default function ProductForm({ productId }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Solitaire Diamond Ring"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !name ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
@@ -923,7 +923,7 @@ export default function ProductForm({ productId }) {
 
             {/* SKU (Auto-Generated) */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 SKU (Auto-Generated)
               </label>
               <input
@@ -931,13 +931,13 @@ export default function ProductForm({ productId }) {
                 readOnly
                 value={sku}
                 placeholder="Auto-generating..."
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-[#FBFBFA] rounded-md font-inter text-[13px] text-gray-500 focus:outline-none cursor-not-allowed"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-[#FDFCFB] rounded-md font-inter text-[13px] text-gray-500 focus:outline-none cursor-not-allowed"
               />
             </div>
 
             {/* Style Number */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Style Number <span className="text-red-500">*</span>
               </label>
               <input
@@ -946,7 +946,7 @@ export default function ProductForm({ productId }) {
                 value={styleNumber}
                 onChange={(e) => setStyleNumber(e.target.value)}
                 placeholder="e.g. your internal style/reference number"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !styleNumber ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
@@ -954,13 +954,13 @@ export default function ProductForm({ productId }) {
 
             {/* Category */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Category <span className="text-red-500">*</span>
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-white rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all cursor-pointer capitalize"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-white rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all cursor-pointer capitalize"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -972,13 +972,13 @@ export default function ProductForm({ productId }) {
 
             {/* Setting Style */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Setting Style
               </label>
               <select
                 value={settingStyle}
                 onChange={(e) => setSettingStyle(e.target.value)}
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-white rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all cursor-pointer capitalize"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-white rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all cursor-pointer capitalize"
               >
                 <option value="">None</option>
                 {settingStyles.map((style) => (
@@ -991,17 +991,17 @@ export default function ProductForm({ productId }) {
 
             {/* Karat */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Available Karats <span className="text-red-500">*</span>
               </label>
               <div className="flex flex-wrap gap-3 mt-1">
                 {karats.map((k) => (
-                  <label key={k} className="flex items-center space-x-2 cursor-pointer font-inter text-[13px] text-[#2E3135]">
+                  <label key={k} className="flex items-center space-x-2 cursor-pointer font-inter text-[13px] text-[#3A2D27]">
                     <input
                       type="checkbox"
                       checked={availableKarats.includes(k)}
                       onChange={() => handleKaratToggle(k)}
-                      className="w-4 h-4 text-[#2E3135] bg-white border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#2E3135]"
+                      className="w-4 h-4 text-[#3A2D27] bg-white border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#3A2D27]"
                     />
                     <span>{k}</span>
                   </label>
@@ -1011,36 +1011,36 @@ export default function ProductForm({ productId }) {
 
             {/* Price */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Price (Auto-Calculated) (₹)
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Price (Auto-Calculated) ($ USD)
               </label>
               <input
                 type="number"
                 readOnly
                 value={finalPrice}
                 placeholder="Auto-calculated..."
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-[#FBFBFA] rounded-md font-inter text-[13px] text-gray-500 focus:outline-none cursor-not-allowed"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] bg-[#FDFCFB] rounded-md font-inter text-[13px] text-gray-500 focus:outline-none cursor-not-allowed"
               />
             </div>
 
             {/* Compare Price */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Compare Price (Original Crossed-out, ₹)
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Compare Price (Original Crossed-out, $ USD)
               </label>
               <input
                 type="number"
                 min="0"
                 value={comparePrice}
                 onChange={(e) => setComparePrice(e.target.value)}
-                placeholder="e.g. 22000"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                placeholder="e.g. 1250"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Metal Type */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Metal Type
               </label>
               <input
@@ -1048,13 +1048,13 @@ export default function ProductForm({ productId }) {
                 value={metalType}
                 onChange={(e) => setMetalType(e.target.value)}
                 placeholder="e.g. gold"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Stone Type */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Stone Type
               </label>
               <input
@@ -1062,13 +1062,13 @@ export default function ProductForm({ productId }) {
                 value={stoneType}
                 onChange={(e) => setStoneType(e.target.value)}
                 placeholder="e.g. lab diamond"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Weight */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Weight in grams <span className="text-red-500">*</span>
               </label>
               <input
@@ -1079,7 +1079,7 @@ export default function ProductForm({ productId }) {
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
                 placeholder="e.g. 2.3"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !weight ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
@@ -1087,7 +1087,7 @@ export default function ProductForm({ productId }) {
 
             {/* Stock */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Stock Quantity
               </label>
               <input
@@ -1096,13 +1096,13 @@ export default function ProductForm({ productId }) {
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
                 placeholder="e.g. 50"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Section Divider */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
-              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
+              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                 Gold Rate Pricing Settings
               </h3>
               <p className="font-inter text-[12px] text-[#888888] mb-4 font-light">
@@ -1112,7 +1112,7 @@ export default function ProductForm({ productId }) {
 
             {/* Net Gold Weight (grams) */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Net Gold Weight (grams) <span className="text-red-500">*</span>
               </label>
               <input
@@ -1123,7 +1123,7 @@ export default function ProductForm({ productId }) {
                 value={netGoldWeight}
                 onChange={(e) => setNetGoldWeight(e.target.value)}
                 placeholder="e.g. 5.25"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !netGoldWeight ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
@@ -1131,8 +1131,8 @@ export default function ProductForm({ productId }) {
 
             {/* Diamond Net Amount */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Diamond Net Amount (₹) <span className="text-red-500">*</span>
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Diamond Net Amount ($ USD) <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -1140,8 +1140,8 @@ export default function ProductForm({ productId }) {
                 min="0"
                 value={diamondNetAmount}
                 onChange={(e) => setDiamondNetAmount(e.target.value)}
-                placeholder="e.g. 0"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                placeholder="e.g. 350"
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !diamondNetAmount ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
@@ -1149,23 +1149,23 @@ export default function ProductForm({ productId }) {
 
             {/* Making Net Amount */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Making Net Amount (₹)
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Craftsmanship / Making Net Amount ($ USD)
               </label>
               <input
                 type="number"
                 min="0"
                 value={makingNetAmount}
                 onChange={(e) => setMakingNetAmount(e.target.value)}
-                placeholder="e.g. 0"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                placeholder="e.g. 75"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Other Net Amount */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Other Net Amount (₹)
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Other Net Amount ($ USD)
               </label>
               <input
                 type="number"
@@ -1173,13 +1173,13 @@ export default function ProductForm({ productId }) {
                 value={otherNetAmount}
                 onChange={(e) => setOtherNetAmount(e.target.value)}
                 placeholder="e.g. 0"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Other Diamond Weight */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Other Diamond Weight (ct)
               </label>
               <input
@@ -1189,14 +1189,14 @@ export default function ProductForm({ productId }) {
                 value={otherDiamondWeight}
                 onChange={(e) => setOtherDiamondWeight(e.target.value)}
                 placeholder="e.g. 0.5"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
-            {/* GST % */}
+            {/* Tax % */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                GST % <span className="text-red-500">*</span>
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Tax % <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -1206,39 +1206,39 @@ export default function ProductForm({ productId }) {
                 max="100"
                 value={gstPercentage}
                 onChange={(e) => setGstPercentage(e.target.value)}
-                placeholder="e.g. 3"
-                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${
+                placeholder="e.g. 0"
+                className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${
                   validated && !gstPercentage ? "border-red-400 focus:border-red-400" : "border-[#E5E5E5]"
                 }`}
               />
             </div>
 
             {/* Section Divider for Attributes */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
-              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
+              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                 Product Attributes & Details
               </h3>
             </div>
 
             {/* Size Options */}
             <div className="flex flex-col space-y-1.5 md:col-span-2">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Size Options (comma separated)
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                US Ring Size Options (comma separated)
               </label>
               <input
                 type="text"
                 value={sizesStr}
                 onChange={(e) => setSizesStr(e.target.value)}
-                placeholder="e.g. 5, 6, 7, 8"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                placeholder="e.g. 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
             {/* Diamond Price Matrix */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
               <div className="flex justify-between items-center mb-4">
                 <div>
-                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                     Diamond Price by Shape & Weight
                   </h3>
                   <p className="font-inter text-[12px] text-[#888888] font-light">
@@ -1248,16 +1248,16 @@ export default function ProductForm({ productId }) {
                 <button
                   type="button"
                   onClick={handleAddDiamondPrice}
-                  className="px-4 py-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
+                  className="px-4 py-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
                 >
                   + Add Option
                 </button>
               </div>
 
               {diamondPriceMatrix.map((variant, index) => (
-                <div key={index} className="mb-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FBFBFA] space-y-4">
+                <div key={index} className="mb-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FDFCFB] space-y-4">
                   <div className="flex justify-between items-start">
-                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#2E3135]">Option {index + 1}</h4>
+                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#3A2D27]">Option {index + 1}</h4>
                     <button
                       type="button"
                       onClick={() => handleRemoveDiamondPrice(index)}
@@ -1269,11 +1269,11 @@ export default function ProductForm({ productId }) {
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Shape *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Shape *</label>
                       <select
                         value={variant.shape_id}
                         onChange={(e) => handleDiamondPriceChange(index, "shape_id", e.target.value)}
-                        className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all bg-white"
+                        className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all bg-white"
                       >
                         {['round', 'princess', 'oval', 'cushion', 'emerald', 'pear', 'marquise', 'radiant', 'asscher', 'heart', 'trillion', 'baguette', 'triangle'].map(s => (
                           <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
@@ -1281,7 +1281,7 @@ export default function ProductForm({ productId }) {
                       </select>
                     </div>
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Weight *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Weight *</label>
                       <div className="relative">
                         <input
                           type="number"
@@ -1289,20 +1289,20 @@ export default function ProductForm({ productId }) {
                           value={variant.weight ? String(variant.weight).replace(/[^\d.]/g, '') : ''}
                           onChange={(e) => handleDiamondPriceChange(index, "weight", e.target.value)}
                           placeholder="e.g. 1.00"
-                          className={`w-full px-4 py-2.5 pr-8 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && !variant.weight ? "border-red-400" : "border-[#E5E5E5]"}`}
+                          className={`w-full px-4 py-2.5 pr-8 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && !variant.weight ? "border-red-400" : "border-[#E5E5E5]"}`}
                         />
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 font-inter text-[13px] text-[#888888] pointer-events-none">ct</span>
                       </div>
                     </div>
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Diamond Price (₹) *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Diamond Price ($ USD) *</label>
                       <input
                         type="number"
                         min="0"
                         value={variant.diamond_net_amount}
                         onChange={(e) => handleDiamondPriceChange(index, "diamond_net_amount", e.target.value ? parseFloat(e.target.value) : "")}
-                        placeholder="e.g. 15000"
-                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && (variant.diamond_net_amount === "" || variant.diamond_net_amount === undefined || variant.diamond_net_amount === null) ? "border-red-400" : "border-[#E5E5E5]"}`}
+                        placeholder="e.g. 350"
+                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && (variant.diamond_net_amount === "" || variant.diamond_net_amount === undefined || variant.diamond_net_amount === null) ? "border-red-400" : "border-[#E5E5E5]"}`}
                       />
                     </div>
                   </div>
@@ -1311,10 +1311,10 @@ export default function ProductForm({ productId }) {
             </div>
 
             {/* Size Weight Variants */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
               <div className="flex justify-between items-center mb-4">
                 <div>
-                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                     Size Weight Options
                   </h3>
                   <p className="font-inter text-[12px] text-[#888888] font-light">
@@ -1324,16 +1324,16 @@ export default function ProductForm({ productId }) {
                 <button
                   type="button"
                   onClick={handleAddSizeWeight}
-                  className="px-4 py-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
+                  className="px-4 py-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
                 >
                   + Add Option
                 </button>
               </div>
 
               {sizeWeightVariants.map((variant, index) => (
-                <div key={index} className="mb-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FBFBFA] space-y-4">
+                <div key={index} className="mb-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FDFCFB] space-y-4">
                   <div className="flex justify-between items-start">
-                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#2E3135]">Option {index + 1}</h4>
+                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#3A2D27]">Option {index + 1}</h4>
                     <button
                       type="button"
                       onClick={() => handleRemoveSizeWeight(index)}
@@ -1345,17 +1345,17 @@ export default function ProductForm({ productId }) {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Size *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Size *</label>
                       <input
                         type="text"
                         value={variant.size}
                         onChange={(e) => handleSizeWeightChange(index, "size", e.target.value)}
                         placeholder="e.g. 6"
-                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && !variant.size ? "border-red-400" : "border-[#E5E5E5]"}`}
+                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && !variant.size ? "border-red-400" : "border-[#E5E5E5]"}`}
                       />
                     </div>
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Net Gold Weight (grams) *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Net Gold Weight (grams) *</label>
                       <input
                         type="number"
                         step="0.001"
@@ -1363,7 +1363,7 @@ export default function ProductForm({ productId }) {
                         value={variant.net_gold_weight}
                         onChange={(e) => handleSizeWeightChange(index, "net_gold_weight", e.target.value ? parseFloat(e.target.value) : "")}
                         placeholder="e.g. 3.2"
-                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && (variant.net_gold_weight === "" || variant.net_gold_weight === undefined || variant.net_gold_weight === null) ? "border-red-400" : "border-[#E5E5E5]"}`}
+                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && (variant.net_gold_weight === "" || variant.net_gold_weight === undefined || variant.net_gold_weight === null) ? "border-red-400" : "border-[#E5E5E5]"}`}
                       />
                     </div>
                   </div>
@@ -1373,10 +1373,10 @@ export default function ProductForm({ productId }) {
 
             {/* Colour Options */}
             {colourVariants.length === 0 && (
-              <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
+              <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
                 <div className="flex justify-between items-center mb-4">
                   <div>
-                    <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+                    <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                       Colour Options
                     </h3>
                     <p className="font-inter text-[12px] text-[#888888] font-light">
@@ -1386,7 +1386,7 @@ export default function ProductForm({ productId }) {
                   <button
                     type="button"
                     onClick={handleAddSimpleColour}
-                    className="px-4 py-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
+                    className="px-4 py-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
                   >
                     + Add Colour
                   </button>
@@ -1394,20 +1394,20 @@ export default function ProductForm({ productId }) {
 
                 <div className="space-y-4">
                   {simpleColours.map((item, index) => (
-                    <div key={index} className="flex flex-col md:flex-row md:items-end gap-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FBFBFA]">
+                    <div key={index} className="flex flex-col md:flex-row md:items-end gap-4 p-4 border border-[#E5E5E5] rounded-md bg-[#FDFCFB]">
                       <div className="flex-1 flex flex-col space-y-1.5">
-                        <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Colour Name *</label>
+                        <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Colour Name *</label>
                         <input
                           type="text"
                           value={item.name}
                           onChange={(e) => handleSimpleColourChange(index, "name", e.target.value)}
                           placeholder="e.g. Gold"
-                          className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && !item.name ? "border-red-400" : "border-[#E5E5E5]"}`}
+                          className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && !item.name ? "border-red-400" : "border-[#E5E5E5]"}`}
                         />
                       </div>
                       
                       <div className="flex flex-col space-y-1.5 md:w-64">
-                        <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Swatch Colour</label>
+                        <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Swatch Colour</label>
                         <div className="flex items-center space-x-3">
                           <input
                             type="color"
@@ -1421,7 +1421,7 @@ export default function ProductForm({ productId }) {
                             onChange={(e) => handleSimpleColourChange(index, "hex", e.target.value)}
                             placeholder="#E6CA97"
                             maxLength={7}
-                            className={`w-full px-4 py-2 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${item.hex && !isValidHex(item.hex) ? "border-red-400" : "border-[#E5E5E5]"}`}
+                            className={`w-full px-4 py-2 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${item.hex && !isValidHex(item.hex) ? "border-red-400" : "border-[#E5E5E5]"}`}
                           />
                         </div>
                       </div>
@@ -1445,10 +1445,10 @@ export default function ProductForm({ productId }) {
             )}
 
             {/* Colour Variants */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
               <div className="flex justify-between items-center mb-4">
                 <div>
-                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+                  <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                     Colour Variants
                   </h3>
                   <p className="font-inter text-[12px] text-[#888888] font-light">
@@ -1458,16 +1458,16 @@ export default function ProductForm({ productId }) {
                 <button
                   type="button"
                   onClick={handleAddColourVariant}
-                  className="px-4 py-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
+                  className="px-4 py-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center whitespace-nowrap"
                 >
                   + Add Variant
                 </button>
               </div>
 
               {colourVariants.map((variant, index) => (
-                <div key={index} className="mb-6 p-6 border border-[#E5E5E5] rounded-md bg-[#FBFBFA] space-y-4">
+                <div key={index} className="mb-6 p-6 border border-[#E5E5E5] rounded-md bg-[#FDFCFB] space-y-4">
                   <div className="flex justify-between items-start">
-                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#2E3135]">Variant {index + 1}</h4>
+                    <h4 className="font-inter text-[13px] font-semibold uppercase tracking-wider text-[#3A2D27]">Variant {index + 1}</h4>
                     <button
                       type="button"
                       onClick={() => handleRemoveColourVariant(index)}
@@ -1479,17 +1479,17 @@ export default function ProductForm({ productId }) {
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Colour Name *</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Colour Name *</label>
                       <input
                         type="text"
                         value={variant.colour}
                         onChange={(e) => handleVariantChange(index, "colour", e.target.value)}
                         placeholder="e.g. Rose Gold"
-                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${validated && !variant.colour ? "border-red-400" : "border-[#E5E5E5]"}`}
+                        className={`w-full px-4 py-2.5 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${validated && !variant.colour ? "border-red-400" : "border-[#E5E5E5]"}`}
                       />
                     </div>
                     <div className="flex flex-col space-y-1.5">
-                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Swatch Colour</label>
+                      <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Swatch Colour</label>
                       <div className="flex items-center space-x-3">
                         <input
                           type="color"
@@ -1503,14 +1503,14 @@ export default function ProductForm({ productId }) {
                           onChange={(e) => handleVariantChange(index, "swatch_hex", e.target.value)}
                           placeholder="#E8B4A8"
                           maxLength={7}
-                          className={`w-full px-4 py-2 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all ${variant.swatch_hex && !isValidHex(variant.swatch_hex) ? "border-red-400" : "border-[#E5E5E5]"}`}
+                          className={`w-full px-4 py-2 border rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all ${variant.swatch_hex && !isValidHex(variant.swatch_hex) ? "border-red-400" : "border-[#E5E5E5]"}`}
                         />
                       </div>
                     </div>
                   </div>
 
                   <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
-                    <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-3 block">
+                    <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-3 block">
                       Available Shapes (Optional)
                     </label>
                     <div className="flex flex-wrap gap-4">
@@ -1531,10 +1531,10 @@ export default function ProductForm({ productId }) {
                                 }
                                 handleVariantChange(index, "shapes", newShapes);
                               }}
-                              className="w-4 h-4 text-[#2E3135] bg-white border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#2E3135]"
+                              className="w-4 h-4 text-[#3A2D27] bg-white border-[#E5E5E5] rounded focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#3A2D27]"
                             />
-                            <StoneShapeIcon shapeId={shape.id} className="w-5 h-5 text-[#2E3135] opacity-70 group-hover:opacity-100 transition-opacity" />
-                            <span className="font-inter text-[12px] text-[#2E3135]">{shape.name}</span>
+                            <StoneShapeIcon shapeId={shape.id} className="w-5 h-5 text-[#3A2D27] opacity-70 group-hover:opacity-100 transition-opacity" />
+                            <span className="font-inter text-[12px] text-[#3A2D27]">{shape.name}</span>
                           </label>
                         );
                       })}
@@ -1548,7 +1548,7 @@ export default function ProductForm({ productId }) {
                   )}
 
                   <div className="mt-4 pt-4 border-t border-[#E5E5E5]">
-                    <h5 className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-4">
+                    <h5 className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-4">
                       Colour-Level Images (Fallback)
                     </h5>
                     <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -1604,7 +1604,7 @@ export default function ProductForm({ productId }) {
                         const shapeMeta = ALL_SHAPES.find(s => s.id === shapeItem.shape_id);
                         return (
                           <div key={shapeItem.shape_id} className="p-4 border border-[#E5E5E5] rounded bg-white">
-                            <h5 className="font-inter text-[12px] font-semibold uppercase tracking-wider text-[#2E3135] mb-4">
+                            <h5 className="font-inter text-[12px] font-semibold uppercase tracking-wider text-[#3A2D27] mb-4">
                               {shapeMeta?.name} — Photos
                             </h5>
                             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -1675,8 +1675,8 @@ export default function ProductForm({ productId }) {
 
             {/* Product Images (4 Slots) */}
             {colourVariants.length === 0 && (
-              <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6">
-                <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+              <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6">
+                <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                   Product Images
                 </h3>
                 <p className="font-inter text-[12px] text-[#888888] mb-4 font-light">
@@ -1724,15 +1724,15 @@ export default function ProductForm({ productId }) {
 
             {/* Description */}
             <div className="flex flex-col space-y-1.5 md:col-span-2">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
                 Description
               </label>
               <textarea
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Provide a detailed description of the jewellery item..."
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all resize-none"
+                placeholder="Provide a detailed description of the jewelry item..."
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all resize-none"
               />
             </div>
 
@@ -1743,9 +1743,9 @@ export default function ProductForm({ productId }) {
                   type="checkbox"
                   checked={isFeatured}
                   onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CDB38B] focus:ring-[#CDB38B] cursor-pointer"
+                  className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CFA886] focus:ring-[#CFA886] cursor-pointer"
                 />
-                <span className="font-inter text-[12px] font-semibold text-[#2E3135]/80 uppercase tracking-wide">
+                <span className="font-inter text-[12px] font-semibold text-[#3A2D27]/80 uppercase tracking-wide">
                   Is Featured Product
                 </span>
               </label>
@@ -1755,17 +1755,17 @@ export default function ProductForm({ productId }) {
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CDB38B] focus:ring-[#CDB38B] cursor-pointer"
+                  className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CFA886] focus:ring-[#CFA886] cursor-pointer"
                 />
-                <span className="font-inter text-[12px] font-semibold text-[#2E3135]/80 uppercase tracking-wide">
+                <span className="font-inter text-[12px] font-semibold text-[#3A2D27]/80 uppercase tracking-wide">
                   Is Active (Visible in Shop)
                 </span>
               </label>
             </div>
 
             {/* Collections Section */}
-            <div className="md:col-span-2 border-t border-[#2E3135]/10 pt-6 mt-4">
-              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#2E3135] uppercase mb-1">
+            <div className="md:col-span-2 border-t border-[#3A2D27]/10 pt-6 mt-4">
+              <h3 className="font-serif font-normal text-[18px] tracking-wide text-[#3A2D27] uppercase mb-1">
                 Collections
               </h3>
               <p className="font-inter text-[12px] text-[#888888] mb-4 font-light">
@@ -1774,7 +1774,7 @@ export default function ProductForm({ productId }) {
               {allCollections.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {allCollections.map((col) => (
-                    <label key={col.id} className="flex items-center space-x-3 cursor-pointer p-3 border border-[#E5E5E5] rounded-md hover:border-[#CDB38B] transition-colors">
+                    <label key={col.id} className="flex items-center space-x-3 cursor-pointer p-3 border border-[#E5E5E5] rounded-md hover:border-[#CFA886] transition-colors">
                       <input
                         type="checkbox"
                         checked={selectedCollectionIds.includes(col.id)}
@@ -1785,9 +1785,9 @@ export default function ProductForm({ productId }) {
                             setSelectedCollectionIds(selectedCollectionIds.filter(id => id !== col.id));
                           }
                         }}
-                        className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CDB38B] focus:ring-[#CDB38B] cursor-pointer"
+                        className="w-4.5 h-4.5 rounded border-[#E5E5E5] text-[#CFA886] focus:ring-[#CFA886] cursor-pointer"
                       />
-                      <span className="font-inter text-[13px] text-[#2E3135]">
+                      <span className="font-inter text-[13px] text-[#3A2D27]">
                         {col.name}
                       </span>
                     </label>
@@ -1803,11 +1803,11 @@ export default function ProductForm({ productId }) {
           </div>
 
           {/* Form Action Buttons */}
-          <div className="flex items-center gap-4 pt-4 border-t border-[#2E3135]/10">
+          <div className="flex items-center gap-4 pt-4 border-t border-[#3A2D27]/10">
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-3.5 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center min-w-[120px] disabled:opacity-50"
+              className="px-6 py-3.5 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center min-w-[120px] disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -1819,7 +1819,7 @@ export default function ProductForm({ productId }) {
             <button
               type="button"
               onClick={() => router.push("/admin/products")}
-              className="px-6 py-3.5 bg-white border border-[#2E3135] text-[#2E3135] hover:bg-[#F3F1EC] font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300"
+              className="px-6 py-3.5 bg-white border border-[#3A2D27] text-[#3A2D27] hover:bg-[#F5EFEB] font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300"
             >
               Cancel
             </button>
@@ -1828,8 +1828,8 @@ export default function ProductForm({ productId }) {
 
         {/* Right Column: Live Price Preview (Sticky) */}
         <div className="xl:col-span-1 xl:sticky xl:top-6 space-y-6">
-          <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-6 space-y-6">
-            <h3 className="font-serif font-normal text-[20px] tracking-wide text-[#2E3135] uppercase pb-3 border-b border-[#2E3135]/10">
+          <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-6 space-y-6">
+            <h3 className="font-serif font-normal text-[20px] tracking-wide text-[#3A2D27] uppercase pb-3 border-b border-[#3A2D27]/10">
               Live Price Preview
             </h3>
             
@@ -1837,78 +1837,78 @@ export default function ProductForm({ productId }) {
               {/* Reference rates info */}
               <div className="flex justify-between items-center text-[#888888] font-light">
                 <span>Ref Gold Rate (999):</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{(rate999 || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/g
+                <span className="font-medium text-[#3A2D27]">
+                  ${(rate999 || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/g
                 </span>
               </div>
 
               <div className="flex justify-between items-center text-[#888888] font-light">
                 <span>Ref Karat Rate ({karat}):</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{karatRate.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/g
+                <span className="font-medium text-[#3A2D27]">
+                  ${karatRate.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/g
                 </span>
               </div>
               
-              <hr className="border-[#2E3135]/5" />
+              <hr className="border-[#3A2D27]/5" />
 
               {/* Gold Amount Breakdown */}
               <div className="flex justify-between items-center">
-                <span className="text-[#2E3135]/70">Gold Amount:</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{goldAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <span className="text-[#3A2D27]/70">Gold Amount:</span>
+                <span className="font-medium text-[#3A2D27]">
+                  ${goldAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="text-[11px] text-[#888888] font-light -mt-2">
-                ({weightVal} g × ₹{karatRate.toFixed(2)}/g)
+                ({weightVal} g × ${karatRate.toFixed(2)}/g)
               </div>
 
               {/* Diamond Amount */}
               <div className="flex justify-between items-center">
-                <span className="text-[#2E3135]/70">Diamond Net Amount:</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{diamondVal.toLocaleString("en-IN")}
+                <span className="text-[#3A2D27]/70">Diamond Net Amount:</span>
+                <span className="font-medium text-[#3A2D27]">
+                  ${diamondVal.toLocaleString("en-US")}
                 </span>
               </div>
 
               {/* Making Amount */}
               <div className="flex justify-between items-center">
-                <span className="text-[#2E3135]/70">Making Net Amount:</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{makingVal.toLocaleString("en-IN")}
+                <span className="text-[#3A2D27]/70">Craftsmanship / Making:</span>
+                <span className="font-medium text-[#3A2D27]">
+                  ${makingVal.toLocaleString("en-US")}
                 </span>
               </div>
 
               {/* Other Amount */}
               <div className="flex justify-between items-center">
-                <span className="text-[#2E3135]/70">Other Net Amount:</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{otherVal.toLocaleString("en-IN")}
+                <span className="text-[#3A2D27]/70">Other Net Amount:</span>
+                <span className="font-medium text-[#3A2D27]">
+                  ${otherVal.toLocaleString("en-US")}
                 </span>
               </div>
 
-              <hr className="border-[#2E3135]/5" />
+              <hr className="border-[#3A2D27]/5" />
 
               {/* Subtotal */}
               <div className="flex justify-between items-center font-medium">
-                <span className="text-[#2E3135]">Subtotal:</span>
-                <span className="text-[#2E3135]">
-                  ₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <span className="text-[#3A2D27]">Subtotal:</span>
+                <span className="text-[#3A2D27]">
+                  ${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
-              {/* GST Amount */}
+              {/* Tax Amount */}
               <div className="flex justify-between items-center text-[#888888] font-light">
-                <span>GST Amount ({gstPctVal}%):</span>
-                <span className="font-medium text-[#2E3135]">
-                  ₹{gstAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <span>Tax Amount ({gstPctVal}%):</span>
+                <span className="font-medium text-[#3A2D27]">
+                  ${gstAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="border-t border-[#2E3135]/10 pt-4 mt-2">
+              <div className="border-t border-[#3A2D27]/10 pt-4 mt-2">
                 <div className="flex flex-col space-y-1">
-                  <span className="font-serif text-[12px] font-normal text-[#2E3135]/60 uppercase tracking-wider">Final Calculated Price:</span>
-                  <span className="font-serif text-[28px] font-semibold text-[#2E3135] leading-none">
-                    ₹{finalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  <span className="font-serif text-[12px] font-normal text-[#3A2D27]/60 uppercase tracking-wider">Final Calculated Price:</span>
+                  <span className="font-serif text-[28px] font-semibold text-[#3A2D27] leading-none">
+                    ${finalPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
                 <p className="text-[11px] text-[#888888] font-light mt-4 italic">

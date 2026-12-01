@@ -70,15 +70,15 @@ export default function AdminLayout({ children }) {
 
   // If rendering login or reset password page, return layout-free children
   if (pathname === "/admin/login" || pathname === "/admin/reset-password") {
-    return <div className="min-h-screen bg-[#F3F1EC] text-[#2E3135]">{children}</div>;
+    return <div className="min-h-screen bg-[#F5EFEB] text-[#3A2D27]">{children}</div>;
   }
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F3F1EC] flex items-center justify-center flex-col gap-4">
+      <div className="min-h-screen bg-[#F5EFEB] flex items-center justify-center flex-col gap-4">
         {/* Sleek loader */}
-        <div className="w-8 h-8 border-2 border-[#CDB38B] border-t-transparent rounded-full animate-spin"></div>
-        <div className="text-[#2E3135]/60 font-inter text-[11px] uppercase tracking-[2px] font-semibold animate-pulse">
+        <div className="w-8 h-8 border-2 border-[#CFA886] border-t-transparent rounded-full animate-spin"></div>
+        <div className="text-[#3A2D27]/60 font-inter text-[11px] uppercase tracking-[2px] font-semibold animate-pulse">
           Verifying Admin Credentials...
         </div>
       </div>
@@ -90,17 +90,17 @@ export default function AdminLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#F3F1EC] text-[#2E3135]">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#F5EFEB] text-[#3A2D27]">
       {/* Mobile Header Top Bar */}
-      <header className="bg-white border-b border-[#2E3135]/10 h-16 flex items-center justify-between px-6 md:hidden sticky top-0 z-20 w-full shrink-0">
+      <header className="bg-white border-b border-[#3A2D27]/10 h-16 flex items-center justify-between px-6 md:hidden sticky top-0 z-20 w-full shrink-0">
         <button
           onClick={() => setIsSidebarOpen(true)}
-          className="text-[#2E3135] p-2 -ml-2 focus:outline-none"
+          className="text-[#3A2D27] p-2 -ml-2 focus:outline-none"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5 stroke-[1.5]" />
         </button>
-        <span className="font-serif text-[16px] tracking-[0.15em] text-[#2E3135] uppercase">
+        <span className="font-serif text-[16px] tracking-[0.15em] text-[#3A2D27] uppercase">
           Admin Panel
         </span>
         <div className="w-9"></div> {/* spacer for centering */}

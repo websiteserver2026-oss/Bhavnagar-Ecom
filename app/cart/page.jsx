@@ -73,19 +73,19 @@ export default function CartPage() {
 
   const subtotal = cartItemsWithPrice.reduce((sum, item) => sum + item.livePriceVal * item.quantity, 0);
 
-  // Format currency in Indian Style (INR)
+  // Format currency in US Dollars (USD)
   const formatPrice = (amount) => {
-    return "₹" + Number(amount).toLocaleString("en-IN");
+    return "$" + Number(amount).toLocaleString("en-US");
   };
 
   // Prevent hydration mismatches
   if (!mounted) {
     return (
-      <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+      <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
         <Navbar />
         <main className="flex-grow py-16 px-4 max-w-[1600px] mx-auto w-full flex flex-col items-center justify-center">
           <div className="flex flex-col items-center space-y-4">
-            <div className="w-8 h-8 rounded-full border-2 border-t-[#CDB38B] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+            <div className="w-8 h-8 rounded-full border-2 border-t-[#CFA886] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
             <p className="text-[14px] font-inter font-light text-[#888888] tracking-wider uppercase">Loading Cart...</p>
           </div>
         </main>
@@ -95,24 +95,24 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
       <Navbar />
 
       <main className="flex-grow py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full">
         {/* Title */}
-        <h1 className="font-cormorant font-normal text-[36px] sm:text-[40px] text-[#2E3135] text-center mb-12 tracking-wide">
+        <h1 className="font-cormorant font-normal text-[36px] sm:text-[40px] text-[#3A2D27] text-center mb-12 tracking-wide">
           Your Cart
         </h1>
 
         {items.length === 0 ? (
           /* Empty Cart State */
           <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-            <p className="font-inter font-light text-[16px] text-[#2E3135] mb-8 tracking-wide">
+            <p className="font-inter font-light text-[16px] text-[#3A2D27] mb-8 tracking-wide">
               Your cart is empty
             </p>
             <Link
               href="/shop"
-              className="inline-block bg-[#2E3135] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase py-4 px-8 hover:bg-[#CDB38B] transition-all duration-300 shadow-sm"
+              className="inline-block bg-[#3A2D27] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase py-4 px-8 hover:bg-[#CFA886] transition-all duration-300 shadow-sm"
             >
               CONTINUE SHOPPING
             </Link>
@@ -123,7 +123,7 @@ export default function CartPage() {
             
             {/* Left Column: Items List (65% width) */}
             <div className="w-full lg:w-[65%] space-y-6">
-              <div className="border-t border-[#F3F1EC]">
+              <div className="border-t border-[#F5EFEB]">
                 {cartItemsWithPrice.map((item) => {
                   const specs = [
                     { label: 'Size', value: item.selectedSize },
@@ -139,10 +139,10 @@ export default function CartPage() {
                   return (
                     <div
                       key={item.productId}
-                      className="flex py-6 border-b border-[#F3F1EC] relative group"
+                      className="flex py-6 border-b border-[#F5EFEB] relative group"
                     >
                       {/* Product Image */}
-                      <div className="w-[90px] h-[90px] flex-shrink-0 border border-[#F3F1EC] overflow-hidden bg-[#F9F9F9]">
+                      <div className="w-[90px] h-[90px] flex-shrink-0 border border-[#F5EFEB] overflow-hidden bg-[#F5EFEB]">
                         <img
                           src={item.image}
                           alt={item.name}
@@ -154,7 +154,7 @@ export default function CartPage() {
                       <div className="ml-6 flex-grow flex flex-col justify-between pr-8">
                         <div>
                           {/* Name */}
-                          <h3 className="font-inter font-medium text-[15px] text-[#2E3135] hover:text-[#CDB38B] transition-colors duration-300 mb-1">
+                          <h3 className="font-inter font-medium text-[15px] text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-300 mb-1">
                             <Link href={`/shop/${item.slug}`}>
                               {item.name}
                             </Link>
@@ -165,19 +165,19 @@ export default function CartPage() {
                             <div className="mb-2">
                               <button
                                 onClick={() => toggleExpand(item.productId)}
-                                className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#2E3135] hover:text-[#CDB38B] transition-colors py-1 focus:outline-none"
+                                className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#3A2D27] hover:text-[#CFA886] transition-colors py-1 focus:outline-none"
                               >
                                 <span>View Details</span>
                                 <ChevronDown 
-                                  className={`w-3.5 h-3.5 text-[#CDB38B] transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} 
+                                  className={`w-3.5 h-3.5 text-[#CFA886] transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} 
                                 />
                               </button>
                               
                               {isExpanded && (
-                                <div className="mt-2 text-[12px] font-inter text-[#888888] space-y-1 border-l-2 border-[#F3F1EC] pl-3">
+                                <div className="mt-2 text-[12px] font-inter text-[#888888] space-y-1 border-l-2 border-[#F5EFEB] pl-3">
                                   {specs.map((spec, idx) => (
                                     <div key={idx} className="flex">
-                                      <span className="w-16 font-medium text-[#2E3135]">{spec.label}:</span>
+                                      <span className="w-16 font-medium text-[#3A2D27]">{spec.label}:</span>
                                       <span>{spec.value}</span>
                                     </div>
                                   ))}
@@ -198,7 +198,7 @@ export default function CartPage() {
 
                         {/* Price and Quantity Control Row */}
                         <div className="flex items-center justify-between mt-2">
-                          <span className="font-inter font-medium text-[15px] text-[#2E3135]">
+                          <span className="font-inter font-medium text-[15px] text-[#3A2D27]">
                             {formatPrice(item.livePriceVal * item.quantity)}
                           </span>
 
@@ -207,17 +207,17 @@ export default function CartPage() {
                             <button
                               onClick={() => updateQuantity(item.productId, item.quantity - 1)}
                               disabled={item.quantity <= 1}
-                              className="w-7 h-7 rounded-full border border-[#2E3135] flex items-center justify-center text-[#2E3135] hover:bg-[#F3F1EC] transition-all duration-300 disabled:opacity-30 disabled:hover:bg-transparent"
+                              className="w-7 h-7 rounded-full border border-[#3A2D27] flex items-center justify-center text-[#3A2D27] hover:bg-[#F5EFEB] transition-all duration-300 disabled:opacity-30 disabled:hover:bg-transparent"
                               aria-label="Decrease quantity"
                             >
                               <Minus className="w-[12px] h-[12px] stroke-[2]" />
                             </button>
-                            <span className="font-inter font-medium text-[14px] text-[#2E3135] w-6 text-center">
+                            <span className="font-inter font-medium text-[14px] text-[#3A2D27] w-6 text-center">
                               {item.quantity}
                             </span>
                             <button
                               onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                              className="w-7 h-7 rounded-full border border-[#2E3135] flex items-center justify-center text-[#2E3135] hover:bg-[#F3F1EC] transition-all duration-300"
+                              className="w-7 h-7 rounded-full border border-[#3A2D27] flex items-center justify-center text-[#3A2D27] hover:bg-[#F5EFEB] transition-all duration-300"
                               aria-label="Increase quantity"
                             >
                               <Plus className="w-[12px] h-[12px] stroke-[2]" />
@@ -229,7 +229,7 @@ export default function CartPage() {
                       {/* Remove Button */}
                       <button
                         onClick={() => removeFromCart(item.productId)}
-                        className="absolute top-6 right-0 p-1 text-[#999999] hover:text-[#2E3135] transition-colors duration-300"
+                        className="absolute top-6 right-0 p-1 text-[#999999] hover:text-[#3A2D27] transition-colors duration-300"
                         aria-label="Remove item"
                       >
                         <X className="w-[16px] h-[16px] stroke-[2.5]" />
@@ -241,29 +241,29 @@ export default function CartPage() {
             </div>
 
             {/* Right Column: Order Summary (35% width) */}
-            <div className="w-full lg:w-[35%] bg-[#F3F1EC] p-6 lg:p-8 flex flex-col">
-              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] mb-6">
+            <div className="w-full lg:w-[35%] bg-[#F5EFEB] p-6 lg:p-8 flex flex-col">
+              <h2 className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] mb-6">
                 ORDER SUMMARY
               </h2>
 
               {/* Subtotal line */}
-              <div className="flex justify-between items-center py-3 border-b border-[#2E3135]/5">
-                <span className="font-inter font-light text-[14px] text-[#2E3135]">Subtotal</span>
-                <span className="font-inter font-medium text-[15px] text-[#2E3135]">
+              <div className="flex justify-between items-center py-3 border-b border-[#3A2D27]/5">
+                <span className="font-inter font-light text-[14px] text-[#3A2D27]">Subtotal</span>
+                <span className="font-inter font-medium text-[15px] text-[#3A2D27]">
                   {formatPrice(subtotal)}
                 </span>
               </div>
 
               {/* Delivery line */}
-              <div className="flex justify-between items-center py-3 border-b border-[#2E3135]/5">
-                <span className="font-inter font-light text-[14px] text-[#2E3135]">Delivery</span>
-                <span className="font-inter font-medium text-[14px] text-[#CDB38B]">FREE</span>
+              <div className="flex justify-between items-center py-3 border-b border-[#3A2D27]/5">
+                <span className="font-inter font-light text-[14px] text-[#3A2D27]">Delivery</span>
+                <span className="font-inter font-medium text-[14px] text-[#CFA886]">FREE</span>
               </div>
 
               {/* Total line */}
               <div className="flex justify-between items-baseline pt-4 pb-1">
-                <span className="font-inter font-medium text-[16px] text-[#2E3135]">Total</span>
-                <span className="font-inter font-bold text-[20px] text-[#2E3135]">
+                <span className="font-inter font-medium text-[16px] text-[#3A2D27]">Total</span>
+                <span className="font-inter font-bold text-[20px] text-[#3A2D27]">
                   {formatPrice(subtotal)}
                 </span>
               </div>
@@ -274,7 +274,7 @@ export default function CartPage() {
               {/* Checkout Button */}
               <button
                 onClick={handleCheckoutClick}
-                className="w-full h-[52px] bg-[#2E3135] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#CDB38B] transition-all duration-300 mb-6 shadow-sm"
+                className="w-full h-[52px] bg-[#3A2D27] text-white font-inter font-medium text-[12px] tracking-[2px] uppercase flex items-center justify-center hover:bg-[#CFA886] transition-all duration-300 mb-6 shadow-sm"
               >
                 PROCEED TO CHECKOUT
               </button>

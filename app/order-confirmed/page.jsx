@@ -12,7 +12,7 @@ export default function OrderConfirmedPage() {
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-t-[#CDB38B] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+      <div className="w-8 h-8 rounded-full border-2 border-t-[#CFA886] border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
     </div>
   );
 }

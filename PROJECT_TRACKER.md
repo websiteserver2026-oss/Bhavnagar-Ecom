@@ -39,8 +39,8 @@ Welcome to the project! This document is our single source of truth. As we finis
 - [x] **3.4** Server running live locally on `http://localhost:3000` (Status: 200 OK).
 
 ### Phase 4: US Luxury Transformation (In Progress)
-*Reference Benchmarks: Grown Brilliance, Brilliant Earth, VRAI, Clean Origin*
-- [ ] **Step 1: US Core Foundation & Units**: Convert currency to `$ USD`, set US spelling/terminology ("Jewelry", "Carat/ctw"), 14K Gold & Platinum standards, and US ring size matrix (3 to 10 with half-sizes).
+*Reference Benchmarks: Grown Brilliance, Brilliant Earth, VRAI, Clean Origin | Approved Theme: Blush & Pearl*
+- [x] **Step 1: US Core Foundation & Units**: Applied Blush & Pearl colors (`#FDFCFB`, `#E8DFD8`, `#3A2D27`, `#CFA886`, `#F5EFEB`), converted currency & gold-rate pricing to `$ USD`, updated spelling ("Jewelry"), set 14K/18K/Platinum & US ring sizes (3–10 with half-sizes), and applied placeholder brand ("Blush & Brilliance").
 - [ ] **Step 2: Header, Navbar & Announcement Bar**: Multi-slide luxury announcement bar (Free Insured FedEx + 30-Day Returns), clean brand logo, US phone/chat, and luxury mega-menu.
 - [ ] **Step 3: Homepage Redesign**: Editorial Hero section, "Big 4" US trust badges, "Shop by Diamond Shape" interactive visualizer, "Shop by Style", interactive metal switcher, and "Why Lab-Grown?" comparison.
 - [ ] **Step 4: Product Detail Page (PDP)**: Dynamic `$ USD` pricing, 14K/18K/Platinum metal selector, carat weight selector, US ring size picker + "Find My Size" guide, and IGI/GIA certificate badges.

@@ -26,13 +26,13 @@ export default function Testimonials() {
     },
     {
       stars: "★★★★★",
-      text: '"The quality is exceptional for the price. I was skeptical about lab-grown diamonds at first, but after seeing this necklace I am completely convinced. IRATVA has a customer for life."',
+      text: '"The quality is exceptional for the price. I was skeptical about lab-grown diamonds at first, but after seeing this necklace I am completely convinced. Blush & Brilliance has a customer for life."',
       name: "Ananya Patel",
       location: "Ahmedabad",
     },
     {
       stars: "★★★★★",
-      text: '"Fast delivery, beautiful packaging, and the earrings are stunning. I\'ve bought from many jewellery brands but IRATVA feels truly premium. Worth every rupee."',
+      text: '"Fast delivery, beautiful packaging, and the earrings are stunning. I\'ve bought from many jewelry brands but Blush & Brilliance feels truly premium. Worth every rupee."',
       name: "Meera Iyer",
       location: "Bangalore",
     },
@@ -55,17 +55,17 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="w-full bg-[#F3F1EC] py-20 px-6 sm:px-12 select-none">
+    <section id="testimonials" className="w-full bg-[#F5EFEB] py-20 px-6 sm:px-12 select-none">
       <div className="max-w-[1200px] mx-auto">
         {/* Section Header */}
         <div className="flex flex-col items-center mb-12 text-center">
-          <span className="font-inter font-medium text-[11px] tracking-[2px] uppercase text-[#CDB38B] mb-3">
+          <span className="font-inter font-medium text-[11px] tracking-[2px] uppercase text-[#CFA886] mb-3">
             WHAT OUR CUSTOMERS SAY
           </span>
-          <h2 className="font-cormorant font-normal text-[40px] text-[#2E3135] leading-tight">
+          <h2 className="font-cormorant font-normal text-[40px] text-[#3A2D27] leading-tight">
             Stories of Everyday Luxury
           </h2>
-          <div className="w-[60px] h-[1px] bg-[#CDB38B] mt-5"></div>
+          <div className="w-[60px] h-[1px] bg-[#CFA886] mt-5"></div>
         </div>
 
         {/* Testimonials Grid / Mobile Swipe Container */}
@@ -78,25 +78,25 @@ export default function Testimonials() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className={`bg-[#FFFFFF] rounded-[8px] p-8 flex-col justify-between shadow-[0_2px_16px_rgba(0,0,0,0.06)] border-none transition-transform duration-300 hover:-translate-y-1 ${
+              className={`bg-[#FDFCFB] rounded-[8px] p-8 flex-col justify-between shadow-[0_2px_16px_rgba(0,0,0,0.06)] border-none transition-transform duration-300 hover:-translate-y-1 ${
                 idx === activeIndex ? "flex" : "hidden md:flex"
               }`}
             >
               <div>
                 {/* 5 gold stars */}
-                <div className="text-[#CDB38B] text-[16px] tracking-[2px] mb-4">
+                <div className="text-[#CFA886] text-[16px] tracking-[2px] mb-4">
                   {t.stars}
                 </div>
                 {/* Review Text */}
-                <p className="font-cormorant italic text-[18px] text-[#2E3135] leading-[1.7] mb-6">
+                <p className="font-cormorant italic text-[18px] text-[#3A2D27] leading-[1.7] mb-6">
                   {t.text}
                 </p>
               </div>
               <div>
                 {/* Thin gold divider */}
-                <div className="w-[40px] h-[1px] bg-[#CDB38B] mb-5"></div>
+                <div className="w-[40px] h-[1px] bg-[#CFA886] mb-5"></div>
                 {/* Customer name */}
-                <h4 className="font-inter font-medium text-[14px] text-[#2E3135] mb-1">
+                <h4 className="font-inter font-medium text-[14px] text-[#3A2D27] mb-1">
                   {t.name}
                 </h4>
                 {/* Customer location */}
@@ -115,7 +115,7 @@ export default function Testimonials() {
               key={idx}
               onClick={() => setActiveIndex(idx)}
               className={`w-2 h-2 rounded-full transition-colors ${
-                activeIndex === idx ? "bg-[#2E3135]" : "bg-[#2E3135]/20"
+                activeIndex === idx ? "bg-[#3A2D27]" : "bg-[#3A2D27]/20"
               }`}
               aria-label={`Go to review ${idx + 1}`}
             />

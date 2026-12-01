@@ -18,8 +18,8 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "IRATVA — Fine Lab-Grown Diamond Jewellery",
-  description: "Everyday luxury lab-grown diamond jewellery. Starting from ₹8,000. Free delivery all India.",
+  title: "Blush & Brilliance — Fine Lab-Grown Diamond Jewelry",
+  description: "Everyday luxury lab-grown diamond jewelry crafted for modern moments. Free insured US shipping & 30-day returns.",
 };
 
 export const viewport = {

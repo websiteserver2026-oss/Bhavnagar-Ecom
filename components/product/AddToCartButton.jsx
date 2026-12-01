@@ -32,11 +32,11 @@ export default function AddToCartButton({ product }) {
         <div className="mb-6">
           <button
             onClick={() => setIsSizeOpen(!isSizeOpen)}
-            className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#2E3135] hover:text-[#CDB38B] transition-colors py-1.5 focus:outline-none mb-3"
+            className="flex items-center gap-1.5 text-[11px] font-inter uppercase tracking-[1.5px] text-[#3A2D27] hover:text-[#CFA886] transition-colors py-1.5 focus:outline-none mb-3"
           >
             <span>SELECT SIZE: {selectedSize || "CHOOSE A SIZE"}</span>
             <ChevronDown 
-              className={`w-3.5 h-3.5 text-[#CDB38B] transition-transform duration-200 ${isSizeOpen ? 'rotate-180' : ''}`} 
+              className={`w-3.5 h-3.5 text-[#CFA886] transition-transform duration-200 ${isSizeOpen ? 'rotate-180' : ''}`} 
             />
           </button>
           
@@ -51,8 +51,8 @@ export default function AddToCartButton({ product }) {
                   }}
                   className={`text-left text-[12px] font-inter transition-colors focus:outline-none ${
                     selectedSize === sz
-                      ? "text-[#CDB38B] font-medium"
-                      : "text-[#2E3135] hover:text-[#CDB38B]"
+                      ? "text-[#CFA886] font-medium"
+                      : "text-[#3A2D27] hover:text-[#CFA886]"
                   }`}
                 >
                   {sz}
@@ -66,7 +66,7 @@ export default function AddToCartButton({ product }) {
       {/* Colour Selector (show if options exist) */}
       {product.colour_options && product.colour_options.length > 0 && (
         <div className="mb-8">
-          <span className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#2E3135] mb-3 block">
+          <span className="font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] mb-3 block">
             Select Colour
           </span>
           <div className="flex flex-wrap gap-2">
@@ -76,8 +76,8 @@ export default function AddToCartButton({ product }) {
                 onClick={() => setSelectedColour(col)}
                 className={`px-4 py-2.5 rounded-full font-inter font-medium text-[13px] border transition-all duration-300 ${
                   selectedColour === col
-                    ? "bg-[#2E3135] border-[#2E3135] text-white"
-                    : "bg-white border-[#2E3135] text-[#2E3135] hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                    ? "bg-[#3A2D27] border-[#3A2D27] text-white"
+                    : "bg-white border-[#3A2D27] text-[#3A2D27] hover:border-[#CFA886] hover:text-[#CFA886]"
                 }`}
               >
                 {col}
@@ -93,7 +93,7 @@ export default function AddToCartButton({ product }) {
         <button
           onClick={handleAddToCart}
           disabled={cartStatus.startsWith("ADDED")}
-          className="w-full h-[52px] bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase transition-all duration-300 hover:opacity-90 active:scale-[0.99] flex items-center justify-center disabled:opacity-100"
+          className="w-full h-[52px] bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase transition-all duration-300 hover:opacity-90 active:scale-[0.99] flex items-center justify-center disabled:opacity-100"
         >
           {cartStatus}
         </button>
@@ -103,13 +103,13 @@ export default function AddToCartButton({ product }) {
           onClick={toggleWishlist}
           className={`w-full h-[52px] border font-inter font-medium text-[13px] tracking-[2px] uppercase transition-all duration-300 active:scale-[0.99] flex items-center justify-center gap-2 ${
             isWishlisted
-              ? "bg-[#CDB38B] border-[#CDB38B] text-[#2E3135] hover:bg-[#CDB38B]/90"
-              : "bg-white border-[#2E3135] text-[#2E3135] hover:bg-[#F3F1EC]/30"
+              ? "bg-[#CFA886] border-[#CFA886] text-[#3A2D27] hover:bg-[#CFA886]/90"
+              : "bg-white border-[#3A2D27] text-[#3A2D27] hover:bg-[#F5EFEB]/30"
           }`}
         >
           <Heart
             className={`w-[16px] h-[16px] transition-colors duration-300 ${
-              isWishlisted ? "fill-[#2E3135] stroke-[#2E3135]" : "stroke-[#2E3135] fill-none"
+              isWishlisted ? "fill-[#3A2D27] stroke-[#3A2D27]" : "stroke-[#3A2D27] fill-none"
             }`}
           />
           {isWishlisted ? "WISHLISTED" : "ADD TO WISHLIST"}

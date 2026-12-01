@@ -275,9 +275,9 @@ export default function AdminPromoCodesPage() {
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "—";
-    return new Date(dateStr).toLocaleDateString("en-IN", {
-      day: "2-digit",
+    return new Date(dateStr).toLocaleDateString("en-US", {
       month: "short",
+      day: "2-digit",
       year: "numeric",
     });
   };
@@ -285,9 +285,9 @@ export default function AdminPromoCodesPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex justify-between items-center pb-5 border-b border-[#2E3135]/10">
+      <div className="flex justify-between items-center pb-5 border-b border-[#3A2D27]/10">
         <div>
-          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
             Promo Codes
           </h1>
           <p className="font-inter text-[13px] text-[#888888] mt-1 font-light">
@@ -299,7 +299,7 @@ export default function AdminPromoCodesPage() {
             resetForm();
             setShowForm(!showForm);
           }}
-          className="flex items-center gap-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg"
+          className="flex items-center gap-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg"
         >
           {showForm ? (
             <>
@@ -325,8 +325,8 @@ export default function AdminPromoCodesPage() {
 
       {/* Add / Edit Form */}
       {showForm && (
-        <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-6 sm:p-8">
-          <h2 className="font-serif font-normal text-[24px] text-[#2E3135] uppercase mb-6">
+        <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-6 sm:p-8">
+          <h2 className="font-serif font-normal text-[24px] text-[#3A2D27] uppercase mb-6">
             {editingId ? "Edit Promo Code" : "New Promo Code"}
           </h2>
 
@@ -340,7 +340,7 @@ export default function AdminPromoCodesPage() {
             {/* Row 1: Code + Discount */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                   Promo Code *
                 </label>
                 <input
@@ -348,12 +348,12 @@ export default function AdminPromoCodesPage() {
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                   placeholder="e.g. BRIDAL20"
-                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CDB38B] px-4 font-inter text-[14px] text-[#2E3135] font-mono tracking-wider uppercase"
+                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CFA886] px-4 font-inter text-[14px] text-[#3A2D27] font-mono tracking-wider uppercase"
                   required
                 />
               </div>
               <div>
-                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                   Discount Percentage *
                 </label>
                 <div className="relative">
@@ -365,7 +365,7 @@ export default function AdminPromoCodesPage() {
                     value={formData.discount_percentage}
                     onChange={(e) => setFormData({ ...formData, discount_percentage: e.target.value })}
                     placeholder="e.g. 20"
-                    className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CDB38B] px-4 pr-10 font-inter text-[14px] text-[#2E3135]"
+                    className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CFA886] px-4 pr-10 font-inter text-[14px] text-[#3A2D27]"
                     required
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#888] font-inter text-[14px]">%</span>
@@ -375,13 +375,13 @@ export default function AdminPromoCodesPage() {
 
             {/* Row 2: Collection */}
             <div>
-              <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+              <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                 Collection (optional — leave blank for store-wide)
               </label>
               <select
                 value={formData.collection_id}
                 onChange={(e) => setFormData({ ...formData, collection_id: e.target.value })}
-                className="w-full sm:w-1/2 h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CDB38B] px-4 font-inter text-[14px] text-[#2E3135] appearance-none"
+                className="w-full sm:w-1/2 h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CFA886] px-4 font-inter text-[14px] text-[#3A2D27] appearance-none"
                 required
               >
                 <option value="" disabled>Select a collection</option>
@@ -396,25 +396,25 @@ export default function AdminPromoCodesPage() {
             {/* Row 3: Dates */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                   Start Date (optional)
                 </label>
                 <input
                   type="date"
                   value={formData.start_date}
                   onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
-                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CDB38B] px-4 font-inter text-[14px] text-[#2E3135]"
+                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CFA886] px-4 font-inter text-[14px] text-[#3A2D27]"
                 />
               </div>
               <div>
-                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                   End Date (optional)
                 </label>
                 <input
                   type="date"
                   value={formData.end_date}
                   onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
-                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CDB38B] px-4 font-inter text-[14px] text-[#2E3135]"
+                  className="w-full h-11 border border-[#E5E5E5] bg-white rounded focus:outline-none focus:border-[#CFA886] px-4 font-inter text-[14px] text-[#3A2D27]"
                 />
               </div>
             </div>
@@ -426,7 +426,7 @@ export default function AdminPromoCodesPage() {
                 <div
                   onClick={() => setFormData({ ...formData, is_active: !formData.is_active })}
                   className={`relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer ${
-                    formData.is_active ? "bg-[#2E3135]" : "bg-gray-300"
+                    formData.is_active ? "bg-[#3A2D27]" : "bg-gray-300"
                   }`}
                 >
                   <div
@@ -435,7 +435,7 @@ export default function AdminPromoCodesPage() {
                     }`}
                   />
                 </div>
-                <span className="font-inter text-[13px] text-[#2E3135]">Active</span>
+                <span className="font-inter text-[13px] text-[#3A2D27]">Active</span>
               </label>
 
               {/* Show in Banner Toggle */}
@@ -443,7 +443,7 @@ export default function AdminPromoCodesPage() {
                 <div
                   onClick={() => setFormData({ ...formData, show_in_banner: !formData.show_in_banner })}
                   className={`relative w-11 h-6 rounded-full transition-colors duration-200 cursor-pointer ${
-                    formData.show_in_banner ? "bg-[#CDB38B]" : "bg-gray-300"
+                    formData.show_in_banner ? "bg-[#CFA886]" : "bg-gray-300"
                   }`}
                 >
                   <div
@@ -452,7 +452,7 @@ export default function AdminPromoCodesPage() {
                     }`}
                   />
                 </div>
-                <span className="font-inter text-[13px] text-[#2E3135]">Show in Banner</span>
+                <span className="font-inter text-[13px] text-[#3A2D27]">Show in Banner</span>
               </label>
             </div>
 
@@ -461,7 +461,7 @@ export default function AdminPromoCodesPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-8 py-3 bg-[#2E3135] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CDB38B] transition-all duration-300 rounded shadow-md disabled:opacity-60"
+                className="px-8 py-3 bg-[#3A2D27] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CFA886] transition-all duration-300 rounded shadow-md disabled:opacity-60"
               >
                 {saving ? (
                   <span className="flex items-center gap-2">
@@ -480,22 +480,22 @@ export default function AdminPromoCodesPage() {
       )}
 
       {/* Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-4">
             <div className="flex space-x-4 border-b border-gray-100 pb-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-4 bg-[#F3F1EC] rounded w-full animate-pulse" />
+                <div key={i} className="h-4 bg-[#F5EFEB] rounded w-full animate-pulse" />
               ))}
             </div>
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex space-x-4 pt-2">
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto" />
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto" />
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto" />
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto" />
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto" />
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/12 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto" />
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/12 animate-pulse my-auto" />
               </div>
             ))}
           </div>
@@ -503,29 +503,29 @@ export default function AdminPromoCodesPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Code</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Discount</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Collection</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Status</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Date Range</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Banner</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Actions</th>
+                <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Code</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Discount</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Collection</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Status</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Date Range</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Banner</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+              <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                 {promoCodes.map((promo) => (
-                  <tr key={promo.id} className="hover:bg-[#F3F1EC]/20 transition-colors">
+                  <tr key={promo.id} className="hover:bg-[#F5EFEB]/20 transition-colors">
                     {/* Code */}
                     <td className="p-5">
-                      <span className="font-mono font-semibold text-[14px] tracking-wider bg-[#F3F1EC] px-3 py-1 rounded">
+                      <span className="font-mono font-semibold text-[14px] tracking-wider bg-[#F5EFEB] px-3 py-1 rounded">
                         {promo.code}
                       </span>
                     </td>
 
                     {/* Discount */}
                     <td className="p-5 text-center">
-                      <span className="font-semibold text-[#CDB38B] text-[15px]">
+                      <span className="font-semibold text-[#CFA886] text-[15px]">
                         {promo.discount_percentage}%
                       </span>
                     </td>
@@ -560,7 +560,7 @@ export default function AdminPromoCodesPage() {
                     {/* Banner */}
                     <td className="p-5 text-center">
                       {promo.show_in_banner ? (
-                        <span className="text-[#CDB38B] text-[11px] font-semibold uppercase tracking-wider">Yes</span>
+                        <span className="text-[#CFA886] text-[11px] font-semibold uppercase tracking-wider">Yes</span>
                       ) : (
                         <span className="text-gray-400 text-[11px] uppercase tracking-wider">No</span>
                       )}
@@ -571,7 +571,7 @@ export default function AdminPromoCodesPage() {
                       <div className="flex items-center justify-center gap-3">
                         <button
                           onClick={() => handleEdit(promo)}
-                          className="p-2 hover:bg-[#F3F1EC] text-gray-600 hover:text-[#CDB38B] rounded transition-all"
+                          className="p-2 hover:bg-[#F5EFEB] text-gray-600 hover:text-[#CFA886] rounded transition-all"
                           title="Edit"
                         >
                           <Edit3 className="w-4 h-4 stroke-[1.5]" />
@@ -598,7 +598,7 @@ export default function AdminPromoCodesPage() {
         ) : (
           /* Empty State */
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
-            <h3 className="font-serif font-normal text-[24px] text-[#2E3135] mb-2 uppercase">
+            <h3 className="font-serif font-normal text-[24px] text-[#3A2D27] mb-2 uppercase">
               No Promo Codes Yet
             </h3>
             <p className="font-inter font-light text-[14px] text-[#888888] max-w-[340px] mb-6">
@@ -609,7 +609,7 @@ export default function AdminPromoCodesPage() {
                 resetForm();
                 setShowForm(true);
               }}
-              className="px-6 py-3.5 bg-[#2E3135] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CDB38B] transition-colors duration-300 rounded shadow"
+              className="px-6 py-3.5 bg-[#3A2D27] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CFA886] transition-colors duration-300 rounded shadow"
             >
               Add First Promo Code
             </button>

@@ -73,34 +73,34 @@ export default function ReviewSection({ productId }) {
 
   return (
     <div className="max-w-[1800px] mx-auto px-6 lg:px-16 py-[60px] font-inter">
-      <h2 style={{fontFamily:'Cormorant Garamond', fontSize:'32px', color:'#2E3135', marginBottom:'24px'}}>Customer Reviews</h2>
+      <h2 style={{fontFamily:'Cormorant Garamond', fontSize:'32px', color:'#3A2D27', marginBottom:'24px'}}>Customer Reviews</h2>
 
       <div style={{display:'flex', alignItems:'center', gap:'16px', marginBottom:'40px', paddingBottom:'24px', borderBottom:'1px solid #e5e5e5'}}>
-        <span style={{fontSize:'36px', color:'#2E3135', fontFamily:'Cormorant Garamond'}}>{avgRating || '—'}</span>
+        <span style={{fontSize:'36px', color:'#3A2D27', fontFamily:'Cormorant Garamond'}}>{avgRating || '—'}</span>
         <div>
-          <div style={{color:'#CDB38B', fontSize:'18px', letterSpacing:'2px'}}>
+          <div style={{color:'#CFA886', fontSize:'18px', letterSpacing:'2px'}}>
             {'★'.repeat(Math.round(avgRating))}{'☆'.repeat(5 - Math.round(avgRating))}
           </div>
           <p style={{fontSize:'13px', color:'#888', marginTop:'4px'}}>Based on {reviews.length} review{reviews.length !== 1 ? 's' : ''}</p>
         </div>
       </div>
 
-      <div style={{background:'#F3F1EC', padding:'20px 32px', marginBottom:'40px'}}>
+      <div style={{background:'#F5EFEB', padding:'20px 32px', marginBottom:'40px'}}>
         {!user ? (
           <div style={{textAlign:'center'}}>
-            <p style={{fontSize:'14px', color:'#2E3135', marginBottom:'12px'}}>Login to share your experience</p>
+            <p style={{fontSize:'14px', color:'#3A2D27', marginBottom:'12px'}}>Login to share your experience</p>
             <a 
               href={typeof window !== 'undefined' ? `/account/login?redirect=${encodeURIComponent(window.location.pathname)}` : '/account/login'} 
-              style={{display:'inline-block', background:'#2E3135', color:'#fff', padding:'12px 28px', fontSize:'12px', letterSpacing:'1.5px', textDecoration:'none'}}
+              style={{display:'inline-block', background:'#3A2D27', color:'#fff', padding:'12px 28px', fontSize:'12px', letterSpacing:'1.5px', textDecoration:'none'}}
             >
               LOGIN TO REVIEW
             </a>
           </div>
         ) : submitSuccess ? (
-          <p style={{textAlign:'center', color:'#2E3135', fontSize:'14px'}}>Thank you! Your review has been posted.</p>
+          <p style={{textAlign:'center', color:'#3A2D27', fontSize:'14px'}}>Thank you! Your review has been posted.</p>
         ) : (
           <form onSubmit={handleSubmit}>
-            <p style={{fontSize:'12px', letterSpacing:'1.5px', textTransform:'uppercase', color:'#2E3135', marginBottom:'12px'}}>Your Rating</p>
+            <p style={{fontSize:'12px', letterSpacing:'1.5px', textTransform:'uppercase', color:'#3A2D27', marginBottom:'12px'}}>Your Rating</p>
             <div style={{display:'flex', gap:'4px', marginBottom:'20px'}}>
               {[1,2,3,4,5].map(star => (
                 <span
@@ -108,7 +108,7 @@ export default function ReviewSection({ productId }) {
                   onClick={() => setRating(star)}
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
-                  style={{fontSize:'28px', cursor:'pointer', color: star <= (hoverRating || rating) ? '#CDB38B' : '#ddd'}}
+                  style={{fontSize:'28px', cursor:'pointer', color: star <= (hoverRating || rating) ? '#CFA886' : '#ddd'}}
                 >★</span>
               ))}
             </div>
@@ -122,7 +122,7 @@ export default function ReviewSection({ productId }) {
             <button
               type="submit"
               disabled={rating === 0 || submitting}
-              style={{background:'#2E3135', color:'#fff', padding:'14px 32px', fontSize:'12px', letterSpacing:'1.5px', border:'none', cursor: rating === 0 ? 'not-allowed' : 'pointer', opacity: rating === 0 ? 0.5 : 1}}
+              style={{background:'#3A2D27', color:'#fff', padding:'14px 32px', fontSize:'12px', letterSpacing:'1.5px', border:'none', cursor: rating === 0 ? 'not-allowed' : 'pointer', opacity: rating === 0 ? 0.5 : 1}}
             >
               {submitting ? 'SUBMITTING...' : 'SUBMIT REVIEW'}
             </button>
@@ -139,13 +139,13 @@ export default function ReviewSection({ productId }) {
           {reviews.map(review => (
             <div key={review.id} style={{paddingBottom:'24px', marginBottom:'24px', borderBottom:'1px solid #e5e5e5'}}>
               <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'8px'}}>
-                <span style={{fontSize:'14px', fontWeight:'500', color:'#2E3135'}}>{review.user_name}</span>
-                <span style={{fontSize:'12px', color:'#888'}}>{new Date(review.created_at).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'})}</span>
+                <span style={{fontSize:'14px', fontWeight:'500', color:'#3A2D27'}}>{review.user_name}</span>
+                <span style={{fontSize:'12px', color:'#888'}}>{new Date(review.created_at).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})}</span>
               </div>
-              <div style={{color:'#CDB38B', fontSize:'14px', marginBottom:'8px'}}>
+              <div style={{color:'#CFA886', fontSize:'14px', marginBottom:'8px'}}>
                 {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
               </div>
-              {review.review_text && <p style={{fontSize:'14px', color:'#2E3135', lineHeight:'1.7'}}>{review.review_text}</p>}
+              {review.review_text && <p style={{fontSize:'14px', color:'#3A2D27', lineHeight:'1.7'}}>{review.review_text}</p>}
             </div>
           ))}
         </div>

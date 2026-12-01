@@ -126,9 +126,9 @@ export default function AdminProductsPage() {
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="flex justify-between items-center pb-5 border-b border-[#2E3135]/10">
+      <div className="flex justify-between items-center pb-5 border-b border-[#3A2D27]/10">
         <div>
-          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
             Products
           </h1>
           <p className="font-inter text-[13px] text-[#888888] mt-1 font-light">
@@ -137,7 +137,7 @@ export default function AdminProductsPage() {
         </div>
         <Link
           href="/admin/products/new"
-          className="flex items-center gap-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg"
+          className="flex items-center gap-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg"
         >
           <Plus className="w-3.5 h-3.5" />
           Add New Product
@@ -145,23 +145,23 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 overflow-hidden">
         {loading ? (
           /* Loading Skeleton */
           <div className="p-8 space-y-4">
             <div className="flex space-x-4 border-b border-gray-100 pb-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-4 bg-[#F3F1EC] rounded w-full animate-pulse"></div>
+                <div key={i} className="h-4 bg-[#F5EFEB] rounded w-full animate-pulse"></div>
               ))}
             </div>
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="flex space-x-4 pt-2">
-                <div className="h-12 bg-[#F3F1EC]/60 rounded w-16 animate-pulse"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/3 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/12 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/12 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-12 bg-[#F5EFEB]/60 rounded w-16 animate-pulse"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/3 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/12 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/12 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/6 animate-pulse my-auto"></div>
               </div>
             ))}
           </div>
@@ -169,29 +169,29 @@ export default function AdminProductsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Image</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Name</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">SKU</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Style Number</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Category</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-right">Price</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Stock</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Status</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Actions</th>
+                <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Image</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Name</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">SKU</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Style Number</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Category</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-right">Price</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Stock</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Status</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+              <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                 {products.map((product) => {
                   const imageSrc = Array.isArray(product.images) && product.images.length > 0
                     ? product.images[0]
                     : product.image || "";
 
                   return (
-                    <tr key={product.id} className="hover:bg-[#F3F1EC]/20 transition-colors">
+                    <tr key={product.id} className="hover:bg-[#F5EFEB]/20 transition-colors">
                       {/* Image Thumbnail */}
                       <td className="p-5">
-                        <div className="w-[50px] h-[50px] relative rounded-md border border-[#E5E5E5] overflow-hidden bg-[#F3F1EC]">
+                        <div className="w-[50px] h-[50px] relative rounded-md border border-[#E5E5E5] overflow-hidden bg-[#F5EFEB]">
                           {imageSrc ? (
                             <img
                               src={imageSrc}
@@ -199,7 +199,7 @@ export default function AdminProductsPage() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-medium bg-[#F3F1EC]">
+                            <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-medium bg-[#F5EFEB]">
                               No Img
                             </div>
                           )}
@@ -217,12 +217,12 @@ export default function AdminProductsPage() {
                       </td>
 
                       {/* SKU */}
-                      <td className="p-5 font-mono text-[12px] text-[#2E3135] whitespace-nowrap">
+                      <td className="p-5 font-mono text-[12px] text-[#3A2D27] whitespace-nowrap">
                         {product.sku || "-"}
                       </td>
 
                       {/* Style Number */}
-                      <td className="p-5 font-mono text-[12px] text-[#2E3135]/80 whitespace-nowrap">
+                      <td className="p-5 font-mono text-[12px] text-[#3A2D27]/80 whitespace-nowrap">
                         {product.style_number || "-"}
                       </td>
 
@@ -240,7 +240,7 @@ export default function AdminProductsPage() {
                               {calculated.price}
                               {product.compare_price && (
                                 <div className="text-[11px] text-gray-400 line-through font-light mt-0.5">
-                                  ₹{Number(product.compare_price).toLocaleString("en-IN")}
+                                  ${Number(product.compare_price).toLocaleString("en-US")}
                                 </div>
                               )}
                             </>
@@ -282,7 +282,7 @@ export default function AdminProductsPage() {
                         <div className="flex items-center justify-center gap-3">
                           <Link
                             href={`/admin/products/edit/${product.id}`}
-                            className="p-2 hover:bg-[#F3F1EC] text-gray-600 hover:text-[#CDB38B] rounded transition-all"
+                            className="p-2 hover:bg-[#F5EFEB] text-gray-600 hover:text-[#CFA886] rounded transition-all"
                             title="Edit Product"
                           >
                             <Edit3 className="w-4 h-4 stroke-[1.5]" />
@@ -290,11 +290,11 @@ export default function AdminProductsPage() {
                           <button
                             onClick={() => handleToggleActive(product.id, product.is_active, product.name)}
                             disabled={togglingId === product.id}
-                            className="p-2 hover:bg-[#F3F1EC] text-gray-600 hover:text-[#CDB38B] rounded transition-all disabled:opacity-50"
+                            className="p-2 hover:bg-[#F5EFEB] text-gray-600 hover:text-[#CFA886] rounded transition-all disabled:opacity-50"
                             title={product.is_active ? "Delist Product" : "List Product"}
                           >
                             {togglingId === product.id ? (
-                              <div className="w-4 h-4 border-2 border-[#CDB38B] border-t-transparent rounded-full animate-spin"></div>
+                              <div className="w-4 h-4 border-2 border-[#CFA886] border-t-transparent rounded-full animate-spin"></div>
                             ) : product.is_active ? (
                               <Eye className="w-4 h-4 stroke-[1.5]" />
                             ) : (
@@ -324,7 +324,7 @@ export default function AdminProductsPage() {
         ) : (
           /* Empty State */
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
-            <h3 className="font-serif font-normal text-[24px] text-[#2E3135] mb-2 uppercase">
+            <h3 className="font-serif font-normal text-[24px] text-[#3A2D27] mb-2 uppercase">
               No Products Found
             </h3>
             <p className="font-inter font-light text-[14px] text-[#888888] max-w-[340px] mb-6">
@@ -332,7 +332,7 @@ export default function AdminProductsPage() {
             </p>
             <Link
               href="/admin/products/new"
-              className="px-6 py-3.5 bg-[#2E3135] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CDB38B] transition-colors duration-300 rounded shadow"
+              className="px-6 py-3.5 bg-[#3A2D27] text-white font-inter font-semibold text-[11px] tracking-[1.5px] uppercase hover:bg-[#CFA886] transition-colors duration-300 rounded shadow"
             >
               Add First Product
             </Link>
@@ -356,8 +356,8 @@ export default function AdminProductsPage() {
               animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             }
           `}</style>
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#2E3135] text-white px-5 py-3.5 rounded shadow-xl border border-[#CDB38B]/40 font-inter text-[13px] tracking-wide animate-toast">
-            <div className="w-2 h-2 rounded-full bg-[#CDB38B] animate-pulse"></div>
+          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#3A2D27] text-white px-5 py-3.5 rounded shadow-xl border border-[#CFA886]/40 font-inter text-[13px] tracking-wide animate-toast">
+            <div className="w-2 h-2 rounded-full bg-[#CFA886] animate-pulse"></div>
             <span>{toast.message}</span>
           </div>
         </>

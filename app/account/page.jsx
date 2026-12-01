@@ -92,10 +92,10 @@ export default function AccountPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F3F1EC]">
+      <div className="min-h-screen flex flex-col bg-[#F5EFEB]">
         <Navbar />
         <main className="flex-grow flex items-center justify-center">
-          <div className="text-[#2E3135] font-inter text-sm tracking-wider uppercase animate-pulse">
+          <div className="text-[#3A2D27] font-inter text-sm tracking-wider uppercase animate-pulse">
             Loading...
           </div>
         </main>
@@ -108,16 +108,16 @@ export default function AccountPage() {
   const fullName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Valued Customer";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F1EC]">
+    <div className="min-h-screen flex flex-col bg-[#F5EFEB]">
       <Navbar />
       
       <main className="flex-grow py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto w-full">
         {/* Welcome Header */}
         <div className="mb-10 text-center md:text-left">
-          <h1 className="font-serif text-[32px] font-normal text-[#2E3135] mb-2">
+          <h1 className="font-serif text-[32px] font-normal text-[#3A2D27] mb-2">
             Welcome, {fullName}
           </h1>
-          <p className="font-inter text-sm text-[#2E3135]/60">
+          <p className="font-inter text-sm text-[#3A2D27]/60">
             Manage your details and view your order history below.
           </p>
         </div>
@@ -126,9 +126,9 @@ export default function AccountPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* My Orders Card */}
-          <div className="md:col-span-2 bg-[#FFFFFF] p-8 border border-[#2E3135]/10 rounded-none flex flex-col justify-between min-h-[300px]">
+          <div className="md:col-span-2 bg-[#FDFCFB] p-8 border border-[#3A2D27]/10 rounded-none flex flex-col justify-between min-h-[300px]">
             <div>
-              <h2 className="font-serif text-2xl text-[#2E3135] border-b border-[#F3F1EC] pb-4 mb-6">
+              <h2 className="font-serif text-2xl text-[#3A2D27] border-b border-[#F5EFEB] pb-4 mb-6">
                 My Orders
               </h2>
               {orders.length > 0 ? (
@@ -141,12 +141,12 @@ export default function AccountPage() {
                     return (
                       <div
                         key={order.id}
-                        className="border border-[#2E3135]/10 p-5 bg-[#F9F8F6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-all duration-300 hover:border-[#2E3135]/30 cursor-pointer"
+                        className="border border-[#3A2D27]/10 p-5 bg-[#F5EFEB] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-all duration-300 hover:border-[#3A2D27]/30 cursor-pointer"
                         onClick={() => router.push(`/order-confirmed/${order.id}`)}
                       >
                         <div className="space-y-1.5 font-inter">
                           <div className="flex items-center gap-3">
-                            <span className="font-mono font-medium text-[14px] text-[#2E3135]">
+                            <span className="font-mono font-medium text-[14px] text-[#3A2D27]">
                               {order.order_number}
                             </span>
                             <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-semibold tracking-wider uppercase ${getStatusBadgeClass(order.status)}`}>
@@ -154,22 +154,22 @@ export default function AccountPage() {
                             </span>
                           </div>
                           <div className="text-[12px] text-[#888888] font-light">
-                            Date: {new Date(order.created_at).toLocaleDateString("en-IN", {
-                              day: "numeric",
+                            Date: {new Date(order.created_at).toLocaleDateString("en-US", {
                               month: "short",
+                              day: "numeric",
                               year: "numeric",
                             })}
                           </div>
                           {order.estimated_delivery_date && (
                             <div className="text-[12px] text-[#166534] font-medium mt-0.5">
-                              Estimated Delivery: {new Date(order.estimated_delivery_date).toLocaleDateString("en-IN", {
-                                day: "numeric",
+                              Estimated Delivery: {new Date(order.estimated_delivery_date).toLocaleDateString("en-US", {
                                 month: "short",
+                                day: "numeric",
                                 year: "numeric",
                               })}
                             </div>
                           )}
-                          <div className="text-[12px] text-[#2E3135]/80 mb-2">
+                          <div className="text-[12px] text-[#3A2D27]/80 mb-2">
                             {itemCount} {itemCount === 1 ? "item" : "items"}
                           </div>
                           
@@ -186,7 +186,7 @@ export default function AccountPage() {
 
                                 return (
                                   <div key={idx} className="flex flex-col">
-                                    <span className="text-[13px] text-[#2E3135] font-medium">{item.name} {item.quantity > 1 ? `x${item.quantity}` : ''}</span>
+                                    <span className="text-[13px] text-[#3A2D27] font-medium">{item.name} {item.quantity > 1 ? `x${item.quantity}` : ''}</span>
                                     {variationDetails && (
                                       <span className="text-[11px] text-[#888] mt-0.5">{variationDetails}</span>
                                     )}
@@ -206,15 +206,15 @@ export default function AccountPage() {
                           <span className="text-[11px] uppercase tracking-wider text-[#888888] font-light sm:block hidden">
                             Total Amount
                           </span>
-                          <span className="text-[16px] font-medium text-[#2E3135]">
-                            ₹{Number(order.total).toLocaleString("en-IN")}
+                          <span className="text-[16px] font-medium text-[#3A2D27]">
+                            ${Number(order.total).toLocaleString("en-US")}
                           </span>
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               generateInvoice(order);
                             }}
-                            className="mt-2 text-[10px] uppercase tracking-wider text-[#CDB38B] hover:text-[#2E3135] transition-colors duration-300 font-medium"
+                            className="mt-2 text-[10px] uppercase tracking-wider text-[#CFA886] hover:text-[#3A2D27] transition-colors duration-300 font-medium"
                           >
                             DOWNLOAD INVOICE
                           </button>
@@ -225,12 +225,12 @@ export default function AccountPage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <p className="font-inter text-sm text-[#2E3135]/60 mb-6">
+                  <p className="font-inter text-sm text-[#3A2D27]/60 mb-6">
                     No orders yet. Start shopping!
                   </p>
                   <Link
                     href="/shop"
-                    className="bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[11px] tracking-[1.5px] uppercase py-3 px-8 hover:bg-[#CDB38B] transition-colors duration-300"
+                    className="bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[11px] tracking-[1.5px] uppercase py-3 px-8 hover:bg-[#CFA886] transition-colors duration-300"
                   >
                     SHOP NOW
                   </Link>
@@ -243,24 +243,24 @@ export default function AccountPage() {
           <div className="space-y-8">
             
             {/* My Details Card */}
-            <div className="bg-[#FFFFFF] p-8 border border-[#2E3135]/10 rounded-none">
-              <h2 className="font-serif text-2xl text-[#2E3135] border-b border-[#F3F1EC] pb-4 mb-6">
+            <div className="bg-[#FDFCFB] p-8 border border-[#3A2D27]/10 rounded-none">
+              <h2 className="font-serif text-2xl text-[#3A2D27] border-b border-[#F5EFEB] pb-4 mb-6">
                 My Details
               </h2>
               <div className="space-y-4 font-inter text-sm">
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#2E3135]/50 mb-1">
+                  <span className="block text-[11px] uppercase tracking-wider text-[#3A2D27]/50 mb-1">
                     Full Name
                   </span>
-                  <span className="text-[#2E3135] font-medium">
+                  <span className="text-[#3A2D27] font-medium">
                     {user?.user_metadata?.full_name || "—"}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#2E3135]/50 mb-1">
+                  <span className="block text-[11px] uppercase tracking-wider text-[#3A2D27]/50 mb-1">
                     Email Address
                   </span>
-                  <span className="text-[#2E3135] font-medium break-all">
+                  <span className="text-[#3A2D27] font-medium break-all">
                     {user?.email || "—"}
                   </span>
                 </div>
@@ -268,13 +268,13 @@ export default function AccountPage() {
             </div>
 
             {/* Sign Out Card */}
-            <div className="bg-[#FFFFFF] p-8 border border-[#2E3135]/10 rounded-none">
-              <h2 className="font-serif text-2xl text-[#2E3135] border-b border-[#F3F1EC] pb-4 mb-6">
+            <div className="bg-[#FDFCFB] p-8 border border-[#3A2D27]/10 rounded-none">
+              <h2 className="font-serif text-2xl text-[#3A2D27] border-b border-[#F5EFEB] pb-4 mb-6">
                 Account Actions
               </h2>
               <button
                 onClick={handleSignOut}
-                className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[11px] tracking-[1.5px] uppercase py-3 hover:bg-[#CDB38B] transition-colors duration-300"
+                className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[11px] tracking-[1.5px] uppercase py-3 hover:bg-[#CFA886] transition-colors duration-300"
               >
                 SIGN OUT
               </button>

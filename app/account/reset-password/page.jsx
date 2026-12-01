@@ -66,18 +66,18 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="max-w-md w-full bg-[#FFFFFF] p-8 sm:p-10 border border-[#2E3135]/10 shadow-sm rounded-none">
+    <div className="max-w-md w-full bg-[#FDFCFB] p-8 sm:p-10 border border-[#3A2D27]/10 shadow-sm rounded-none">
       <div className="text-center mb-8">
-        <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#2E3135] uppercase mb-2">
+        <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#3A2D27] uppercase mb-2">
           Reset Password
         </h1>
-        <p className="font-inter text-sm text-[#2E3135]/70">
+        <p className="font-inter text-sm text-[#3A2D27]/70">
           Enter your new password below.
         </p>
       </div>
 
       {checkingAuth ? (
-        <div className="text-center text-[#2E3135]/60 font-inter text-sm mt-8 mb-8 animate-pulse">
+        <div className="text-center text-[#3A2D27]/60 font-inter text-sm mt-8 mb-8 animate-pulse">
           Verifying recovery link...
         </div>
       ) : isRecoveryFlow ? (
@@ -85,7 +85,7 @@ function ResetPasswordForm() {
           <div>
             <label 
               htmlFor="password" 
-              className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+              className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
             >
               New Password
             </label>
@@ -96,7 +96,7 @@ function ResetPasswordForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+              className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
               placeholder="••••••••"
             />
           </div>
@@ -104,7 +104,7 @@ function ResetPasswordForm() {
           <div>
             <label 
               htmlFor="confirmPassword" 
-              className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+              className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
             >
               Confirm New Password
             </label>
@@ -115,7 +115,7 @@ function ResetPasswordForm() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+              className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
               placeholder="••••••••"
             />
           </div>
@@ -124,7 +124,7 @@ function ResetPasswordForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CDB38B] transition-colors duration-300 disabled:opacity-50"
+              className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CFA886] transition-colors duration-300 disabled:opacity-50"
             >
               {loading ? "UPDATING..." : "UPDATE PASSWORD"}
             </button>
@@ -149,7 +149,7 @@ function ResetPasswordForm() {
           </p>
           <button
             onClick={() => router.push("/account/login")}
-            className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CDB38B] transition-colors duration-300"
+            className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CFA886] transition-colors duration-300"
           >
             Return to Login
           </button>
@@ -161,12 +161,12 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F1EC]">
+    <div className="min-h-screen flex flex-col bg-[#F5EFEB]">
       <Navbar />
       
       <main className="flex-grow flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
         <Suspense fallback={
-          <div className="text-[#2E3135] font-inter text-sm tracking-wider uppercase animate-pulse">
+          <div className="text-[#3A2D27] font-inter text-sm tracking-wider uppercase animate-pulse">
             Loading...
           </div>
         }>

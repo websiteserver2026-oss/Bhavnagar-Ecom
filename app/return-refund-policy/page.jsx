@@ -2,23 +2,23 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata = {
-  title: "Return & Refund Policy | IRATVA",
-  description: "Learn about our 15-day return policy, cancellation process, and refund timelines for IRATVA purchases.",
+  title: "Return & Refund Policy | Blush & Brilliance",
+  description: "Learn about our 15-day return policy, cancellation process, and refund timelines for Blush & Brilliance purchases.",
 };
 
 export default function ReturnRefundPolicyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
       <Navbar />
 
       <main className="flex-grow">
         {/* Page Header */}
-        <section className="w-full bg-[#2E3135] py-20 text-center px-4">
+        <section className="w-full bg-[#3A2D27] py-20 text-center px-4">
           <div className="max-w-4xl mx-auto">
             <h1 className="font-cormorant italic text-[40px] md:text-[52px] text-white leading-tight font-normal">
               Return & Refund Policy
             </h1>
-            <p className="font-inter text-[14px] md:text-[15px] text-[#CDB38B] tracking-[0.05em] font-light mt-3">
+            <p className="font-inter text-[14px] md:text-[15px] text-[#CFA886] tracking-[0.05em] font-light mt-3">
               We want you to be completely satisfied with your purchase.
             </p>
           </div>
@@ -30,7 +30,7 @@ export default function ReturnRefundPolicyPage() {
 
             {/* Return Window & Conditions */}
             <div>
-              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#2E3135] font-normal mb-4">
+              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
                 15-Day Return Window
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
@@ -44,8 +44,8 @@ export default function ReturnRefundPolicyPage() {
             </div>
 
             {/* How to Return */}
-            <div className="border-t border-[#F3F1EC] pt-8">
-              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#2E3135] font-normal mb-4">
+            <div className="border-t border-[#F5EFEB] pt-8">
+              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
                 Return Process & Pickup
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
@@ -57,8 +57,8 @@ export default function ReturnRefundPolicyPage() {
             </div>
 
             {/* Non-eligible Items */}
-            <div className="border-t border-[#F3F1EC] pt-8">
-              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#2E3135] font-normal mb-4">
+            <div className="border-t border-[#F5EFEB] pt-8">
+              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
                 Non-Eligible Items
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light mb-4">
@@ -73,8 +73,8 @@ export default function ReturnRefundPolicyPage() {
             </div>
 
             {/* Refund Timeline */}
-            <div className="border-t border-[#F3F1EC] pt-8">
-              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#2E3135] font-normal mb-4">
+            <div className="border-t border-[#F5EFEB] pt-8">
+              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
                 Refund Timeline
               </h2>
               <p className="font-inter text-[15px] text-[#555] leading-[1.8] font-light">
@@ -83,13 +83,13 @@ export default function ReturnRefundPolicyPage() {
             </div>
 
             {/* Cancellation */}
-            <div className="border-t border-[#F3F1EC] pt-8">
-              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#2E3135] font-normal mb-4">
+            <div className="border-t border-[#F5EFEB] pt-8">
+              <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal mb-4">
                 Order Cancellation
               </h2>
               <ul className="space-y-3 font-inter text-[15px] text-[#555] font-light list-disc pl-5 leading-[1.8]">
-                <li><strong className="text-[#2E3135] font-medium">Standard Orders:</strong> Can be cancelled prior to dispatch.</li>
-                <li><strong className="text-[#2E3135] font-medium">Customised Orders:</strong> Can only be cancelled within 24 hours of placement, provided the production process has not yet commenced.</li>
+                <li><strong className="text-[#3A2D27] font-medium">Standard Orders:</strong> Can be cancelled prior to dispatch.</li>
+                <li><strong className="text-[#3A2D27] font-medium">Customised Orders:</strong> Can only be cancelled within 24 hours of placement, provided the production process has not yet commenced.</li>
               </ul>
             </div>
 

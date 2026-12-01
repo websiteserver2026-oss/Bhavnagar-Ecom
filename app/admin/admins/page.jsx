@@ -162,7 +162,7 @@ export default function AdminsPage() {
   const formatDate = (dateStr) => {
     if (!dateStr) return "N/A";
     const date = new Date(dateStr);
-    return date.toLocaleDateString("en-IN", {
+    return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -172,9 +172,9 @@ export default function AdminsPage() {
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center pb-5 border-b border-[#2E3135]/10 gap-4">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center pb-5 border-b border-[#3A2D27]/10 gap-4">
         <div>
-          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+          <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
             Admins
           </h1>
           <p className="font-inter text-[13px] text-[#888888] mt-1 font-light">
@@ -191,12 +191,12 @@ export default function AdminsPage() {
             placeholder="admin@example.com"
             required
             disabled={inviting}
-            className="w-full md:w-64 px-4 py-3 bg-white border border-[#2E3135]/20 rounded font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-[#CDB38B] focus:ring-1 focus:ring-[#CDB38B] transition-all disabled:bg-[#F3F1EC] disabled:text-gray-400"
+            className="w-full md:w-64 px-4 py-3 bg-white border border-[#3A2D27]/20 rounded font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-[#CFA886] focus:ring-1 focus:ring-[#CFA886] transition-all disabled:bg-[#F5EFEB] disabled:text-gray-400"
           />
           <button
             type="submit"
             disabled={inviting || !inviteEmail.trim()}
-            className="flex items-center gap-2 bg-[#2E3135] hover:bg-[#CDB38B] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:hover:bg-[#2E3135]"
+            className="flex items-center gap-2 bg-[#3A2D27] hover:bg-[#CFA886] text-white px-5 py-3 rounded font-inter text-[11px] font-semibold tracking-[1.5px] uppercase transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:hover:bg-[#3A2D27]"
           >
             {inviting ? (
               <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -209,20 +209,20 @@ export default function AdminsPage() {
       </div>
 
       {/* Table Container */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 overflow-hidden">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 overflow-hidden">
         {loading ? (
           /* Loading Skeleton */
           <div className="p-8 space-y-4">
             <div className="flex space-x-4 border-b border-gray-100 pb-4">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-4 bg-[#F3F1EC] rounded w-full animate-pulse"></div>
+                <div key={i} className="h-4 bg-[#F5EFEB] rounded w-full animate-pulse"></div>
               ))}
             </div>
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex space-x-4 pt-2">
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/2 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
-                <div className="h-6 bg-[#F3F1EC]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/2 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
+                <div className="h-6 bg-[#F5EFEB]/60 rounded w-1/4 animate-pulse my-auto"></div>
               </div>
             ))}
           </div>
@@ -230,15 +230,15 @@ export default function AdminsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#2E3135]/10 bg-[#F3F1EC]/30">
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Email Address</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">Date Added</th>
-                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase text-center">Actions</th>
+                <tr className="border-b border-[#3A2D27]/10 bg-[#F5EFEB]/30">
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Email Address</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">Date Added</th>
+                  <th className="p-5 font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2E3135]/5 font-inter text-[13px] text-[#2E3135]">
+              <tbody className="divide-y divide-[#3A2D27]/5 font-inter text-[13px] text-[#3A2D27]">
                 {admins.map((admin, idx) => (
-                  <tr key={admin.id || idx} className="hover:bg-[#F3F1EC]/20 transition-colors">
+                  <tr key={admin.id || idx} className="hover:bg-[#F5EFEB]/20 transition-colors">
                     {/* Email */}
                     <td className="p-5 font-medium">
                       {admin.email}
@@ -289,7 +289,7 @@ export default function AdminsPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-center px-4">
-            <h3 className="font-serif font-normal text-[24px] text-[#2E3135] mb-2 uppercase">
+            <h3 className="font-serif font-normal text-[24px] text-[#3A2D27] mb-2 uppercase">
               No Admins Found
             </h3>
             <p className="font-inter font-light text-[14px] text-[#888888] max-w-[340px] mb-6">
@@ -301,18 +301,18 @@ export default function AdminsPage() {
 
       {/* Delete Account Modal */}
       {deleteModalAdmin && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2E3135]/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3A2D27]/60 backdrop-blur-sm">
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden transform transition-all">
             <div className="p-6">
               <h3 className="font-serif text-[24px] text-red-700 mb-2 leading-tight">
                 Permanently Delete Admin Account?
               </h3>
-              <p className="font-inter text-[14px] text-[#2E3135]/80 mb-6 font-light leading-relaxed">
+              <p className="font-inter text-[14px] text-[#3A2D27]/80 mb-6 font-light leading-relaxed">
                 This cannot be undone. <strong className="font-semibold">{deleteModalAdmin.email}</strong> will lose their login entirely, not just admin access. If you just want to revoke their admin panel access instead, use &apos;Remove Access&apos; rather than this.
               </p>
               
               <div className="mb-6">
-                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase mb-2">
+                <label className="block font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase mb-2">
                   Type DELETE to confirm
                 </label>
                 <input
@@ -320,7 +320,7 @@ export default function AdminsPage() {
                   value={deleteConfirmText}
                   onChange={(e) => setDeleteConfirmText(e.target.value)}
                   placeholder="DELETE"
-                  className="w-full px-4 py-3 bg-[#F3F1EC]/50 border border-red-200 rounded font-inter text-[13px] text-[#2E3135] focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                  className="w-full px-4 py-3 bg-[#F5EFEB]/50 border border-red-200 rounded font-inter text-[13px] text-[#3A2D27] focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
                 />
               </div>
 
@@ -330,7 +330,7 @@ export default function AdminsPage() {
                     setDeleteModalAdmin(null);
                     setDeleteConfirmText("");
                   }}
-                  className="px-5 py-2.5 rounded font-inter text-[12px] font-semibold tracking-wide uppercase text-[#2E3135] hover:bg-[#F3F1EC] transition-colors"
+                  className="px-5 py-2.5 rounded font-inter text-[12px] font-semibold tracking-wide uppercase text-[#3A2D27] hover:bg-[#F5EFEB] transition-colors"
                 >
                   Cancel
                 </button>
@@ -365,8 +365,8 @@ export default function AdminsPage() {
               animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             }
           `}</style>
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#2E3135] text-white px-5 py-3.5 rounded shadow-xl border border-[#CDB38B]/40 font-inter text-[13px] tracking-wide animate-toast">
-            <div className="w-2 h-2 rounded-full bg-[#CDB38B] animate-pulse"></div>
+          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#3A2D27] text-white px-5 py-3.5 rounded shadow-xl border border-[#CFA886]/40 font-inter text-[13px] tracking-wide animate-toast">
+            <div className="w-2 h-2 rounded-full bg-[#CFA886] animate-pulse"></div>
             <span>{toast.message}</span>
           </div>
         </>

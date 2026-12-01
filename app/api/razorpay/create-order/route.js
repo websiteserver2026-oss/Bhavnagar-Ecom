@@ -16,8 +16,8 @@ export async function POST(request) {
     }
 
     const options = {
-      amount: Math.round(amount * 100), // Amount in paise
-      currency: "INR",
+      amount: Math.round(amount * 100), // Amount in cents
+      currency: "USD",
       receipt: `receipt_${Date.now()}`,
     };
 

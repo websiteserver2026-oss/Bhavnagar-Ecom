@@ -27,18 +27,18 @@ const sortOptions = ["Featured", "Price Low to High", "Price High to Low", "Newe
 // Skeleton card sub-component
 function SkeletonCard() {
   return (
-    <div className="bg-[#FFFFFF] flex flex-col border-t-[3px] border-t-transparent overflow-hidden h-full">
+    <div className="bg-[#FDFCFB] flex flex-col border-t-[3px] border-t-transparent overflow-hidden h-full">
       {/* 1:1 aspect ratio block */}
-      <div className="aspect-square w-full bg-[#F3F1EC] animate-pulse"></div>
+      <div className="aspect-square w-full bg-[#F5EFEB] animate-pulse"></div>
       <div className="p-6 flex flex-col flex-grow space-y-4 pb-16">
         {/* Category */}
-        <div className="h-[10px] w-20 bg-[#F3F1EC] animate-pulse rounded"></div>
+        <div className="h-[10px] w-20 bg-[#F5EFEB] animate-pulse rounded"></div>
         {/* Title */}
-        <div className="h-5 w-5/6 bg-[#F3F1EC] animate-pulse rounded"></div>
+        <div className="h-5 w-5/6 bg-[#F5EFEB] animate-pulse rounded"></div>
         {/* Price & Metal */}
         <div className="mt-auto space-y-2">
-          <div className="h-[18px] w-24 bg-[#F3F1EC] animate-pulse rounded"></div>
-          <div className="h-[14px] w-16 bg-[#F3F1EC] animate-pulse rounded"></div>
+          <div className="h-[18px] w-24 bg-[#F5EFEB] animate-pulse rounded"></div>
+          <div className="h-[14px] w-16 bg-[#F5EFEB] animate-pulse rounded"></div>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@ function ShopInner() {
   const [filterLoading, setFilterLoading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedCollectionId, setSelectedCollectionId] = useState(null);
-  const [priceRange, setPriceRange] = useState(200000);
+  const [priceRange, setPriceRange] = useState(10000);
   const [selectedMetal, setSelectedMetal] = useState("All");
   const [selectedKarat, setSelectedKarat] = useState("All");
   const [selectedSettingStyle, setSelectedSettingStyle] = useState("All");
@@ -211,7 +211,7 @@ function ShopInner() {
   const handleResetFilters = () => {
     setSelectedCategory("All");
     setSelectedCollectionId(null);
-    setPriceRange(200000);
+    setPriceRange(10000);
     setSelectedMetal("All");
     setSelectedKarat("All");
     setSelectedSettingStyle("All");
@@ -371,8 +371,8 @@ function ShopInner() {
   const renderFilters = () => (
     <>
       {/* Category Selection */}
-      <div className="pb-6 border-b border-[#2E3135]/10">
-        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+      <div className="pb-6 border-b border-[#3A2D27]/10">
+        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
           Categories
         </h4>
         <div className="flex flex-wrap gap-2">
@@ -382,8 +382,8 @@ function ShopInner() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 ${
                 selectedCategory === cat
-                  ? "bg-[#CDB38B] text-white font-medium"
-                  : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                  ? "bg-[#CFA886] text-white font-medium"
+                  : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
               }`}
             >
               {cat}
@@ -393,33 +393,33 @@ function ShopInner() {
       </div>
 
       {/* Price Slider */}
-      <div className="py-6 border-b border-[#2E3135]/10">
+      <div className="py-6 border-b border-[#3A2D27]/10">
         <div className="flex justify-between items-center mb-3">
-          <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135]">
+          <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27]">
             Price Range
           </h4>
-          <span className="font-inter font-medium text-[13px] text-[#CDB38B]">
-            ₹{priceRange.toLocaleString("en-IN")}
+          <span className="font-inter font-medium text-[13px] text-[#CFA886]">
+            ${priceRange.toLocaleString("en-US")}
           </span>
         </div>
         <input
           type="range"
-          min="5000"
-          max="200000"
-          step="5000"
+          min="100"
+          max="10000"
+          step="100"
           value={priceRange}
           onChange={(e) => setPriceRange(Number(e.target.value))}
-          className="w-full accent-[#CDB38B] bg-white border border-[#E5E5E5] h-1.5 rounded-lg appearance-none cursor-pointer"
+          className="w-full accent-[#CFA886] bg-white border border-[#E5E5E5] h-1.5 rounded-lg appearance-none cursor-pointer"
         />
         <div className="flex justify-between text-[11px] text-[#888888] font-inter mt-2">
-          <span>₹5,000</span>
-          <span>₹2,00,000+</span>
+          <span>$100</span>
+          <span>$10,000+</span>
         </div>
       </div>
 
       {/* Metal Type */}
-      <div className="py-6 border-b border-[#2E3135]/10">
-        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+      <div className="py-6 border-b border-[#3A2D27]/10">
+        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
           Metal Type
         </h4>
         <div className="flex flex-wrap gap-2">
@@ -429,8 +429,8 @@ function ShopInner() {
               onClick={() => setSelectedMetal(metal)}
               className={`px-3 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 ${
                 selectedMetal === metal
-                  ? "bg-[#CDB38B] text-white font-medium"
-                  : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                  ? "bg-[#CFA886] text-white font-medium"
+                  : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
               }`}
             >
               {metal}
@@ -440,8 +440,8 @@ function ShopInner() {
       </div>
 
       {/* Karats */}
-      <div className="py-6 border-b border-[#2E3135]/10">
-        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+      <div className="py-6 border-b border-[#3A2D27]/10">
+        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
           Karat
         </h4>
         <div className="flex flex-wrap gap-2">
@@ -451,8 +451,8 @@ function ShopInner() {
               onClick={() => setSelectedKarat(k)}
               className={`px-3.5 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 ${
                 selectedKarat === k
-                  ? "bg-[#CDB38B] text-white font-medium"
-                  : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                  ? "bg-[#CFA886] text-white font-medium"
+                  : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
               }`}
             >
               {k}
@@ -463,8 +463,8 @@ function ShopInner() {
 
       {/* Setting Style */}
       {filteredSettingStyles.length > 0 && (
-        <div className="py-6 border-b border-[#2E3135]/10">
-          <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+        <div className="py-6 border-b border-[#3A2D27]/10">
+          <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
             Setting Style
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -472,8 +472,8 @@ function ShopInner() {
               onClick={() => setSelectedSettingStyle("All")}
               className={`px-3 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 ${
                 selectedSettingStyle === "All"
-                  ? "bg-[#CDB38B] text-white font-medium"
-                  : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                  ? "bg-[#CFA886] text-white font-medium"
+                  : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
               }`}
             >
               All
@@ -484,8 +484,8 @@ function ShopInner() {
                 onClick={() => setSelectedSettingStyle(style.name)}
                 className={`px-3 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 ${
                   selectedSettingStyle === style.name
-                    ? "bg-[#CDB38B] text-white font-medium"
-                    : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                    ? "bg-[#CFA886] text-white font-medium"
+                    : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
                 }`}
               >
                 {style.name}
@@ -496,8 +496,8 @@ function ShopInner() {
       )}
 
       {/* Diamond Shape */}
-      <div className="py-6 border-b border-[#2E3135]/10">
-        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+      <div className="py-6 border-b border-[#3A2D27]/10">
+        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
           Diamond Shape
         </h4>
         <div className="flex flex-wrap gap-2 items-center">
@@ -505,8 +505,8 @@ function ShopInner() {
             onClick={() => setSelectedShape("All")}
             className={`px-3 py-1.5 rounded-full text-[10px] tracking-wider uppercase font-inter transition-all duration-300 h-[34px] ${
               selectedShape === "All"
-                ? "bg-[#CDB38B] text-white font-medium border-transparent"
-                : "bg-white text-[#2E3135] border border-[#E5E5E5]/60 hover:border-[#CDB38B] hover:text-[#CDB38B]"
+                ? "bg-[#CFA886] text-white font-medium border-transparent"
+                : "bg-white text-[#3A2D27] border border-[#E5E5E5]/60 hover:border-[#CFA886] hover:text-[#CFA886]"
             }`}
           >
             All
@@ -518,8 +518,8 @@ function ShopInner() {
               title={shape.name}
               className={`w-10 h-10 flex items-center justify-center transition-colors duration-300 ${
                 selectedShape === shape.name
-                  ? "text-[#CDB38B]"
-                  : "text-[#2E3135] hover:text-[#CDB38B]"
+                  ? "text-[#CFA886]"
+                  : "text-[#3A2D27] hover:text-[#CFA886]"
               }`}
             >
               <StoneShapeIcon 
@@ -534,14 +534,14 @@ function ShopInner() {
 
       {/* Sorting */}
       <div className="py-6">
-        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#2E3135] mb-4">
+        <h4 className="font-inter font-medium text-[13px] tracking-wider uppercase text-[#3A2D27] mb-4">
           Sort By
         </h4>
         <div className="relative">
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full bg-white border border-[#E5E5E5] text-[#2E3135] px-3.5 py-3 text-[11px] font-inter tracking-wider rounded-md focus:outline-none focus:border-[#CDB38B] appearance-none cursor-pointer pr-10 uppercase"
+            className="w-full bg-white border border-[#E5E5E5] text-[#3A2D27] px-3.5 py-3 text-[11px] font-inter tracking-wider rounded-md focus:outline-none focus:border-[#CFA886] appearance-none cursor-pointer pr-10 uppercase"
           >
             {sortOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -549,7 +549,7 @@ function ShopInner() {
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#2E3135]">
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#3A2D27]">
             <ChevronDown className="w-4 h-4" />
           </div>
         </div>
@@ -558,31 +558,31 @@ function ShopInner() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#2E3135]">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB] text-[#3A2D27]">
       <Navbar />
 
       <main className="flex-grow py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-[1600px] min-[901px]:max-w-none mx-auto w-full">
         {/* Header Title Section */}
         <div className="flex flex-col items-center mb-12 md:mb-16 text-center">
-          <h1 className="font-cormorant font-normal text-[40px] sm:text-[48px] text-[#2E3135] tracking-wide leading-tight mb-3">
+          <h1 className="font-cormorant font-normal text-[40px] sm:text-[48px] text-[#3A2D27] tracking-wide leading-tight mb-3">
             Our Collection
           </h1>
           <p className="font-inter font-light text-[15px] sm:text-[16px] text-[#888888] max-w-[480px]">
             Lab-grown diamonds, crafted for everyday luxury
           </p>
-          <div className="w-12 h-[1px] bg-[#2E3135]/20 mt-5"></div>
+          <div className="w-12 h-[1px] bg-[#3A2D27]/20 mt-5"></div>
         </div>
 
         <div className="flex flex-col min-[901px]:flex-row gap-10 items-start">
           
           {/* DESKTOP SIDEBAR FILTER */}
-          <aside className="hidden min-[901px]:block flex-shrink-0 w-72 bg-[#F3F1EC] p-8 rounded-lg space-y-2 sticky top-24 max-h-[calc(100dvh-120px)] overflow-y-auto custom-scrollbar">
-            <div className="flex justify-between items-center mb-6 pb-2 border-b border-[#2E3135]/10">
-              <span className="font-inter font-medium text-[14px] uppercase tracking-wider text-[#2E3135]">Filters</span>
-              {(selectedCategory !== "All" || selectedCollectionId !== null || priceRange !== 200000 || selectedMetal !== "All" || selectedKarat !== "All" || selectedSettingStyle !== "All" || selectedShape !== "All" || sortBy !== "Featured") && (
+          <aside className="hidden min-[901px]:block flex-shrink-0 w-72 bg-[#F5EFEB] p-8 rounded-lg space-y-2 sticky top-24 max-h-[calc(100dvh-120px)] overflow-y-auto custom-scrollbar">
+            <div className="flex justify-between items-center mb-6 pb-2 border-b border-[#3A2D27]/10">
+              <span className="font-inter font-medium text-[14px] uppercase tracking-wider text-[#3A2D27]">Filters</span>
+              {(selectedCategory !== "All" || selectedCollectionId !== null || priceRange !== 10000 || selectedMetal !== "All" || selectedKarat !== "All" || selectedSettingStyle !== "All" || selectedShape !== "All" || sortBy !== "Featured") && (
                 <button
                   onClick={handleResetFilters}
-                  className="font-inter text-[10px] text-[#888888] hover:text-[#CDB38B] transition-colors uppercase tracking-wider flex items-center gap-1.5"
+                  className="font-inter text-[10px] text-[#888888] hover:text-[#CFA886] transition-colors uppercase tracking-wider flex items-center gap-1.5"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Clear All
@@ -596,10 +596,10 @@ function ShopInner() {
           <section className="flex-1 flex flex-col min-w-0">
             
             {/* MOBILE FILTER TRIGGER BAR */}
-            <div className="flex justify-between items-center mb-6 min-[901px]:hidden bg-[#F3F1EC]/40 p-4 rounded-md border border-[#F3F1EC]">
+            <div className="flex justify-between items-center mb-6 min-[901px]:hidden bg-[#F5EFEB]/40 p-4 rounded-md border border-[#F5EFEB]">
               <button
                 onClick={() => setIsMobileDrawerOpen(true)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-[#F3F1EC] text-[#2E3135] rounded-md font-inter font-medium text-[11px] tracking-wider uppercase border border-[#E5E5E5]/60 hover:bg-[#CDB38B]/10 hover:border-[#CDB38B] transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-[#F5EFEB] text-[#3A2D27] rounded-md font-inter font-medium text-[11px] tracking-wider uppercase border border-[#E5E5E5]/60 hover:bg-[#CFA886]/10 hover:border-[#CFA886] transition-colors"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 stroke-[1.5]" />
                 Filters & Sort
@@ -624,11 +624,11 @@ function ShopInner() {
               </div>
             ) : (
               /* NO PRODUCTS FOUND EMPTY STATE */
-              <div className="flex flex-col items-center justify-center py-20 text-center px-4 bg-[#F9F9F9] rounded-lg border border-[#F3F1EC]">
-                <div className="w-14 h-14 rounded-full bg-[#F3F1EC] flex items-center justify-center mb-6 text-[#CDB38B]">
+              <div className="flex flex-col items-center justify-center py-20 text-center px-4 bg-[#F5EFEB] rounded-lg border border-[#F5EFEB]">
+                <div className="w-14 h-14 rounded-full bg-[#F5EFEB] flex items-center justify-center mb-6 text-[#CFA886]">
                   <RotateCcw className="w-5 h-5 stroke-[1.5]" />
                 </div>
-                <h3 className="font-cormorant font-normal text-[24px] sm:text-[28px] text-[#2E3135] mb-3">
+                <h3 className="font-cormorant font-normal text-[24px] sm:text-[28px] text-[#3A2D27] mb-3">
                   No Pieces Found
                 </h3>
                 <p className="font-inter font-light text-[14px] text-[#888888] max-w-[340px] mb-8 leading-relaxed">
@@ -636,7 +636,7 @@ function ShopInner() {
                 </p>
                 <button
                   onClick={handleResetFilters}
-                  className="px-6 py-3 bg-[#2E3135] text-white font-inter font-medium text-[11px] tracking-[1.5px] uppercase hover:bg-[#CDB38B] transition-colors duration-300"
+                  className="px-6 py-3 bg-[#3A2D27] text-white font-inter font-medium text-[11px] tracking-[1.5px] uppercase hover:bg-[#CFA886] transition-colors duration-300"
                 >
                   Reset Filters
                 </button>
@@ -654,18 +654,18 @@ function ShopInner() {
           {/* Backdrop blur overlay */}
           <div
             onClick={() => setIsMobileDrawerOpen(false)}
-            className="fixed inset-0 bg-[#2E3135]/40 backdrop-blur-sm transition-opacity duration-300"
+            className="fixed inset-0 bg-[#3A2D27]/40 backdrop-blur-sm transition-opacity duration-300"
           ></div>
 
           {/* Drawer content panel */}
           <div className="fixed top-0 left-0 bottom-0 w-[85%] max-w-[360px] bg-white p-6 shadow-2xl flex flex-col justify-between z-50 animate-in slide-in-from-left duration-300">
-            <div className="flex justify-between items-center pb-4 border-b border-[#F3F1EC] mb-6">
-              <span className="font-inter font-medium text-[14px] uppercase tracking-wider text-[#2E3135]">
+            <div className="flex justify-between items-center pb-4 border-b border-[#F5EFEB] mb-6">
+              <span className="font-inter font-medium text-[14px] uppercase tracking-wider text-[#3A2D27]">
                 Filters & Sort
               </span>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="p-1 hover:text-[#CDB38B] transition-colors text-[#2E3135]"
+                className="p-1 hover:text-[#CFA886] transition-colors text-[#3A2D27]"
                 aria-label="Close filters"
               >
                 <X className="w-5 h-5" />
@@ -678,19 +678,19 @@ function ShopInner() {
             </div>
 
             {/* Sticky bottom CTA actions */}
-            <div className="pt-4 border-t border-[#F3F1EC] mt-6 flex gap-4">
+            <div className="pt-4 border-t border-[#F5EFEB] mt-6 flex gap-4">
               <button
                 onClick={() => {
                   handleResetFilters();
                   setIsMobileDrawerOpen(false);
                 }}
-                className="w-1/2 py-3 border border-[#2E3135] text-[#2E3135] font-inter font-medium text-[11px] tracking-wider uppercase hover:bg-[#F3F1EC] transition-colors text-center"
+                className="w-1/2 py-3 border border-[#3A2D27] text-[#3A2D27] font-inter font-medium text-[11px] tracking-wider uppercase hover:bg-[#F5EFEB] transition-colors text-center"
               >
                 Reset All
               </button>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}
-                className="w-1/2 py-3 bg-[#2E3135] text-white font-inter font-medium text-[11px] tracking-wider uppercase hover:bg-[#CDB38B] transition-colors text-center"
+                className="w-1/2 py-3 bg-[#3A2D27] text-white font-inter font-medium text-[11px] tracking-wider uppercase hover:bg-[#CFA886] transition-colors text-center"
               >
                 Apply
               </button>

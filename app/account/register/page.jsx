@@ -116,29 +116,29 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F1EC]">
+    <div className="min-h-screen flex flex-col bg-[#F5EFEB]">
       <Navbar />
       
       <main className="flex-grow flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full bg-[#FFFFFF] p-8 sm:p-10 border border-[#2E3135]/10 shadow-sm rounded-none">
+        <div className="max-w-md w-full bg-[#FDFCFB] p-8 sm:p-10 border border-[#3A2D27]/10 shadow-sm rounded-none">
           <div className="text-center mb-8">
-            <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#2E3135] uppercase mb-2">
-              IRATVA
+            <h1 className="font-serif text-[28px] font-normal tracking-[0.2em] text-[#3A2D27] uppercase mb-2">
+              Blush & Brilliance
             </h1>
-            <p className="font-inter text-sm text-[#2E3135]/70">
+            <p className="font-inter text-sm text-[#3A2D27]/70">
               Create your account
             </p>
           </div>
 
           {successMsg ? (
             <div className="text-center space-y-6">
-              <p className="text-[#2E3135] font-inter font-medium text-sm leading-relaxed">
+              <p className="text-[#3A2D27] font-inter font-medium text-sm leading-relaxed">
                 Check your email (<span className="font-semibold">{registeredEmail}</span>) to confirm your account before logging in.
               </p>
               <div className="pt-4">
                 <Link
                   href="/account/login"
-                  className="inline-block bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 px-8 hover:bg-[#CDB38B] transition-colors duration-300"
+                  className="inline-block bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 px-8 hover:bg-[#CFA886] transition-colors duration-300"
                 >
                   Sign In
                 </Link>
@@ -149,7 +149,7 @@ export default function RegisterPage() {
               <div>
                 <label 
                   htmlFor="fullName" 
-                  className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+                  className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
                 >
                   Full Name
                 </label>
@@ -160,7 +160,7 @@ export default function RegisterPage() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+                  className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
                   placeholder="John Doe"
                 />
               </div>
@@ -168,7 +168,7 @@ export default function RegisterPage() {
               <div>
                 <label 
                   htmlFor="email" 
-                  className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+                  className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
                 >
                   Email
                 </label>
@@ -179,7 +179,7 @@ export default function RegisterPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+                  className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
                   placeholder="you@example.com"
                 />
               </div>
@@ -187,7 +187,7 @@ export default function RegisterPage() {
               <div>
                 <label 
                   htmlFor="password" 
-                  className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+                  className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
                 >
                   Password
                 </label>
@@ -198,7 +198,7 @@ export default function RegisterPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+                  className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
                   placeholder="•••••••• (Min 6 characters)"
                 />
               </div>
@@ -206,7 +206,7 @@ export default function RegisterPage() {
               <div>
                 <label 
                   htmlFor="confirmPassword" 
-                  className="block font-inter text-[12px] uppercase tracking-wider text-[#2E3135] mb-2 font-medium"
+                  className="block font-inter text-[12px] uppercase tracking-wider text-[#3A2D27] mb-2 font-medium"
                 >
                   Confirm Password
                 </label>
@@ -217,7 +217,7 @@ export default function RegisterPage() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full bg-[#FFFFFF] border border-[#2E3135] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CDB38B] transition-colors duration-300 rounded-none text-[#2E3135]"
+                  className="w-full bg-[#FDFCFB] border border-[#3A2D27] font-inter text-[15px] p-3 focus:outline-none focus:border-[#CFA886] transition-colors duration-300 rounded-none text-[#3A2D27]"
                   placeholder="••••••••"
                 />
               </div>
@@ -226,7 +226,7 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#2E3135] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CDB38B] transition-colors duration-300 disabled:opacity-50"
+                  className="w-full bg-[#3A2D27] text-[#FFFFFF] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#CFA886] transition-colors duration-300 disabled:opacity-50"
                 >
                   {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
                 </button>
@@ -242,13 +242,13 @@ export default function RegisterPage() {
 
           {!successMsg && (
             <>
-              <div className="my-6 text-center text-xs font-inter text-[#2E3135]/50 uppercase tracking-widest">— or —</div>
+              <div className="my-6 text-center text-xs font-inter text-[#3A2D27]/50 uppercase tracking-widest">— or —</div>
 
               <button
                 type="button"
                 disabled={googleLoading || loading}
                 onClick={handleGoogleSignIn}
-                className="w-full bg-[#FFFFFF] text-[#2E3135] border border-[#2E3135] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#F3F1EC] transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-2 rounded-none"
+                className="w-full bg-[#FDFCFB] text-[#3A2D27] border border-[#3A2D27] font-inter font-medium text-[13px] tracking-[2px] uppercase py-3.5 hover:bg-[#F5EFEB] transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-2 rounded-none"
               >
                 {googleLoading ? (
                   "Redirecting..."
@@ -267,12 +267,12 @@ export default function RegisterPage() {
             </>
           )}
 
-          <div className="mt-8 pt-6 border-t border-[#F3F1EC] text-center">
-            <p className="font-inter text-xs text-[#2E3135]/70">
+          <div className="mt-8 pt-6 border-t border-[#F5EFEB] text-center">
+            <p className="font-inter text-xs text-[#3A2D27]/70">
               Already have an account?{" "}
               <Link 
                 href="/account/login" 
-                className="font-medium text-[#2E3135] hover:text-[#CDB38B] underline transition-colors"
+                className="font-medium text-[#3A2D27] hover:text-[#CFA886] underline transition-colors"
               >
                 Sign in
               </Link>

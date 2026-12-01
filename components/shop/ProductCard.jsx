@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/CartContext";
 import { supabase } from '@/lib/supabase';
-import { calculateProductPrice } from "@/lib/priceUtils";
+import { calculateProductPrice, formatUSD } from "@/lib/priceUtils";
 
 export default function ProductCard({ product, rate_999 }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -125,19 +125,19 @@ export default function ProductCard({ product, rate_999 }) {
   return (
     <div 
       onClick={handleCardClick}
-      className="group bg-[#FFFFFF] relative flex flex-col transition-all duration-300 border-t-[3px] border-t-transparent hover:border-t-[#CDB38B] hover:shadow-[0_15px_35px_rgba(0,0,0,0.06)] overflow-hidden h-full cursor-pointer"
+      className="group bg-[#FDFCFB] relative flex flex-col transition-all duration-300 border-t-[3px] border-t-transparent hover:border-t-[#CFA886] hover:shadow-[0_15px_35px_rgba(0,0,0,0.06)] overflow-hidden h-full cursor-pointer"
     >
       
       {/* Image Container (1:1 square ratio) */}
-      <div className="aspect-square w-full overflow-hidden relative bg-[#F9F9F9]">
+      <div className="aspect-square w-full overflow-hidden relative bg-[#F5EFEB]">
         
         {/* Badges (Top left corner of image) */}
         {isOutOfStock ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#2E3135] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
+          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
             OUT OF STOCK
           </div>
         ) : isOnSale ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#2E3135] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
+          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FFFFFF] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
             SALE
           </div>
         ) : null}
@@ -147,16 +147,16 @@ export default function ProductCard({ product, rate_999 }) {
           onClick={toggleWishlist}
           className={`absolute top-4 right-4 z-10 p-2.5 rounded-full shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 ${
             isWishlisted
-              ? "bg-[#CDB38B] hover:bg-[#CDB38B]/90 text-[#2E3135]"
-              : "bg-white/90 backdrop-blur-sm hover:bg-white text-[#2E3135]"
+              ? "bg-[#CFA886] hover:bg-[#CFA886]/90 text-[#3A2D27]"
+              : "bg-white/90 backdrop-blur-sm hover:bg-white text-[#3A2D27]"
           }`}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart
             className={`w-[18px] h-[18px] transition-colors duration-300 ${
               isWishlisted
-                ? "fill-[#2E3135] stroke-[#2E3135]"
-                : "stroke-[#2E3135] fill-none"
+                ? "fill-[#3A2D27] stroke-[#3A2D27]"
+                : "stroke-[#3A2D27] fill-none"
             }`}
           />
         </button>
@@ -175,12 +175,12 @@ export default function ProductCard({ product, rate_999 }) {
       {/* Product Details Container */}
       <div className="p-6 flex flex-col flex-grow relative pb-16 min-w-0">
         {/* Category Tag */}
-        <span className="font-inter font-medium text-[10px] tracking-[1.5px] uppercase text-[#CDB38B] mb-2 block">
+        <span className="font-inter font-medium text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-2 block">
           {product.category}
         </span>
 
         {/* Product Name */}
-        <h3 className="font-cormorant font-normal text-[19px] text-[#2E3135] leading-snug mb-3 hover:text-[#CDB38B] transition-colors duration-300 truncate lg:whitespace-normal">
+        <h3 className="font-cormorant font-normal text-[19px] text-[#3A2D27] leading-snug mb-3 hover:text-[#CFA886] transition-colors duration-300 truncate lg:whitespace-normal">
           <Link href={`/shop/${product.slug}`}>
             {product.name}
           </Link>
@@ -188,7 +188,7 @@ export default function ProductCard({ product, rate_999 }) {
 
         {rating.count > 0 && (
           <div style={{display:'flex', alignItems:'center', gap:'4px', marginBottom:'6px'}}>
-            <span style={{color:'#CDB38B', fontSize:'12px', letterSpacing:'1px'}}>
+            <span style={{color:'#CFA886', fontSize:'12px', letterSpacing:'1px'}}>
               {'★'.repeat(Math.round(rating.avg))}{'☆'.repeat(5 - Math.round(rating.avg))}
             </span>
             <span style={{fontSize:'11px', color:'#888'}}>({rating.count})</span>
@@ -200,30 +200,30 @@ export default function ProductCard({ product, rate_999 }) {
           {isOnSale ? (
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-inter font-medium text-[16px] text-[#2E3135]">
+                <span className="font-inter font-medium text-[16px] text-[#3A2D27]">
                   {displayPrice}
                 </span>
                 <span className="font-inter line-through text-[14px] text-[#888888]">
                   {product.compare_price}
                 </span>
               </div>
-              {hasLivePrice && (
+              {hasLivePrice && Number(product.gst_percentage) > 0 && (
                 <p className="text-[11px] text-[#888888] font-light -mt-1">
-                  Incl. GST
+                  Incl. Tax
                 </p>
               )}
-              <p className="font-inter font-normal text-[13px] text-[#CDB38B]">
-                You save ₹{(product.comparePriceVal - displayPriceVal).toLocaleString("en-IN")}
+              <p className="font-inter font-normal text-[13px] text-[#CFA886]">
+                You save {formatUSD(product.comparePriceVal - displayPriceVal)}
               </p>
             </div>
           ) : (
             <div className="space-y-1">
-              <p className="font-inter font-medium text-[16px] text-[#2E3135]">
+              <p className="font-inter font-medium text-[16px] text-[#3A2D27]">
                 {displayPrice}
               </p>
-              {hasLivePrice && (
+              {hasLivePrice && Number(product.gst_percentage) > 0 && (
                 <p className="text-[11px] text-[#888888] font-light">
-                  Incl. GST
+                  Incl. Tax
                 </p>
               )}
             </div>
@@ -241,7 +241,7 @@ export default function ProductCard({ product, rate_999 }) {
             className={`w-full h-full font-inter font-medium text-[12px] tracking-[1.5px] uppercase transition-colors duration-300 ${
               isOutOfStock
                 ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                : "bg-[#2E3135] text-[#FFFFFF] hover:bg-[#CDB38B]"
+                : "bg-[#3A2D27] text-[#FFFFFF] hover:bg-[#CFA886]"
             }`}
           >
             {isOutOfStock ? "Out of Stock" : "Add to Bag"}

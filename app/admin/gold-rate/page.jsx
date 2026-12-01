@@ -120,31 +120,31 @@ export default function GoldRatePage() {
   if (loading) {
     return (
       <div className="space-y-8">
-        <div className="pb-5 border-b border-[#2E3135]/10">
-          <div className="h-9 bg-[#2E3135]/10 rounded w-1/4 animate-pulse"></div>
-          <div className="h-4 bg-[#2E3135]/10 rounded w-1/3 mt-2 animate-pulse"></div>
+        <div className="pb-5 border-b border-[#3A2D27]/10">
+          <div className="h-9 bg-[#3A2D27]/10 rounded w-1/4 animate-pulse"></div>
+          <div className="h-4 bg-[#3A2D27]/10 rounded w-1/3 mt-2 animate-pulse"></div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 max-w-4xl space-y-6 animate-pulse">
+        <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 max-w-4xl space-y-6 animate-pulse">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <div className="h-4 bg-[#F3F1EC] rounded w-1/3"></div>
-              <div className="h-10 bg-[#F3F1EC] rounded w-full"></div>
+              <div className="h-4 bg-[#F5EFEB] rounded w-1/3"></div>
+              <div className="h-10 bg-[#F5EFEB] rounded w-full"></div>
             </div>
             <div className="space-y-2">
-              <div className="h-4 bg-[#F3F1EC] rounded w-1/3"></div>
-              <div className="h-10 bg-[#F3F1EC] rounded w-full"></div>
+              <div className="h-4 bg-[#F5EFEB] rounded w-1/3"></div>
+              <div className="h-10 bg-[#F5EFEB] rounded w-full"></div>
             </div>
           </div>
-          <div className="pt-6 border-t border-[#F3F1EC]">
-            <div className="h-6 bg-[#F3F1EC] rounded w-1/4 mb-4"></div>
+          <div className="pt-6 border-t border-[#F5EFEB]">
+            <div className="h-6 bg-[#F5EFEB] rounded w-1/4 mb-4"></div>
             <div className="grid grid-cols-3 gap-6">
-              <div className="h-16 bg-[#F3F1EC] rounded"></div>
-              <div className="h-16 bg-[#F3F1EC] rounded"></div>
-              <div className="h-16 bg-[#F3F1EC] rounded"></div>
+              <div className="h-16 bg-[#F5EFEB] rounded"></div>
+              <div className="h-16 bg-[#F5EFEB] rounded"></div>
+              <div className="h-16 bg-[#F5EFEB] rounded"></div>
             </div>
           </div>
-          <div className="h-12 bg-[#F3F1EC] rounded w-32 pt-4"></div>
+          <div className="h-12 bg-[#F5EFEB] rounded w-32 pt-4"></div>
         </div>
       </div>
     );
@@ -153,8 +153,8 @@ export default function GoldRatePage() {
   return (
     <div className="space-y-8">
       {/* Header section */}
-      <div className="pb-5 border-b border-[#2E3135]/10">
-        <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#2E3135] uppercase">
+      <div className="pb-5 border-b border-[#3A2D27]/10">
+        <h1 className="font-serif font-normal text-[36px] tracking-wide text-[#3A2D27] uppercase">
           Gold Rate Settings
         </h1>
         <p className="font-inter text-[13px] text-[#888888] mt-1 font-light">
@@ -163,7 +163,7 @@ export default function GoldRatePage() {
       </div>
 
       {/* Main Form container */}
-      <div className="bg-white rounded-lg shadow-sm border border-[#2E3135]/5 p-8 max-w-4xl">
+      <div className="bg-white rounded-lg shadow-sm border border-[#3A2D27]/5 p-8 max-w-4xl">
         <form onSubmit={handleSave} className="space-y-8">
           
           {/* Notifications */}
@@ -182,8 +182,8 @@ export default function GoldRatePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 999 Gold Rate Input */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Today&apos;s 999 Gold Rate (₹ per gram) <span className="text-red-500">*</span>
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Today&apos;s 999 Gold Rate ($ USD per gram) <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -192,15 +192,15 @@ export default function GoldRatePage() {
                 step="0.01"
                 value={rate999}
                 onChange={(e) => setRate999(e.target.value)}
-                placeholder="e.g. 7250"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                placeholder="e.g. 100"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
 
-            {/* Default GST Input */}
+            {/* Default Tax Input */}
             <div className="flex flex-col space-y-1.5">
-              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                Default GST % <span className="text-red-500">*</span>
+              <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                Default Tax % <span className="text-red-500">*</span>
               </label>
               <input
                 type="number"
@@ -210,15 +210,15 @@ export default function GoldRatePage() {
                 step="0.01"
                 value={gstDefault}
                 onChange={(e) => setGstDefault(e.target.value)}
-                placeholder="e.g. 3"
-                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CDB38B] transition-all"
+                placeholder="e.g. 0"
+                className="w-full px-4 py-2.5 border border-[#E5E5E5] rounded-md font-inter text-[13px] focus:outline-none focus:border-[#CFA886] transition-all"
               />
             </div>
           </div>
 
           {/* Live Preview Section */}
-          <div className="pt-6 border-t border-[#2E3135]/10">
-            <h3 className="font-serif font-normal text-[20px] tracking-wide text-[#2E3135] uppercase mb-4">
+          <div className="pt-6 border-t border-[#3A2D27]/10">
+            <h3 className="font-serif font-normal text-[20px] tracking-wide text-[#3A2D27] uppercase mb-4">
               Live Preview Calculations
             </h3>
             <p className="font-inter text-[12px] text-[#888888] mb-6 font-light">
@@ -228,62 +228,62 @@ export default function GoldRatePage() {
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
               {/* 9K Preview */}
               <div className="flex flex-col space-y-1.5">
-                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                  9K Gold Rate (₹/g)
+                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                  9K Gold Rate ($/g)
                 </label>
-                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F3F1EC]/60 rounded-md font-inter text-[13px] text-[#2E3135]/80 font-medium">
-                  ₹ {rate9K.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F5EFEB]/60 rounded-md font-inter text-[13px] text-[#3A2D27]/80 font-medium">
+                  $ {rate9K.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
 
               {/* 10K Preview */}
               <div className="flex flex-col space-y-1.5">
-                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                  10K Gold Rate (₹/g)
+                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                  10K Gold Rate ($/g)
                 </label>
-                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F3F1EC]/60 rounded-md font-inter text-[13px] text-[#2E3135]/80 font-medium">
-                  ₹ {rate10K.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F5EFEB]/60 rounded-md font-inter text-[13px] text-[#3A2D27]/80 font-medium">
+                  $ {rate10K.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
 
               {/* 14K Preview */}
               <div className="flex flex-col space-y-1.5">
-                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                  14K Gold Rate (₹/g)
+                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                  14K Gold Rate ($/g)
                 </label>
-                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F3F1EC]/60 rounded-md font-inter text-[13px] text-[#2E3135]/80 font-medium">
-                  ₹ {rate14K.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F5EFEB]/60 rounded-md font-inter text-[13px] text-[#3A2D27]/80 font-medium">
+                  $ {rate14K.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
 
               {/* 18K Preview */}
               <div className="flex flex-col space-y-1.5">
-                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                  18K Gold Rate (₹/g)
+                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                  18K Gold Rate ($/g)
                 </label>
-                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F3F1EC]/60 rounded-md font-inter text-[13px] text-[#2E3135]/80 font-medium">
-                  ₹ {rate18K.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F5EFEB]/60 rounded-md font-inter text-[13px] text-[#3A2D27]/80 font-medium">
+                  $ {rate18K.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
 
               {/* 22K Preview */}
               <div className="flex flex-col space-y-1.5">
-                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#2E3135]/60 uppercase">
-                  22K Gold Rate (₹/g)
+                <label className="font-inter text-[11px] font-semibold tracking-wider text-[#3A2D27]/60 uppercase">
+                  22K Gold Rate ($/g)
                 </label>
-                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F3F1EC]/60 rounded-md font-inter text-[13px] text-[#2E3135]/80 font-medium">
-                  ₹ {rate22K.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                <div className="px-4 py-2.5 border border-[#E5E5E5] bg-[#F5EFEB]/60 rounded-md font-inter text-[13px] text-[#3A2D27]/80 font-medium">
+                  $ {rate22K.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Form Action Buttons */}
-          <div className="flex items-center gap-4 pt-4 border-t border-[#2E3135]/10">
+          <div className="flex items-center gap-4 pt-4 border-t border-[#3A2D27]/10">
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3.5 bg-[#2E3135] hover:bg-[#CDB38B] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center min-w-[120px] disabled:opacity-50"
+              className="px-6 py-3.5 bg-[#3A2D27] hover:bg-[#CFA886] text-white font-inter text-[11px] font-semibold tracking-[1.5px] uppercase rounded transition-all duration-300 flex items-center justify-center min-w-[120px] disabled:opacity-50"
             >
               {saving ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

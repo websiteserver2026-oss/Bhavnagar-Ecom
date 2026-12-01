@@ -72,13 +72,13 @@ export default function AnnouncementBanner() {
   };
 
   return (
-    <div className="bg-[#2E3135] text-white py-1 md:py-2 px-4 relative flex items-center justify-center border-b border-white/5 transition-all duration-300">
-      <p className="text-[10px] font-inter uppercase tracking-[2px] text-center pr-6">
-        Use code <span className="text-[#CDB38B] font-semibold">{currentPromo.code}</span> for {currentPromo.discount_percentage}% off {collectionText}
+    <div className="bg-[#E8DFD8] text-[#3A2D27] py-1.5 md:py-2 px-4 relative flex items-center justify-center border-b border-[#3A2D27]/10 transition-all duration-300">
+      <p className="text-[10px] font-inter font-medium uppercase tracking-[2px] text-center pr-6">
+        Use code <span className="text-[#3A2D27] font-bold underline underline-offset-2">{currentPromo.code}</span> for {currentPromo.discount_percentage}% off {collectionText}
       </p>
       <button 
         onClick={handleDismiss}
-        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-white/70 hover:text-white transition-colors"
+        className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-[#3A2D27]/70 hover:text-[#3A2D27] transition-colors"
         aria-label="Dismiss banner"
       >
         <X className="w-3.5 h-3.5" />
