@@ -27,11 +27,31 @@ const US_ENGAGEMENT_STYLES = [
 const US_NAV_SHAPES = DIAMOND_SHAPES.slice(0, 6);
 
 const US_METALS = [
-  { label: "14K White Gold", query: "metal=white-gold&karat=14k" },
-  { label: "14K Yellow Gold", query: "metal=gold&karat=14k" },
-  { label: "14K Rose Gold", query: "metal=rose-gold&karat=14k" },
-  { label: "18K Gold", query: "karat=18k" },
-  { label: "950 Platinum", query: "metal=platinum" },
+  {
+    label: "14K White Gold",
+    query: "metal=white-gold&karat=14k",
+    image: "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/sample-catalog/p01-white-1.jpg",
+  },
+  {
+    label: "14K Yellow Gold",
+    query: "metal=yellow-gold&karat=14k",
+    image: "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/sample-catalog/p01-yellow-1.jpg",
+  },
+  {
+    label: "14K Rose Gold",
+    query: "metal=rose-gold&karat=14k",
+    image: "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/sample-catalog/p02-rose-1.jpg",
+  },
+  {
+    label: "18K Gold",
+    query: "karat=18k",
+    image: "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/sample-catalog/p02-yellow-1.jpg",
+  },
+  {
+    label: "950 Platinum",
+    query: "metal=platinum",
+    image: "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/sample-catalog/p04-white-1.jpg",
+  },
 ];
 
 const STORY_LINKS = [
@@ -106,6 +126,8 @@ export default function Navbar() {
       const urls = [
         ...collections.map((c) => c.cover_image_url).filter(Boolean),
         ...US_NAV_CATEGORIES.map((c) => c.image).filter(Boolean),
+        ...US_METALS.map((m) => m.image).filter(Boolean),
+        ...US_NAV_SHAPES.map((s) => s.image).filter(Boolean),
       ];
       urls.forEach((url) => {
         const img = new window.Image();
@@ -224,11 +246,20 @@ export default function Navbar() {
                     <div className="w-1/3 bg-[#F5EFEB] border-r border-[#E8DFD8] h-full flex flex-col overflow-hidden">
                       <div className="w-full flex-1 relative min-h-[280px]">
                         {previewData.imageUrl ? (
-                          <img
-                            src={previewData.imageUrl}
-                            alt={previewData.label}
-                            className="w-full h-full object-cover"
-                          />
+                          <>
+                            <img
+                              src={previewData.imageUrl}
+                              alt={previewData.label}
+                              className="w-full h-full object-cover"
+                            />
+                            {previewData.label && (
+                              <div className="absolute bottom-4 left-4 right-4 bg-[#FDFCFB]/90 backdrop-blur-sm border border-[#E8DFD8] px-3.5 py-2">
+                                <p className="font-serif text-[16px] text-[#3A2D27] leading-tight">
+                                  {previewData.label}
+                                </p>
+                              </div>
+                            )}
+                          </>
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-[#3A2D27]/40 text-sm bg-[#F5EFEB]">
                             Blush &amp; Brilliance
@@ -311,6 +342,12 @@ export default function Navbar() {
                               <Link
                                 href={`/shop?${metal.query}`}
                                 onClick={() => setIsJewelryOpen(false)}
+                                onMouseEnter={() =>
+                                  setPreviewData({
+                                    imageUrl: metal.image,
+                                    label: metal.label,
+                                  })
+                                }
                                 className="text-[12px] font-medium tracking-wider text-[#3A2D27] hover:text-[#CFA886] transition-colors duration-200"
                               >
                                 {metal.label}
