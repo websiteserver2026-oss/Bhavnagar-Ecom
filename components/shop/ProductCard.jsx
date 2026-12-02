@@ -201,11 +201,11 @@ export default function ProductCard({ product, rate_999 }) {
       {/* Image Container (1:1 square ratio) */}
       <div className="aspect-square w-full overflow-hidden relative bg-[#F5EFEB]">
         {isOutOfStock ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#3A2D27] text-[#FDFCFB] px-2.5 py-1 text-[10px] font-inter font-medium tracking-[1.5px] uppercase">
+          <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-10 bg-[#3A2D27] text-[#FDFCFB] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-inter font-medium tracking-[1.2px] sm:tracking-[1.5px] uppercase">
             OUT OF STOCK
           </div>
         ) : isOnSale ? (
-          <div className="absolute top-4 left-4 z-10 bg-[#CFA886] text-[#211814] px-2.5 py-1 text-[10px] font-inter font-semibold tracking-[1.5px] uppercase">
+          <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-10 bg-[#CFA886] text-[#211814] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-inter font-semibold tracking-[1.2px] sm:tracking-[1.5px] uppercase">
             LIMITED OFFER
           </div>
         ) : null}
@@ -213,7 +213,7 @@ export default function ProductCard({ product, rate_999 }) {
         {/* Wishlist Heart Icon */}
         <button
           onClick={toggleWishlist}
-          className={`absolute top-4 right-4 z-10 p-2.5 rounded-full shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 ${
+          className={`absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 p-2 sm:p-2.5 rounded-full shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 ${
             isWishlisted
               ? "bg-[#CFA886] hover:bg-[#CFA886]/90 text-[#3A2D27]"
               : "bg-[#FDFCFB]/90 backdrop-blur-sm hover:bg-[#FDFCFB] text-[#3A2D27]"
@@ -221,7 +221,7 @@ export default function ProductCard({ product, rate_999 }) {
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart
-            className={`w-[18px] h-[18px] transition-colors duration-300 ${
+            className={`w-4 h-4 sm:w-[18px] sm:h-[18px] transition-colors duration-300 ${
               isWishlisted ? "fill-[#3A2D27] stroke-[#3A2D27]" : "stroke-[#3A2D27] fill-none"
             }`}
           />
@@ -238,18 +238,18 @@ export default function ProductCard({ product, rate_999 }) {
       </div>
 
       {/* Product Details */}
-      <div className="p-6 flex flex-col flex-grow relative pb-16 min-w-0">
-        <span className="font-inter font-medium text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-1.5 block">
+      <div className="p-3.5 sm:p-5 lg:p-6 flex flex-col flex-grow relative pb-4 lg:pb-16 min-w-0">
+        <span className="font-inter font-medium text-[9.5px] sm:text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-1 sm:mb-1.5 block">
           {product.category}
         </span>
 
-        <h3 className="font-cormorant font-medium text-[20px] text-[#3A2D27] leading-snug mb-2.5 hover:text-[#CFA886] transition-colors duration-300 truncate lg:whitespace-normal">
+        <h3 className="font-cormorant font-medium text-[17px] sm:text-[19px] lg:text-[20px] text-[#3A2D27] leading-snug mb-2 hover:text-[#CFA886] transition-colors duration-300 line-clamp-2">
           <Link href={`/shop/${product.slug}`}>{product.name}</Link>
         </h3>
 
         {rating.count > 0 && (
-          <div className="flex items-center gap-1.5 mb-2.5">
-            <span className="text-[#CFA886] text-[12px] tracking-wider">
+          <div className="flex items-center gap-1.5 mb-2">
+            <span className="text-[#CFA886] text-[11px] sm:text-[12px] tracking-wider">
               {"★".repeat(Math.round(rating.avg))}
               {"☆".repeat(5 - Math.round(rating.avg))}
             </span>
@@ -259,7 +259,7 @@ export default function ProductCard({ product, rate_999 }) {
 
         {/* Interactive Metal Swatches (Grown Brilliance style) */}
         {metalSwatches.length > 0 && (
-          <div className="flex items-center gap-2 mb-3.5" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center gap-1.5 sm:gap-2 mb-3 flex-wrap" onClick={(e) => e.stopPropagation()}>
             {metalSwatches.map((swatch) => {
               const isSelected = activeMetal?.name === swatch.name;
               return (
@@ -273,7 +273,7 @@ export default function ProductCard({ product, rate_999 }) {
                     setActiveMetal(swatch);
                   }}
                   aria-label={`Select ${swatch.name}`}
-                  className={`w-4 h-4 rounded-full transition-all duration-200 border ${
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full transition-all duration-200 border shrink-0 ${
                     isSelected
                       ? "ring-2 ring-offset-2 ring-[#3A2D27] border-[#3A2D27]/40 scale-105"
                       : "border-[#3A2D27]/25 hover:scale-110"
@@ -282,7 +282,7 @@ export default function ProductCard({ product, rate_999 }) {
                 />
               );
             })}
-            <span className="text-[11px] font-inter font-light text-[#3A2D27]/70 ml-1 capitalize truncate">
+            <span className="text-[10.5px] sm:text-[11px] font-inter font-light text-[#3A2D27]/70 ml-0.5 capitalize truncate max-w-[110px] sm:max-w-none">
               {activeMetalDisplay}
             </span>
           </div>
@@ -291,25 +291,25 @@ export default function ProductCard({ product, rate_999 }) {
         {/* Price */}
         <div className="mt-auto space-y-1">
           {isOnSale ? (
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-inter font-semibold text-[16px] text-[#3A2D27]">
+            <div className="space-y-0.5 sm:space-y-1">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <span className="font-inter font-semibold text-[15px] sm:text-[16px] text-[#3A2D27]">
                   {displayPrice}
                 </span>
-                <span className="font-inter line-through text-[14px] text-[#888888]">
-                  {product.compare_price}
+                <span className="font-inter line-through text-[12.5px] sm:text-[14px] text-[#888888]">
+                  {formatUSD(product.comparePriceVal)}
                 </span>
               </div>
               {hasLivePrice && Number(product.gst_percentage) > 0 && (
                 <p className="text-[11px] text-[#888888] font-light -mt-1">Incl. Tax</p>
               )}
-              <p className="font-inter font-normal text-[12px] text-[#CFA886]">
-                You save {formatUSD(product.comparePriceVal - displayPriceVal)}
+              <p className="font-inter font-normal text-[11px] sm:text-[12px] text-[#CFA886]">
+                Save {formatUSD(product.comparePriceVal - displayPriceVal)}
               </p>
             </div>
           ) : (
             <div className="space-y-1">
-              <p className="font-inter font-semibold text-[16px] text-[#3A2D27]">
+              <p className="font-inter font-semibold text-[15px] sm:text-[16px] text-[#3A2D27]">
                 {displayPrice}
               </p>
               {hasLivePrice && Number(product.gst_percentage) > 0 && (
@@ -319,8 +319,8 @@ export default function ProductCard({ product, rate_999 }) {
           )}
         </div>
 
-        {/* Slide-in Quick Add Button */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden transition-all duration-300 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 h-[48px]">
+        {/* Slide-in Quick Add Button (Desktop hover) */}
+        <div className="hidden lg:block absolute bottom-0 left-0 w-full overflow-hidden transition-all duration-300 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 h-[48px]">
           <button
             onClick={
               isOutOfStock
