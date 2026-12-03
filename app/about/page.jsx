@@ -1,180 +1,299 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 
 export const metadata = {
-  title: "Our Story | Blush & Brilliance",
-  description: "Born in Surat. Built for the modern woman. Discover our journey, our lab-grown diamonds, and our commitment to ethical, everyday luxury.",
+  title: "About Us | Blush & Brilliance",
+  description:
+    "Discover how Blush & Brilliance brings IGI-certified lab-grown diamonds and solid 14K gold craftsmanship direct from master cutters to US collectors.",
 };
+
+const LOOKBOOK_HERO_URL =
+  "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/editorial/about-us-editorial-wear.jpg";
+
+const ATELIER_BENCH_URL =
+  "https://vwnboqjddkaenolrjkwj.supabase.co/storage/v1/object/public/product-images/editorial/about-atelier-story.jpg";
+
+const PROOF_STRIP = [
+  { figure: "100%", label: "IGI & GIA Graded Diamonds" },
+  { figure: "DEF–F / VS+", label: "Top-Tier Cut & Color Spec" },
+  { figure: "14K & 18K", label: "Recycled Solid Gold & Platinum" },
+  { figure: "Insured FedEx®", label: "US Delivery & 30-Day Returns" },
+];
+
+const STANDARDS = [
+  {
+    num: "01",
+    title: "Atomically Real Diamonds",
+    description:
+      "Grown above ground with identical optical fire, brilliance, and 10/10 Mohs hardness to mined stones—complete with an independent laser-inscribed IGI or GIA grading report.",
+  },
+  {
+    num: "02",
+    title: "Solid Precious Metals Only",
+    description:
+      "We never plate brass or cut corners with hollow castings. Every band, post, and clasp is hallmarked solid recycled 14K Gold, 18K Gold, or Platinum.",
+  },
+  {
+    num: "03",
+    title: "Inspected at 10x Magnification",
+    description:
+      "From shared-prong tension on tennis bracelets to hidden halo galleries on solitaires, every piece is hand-finished and checked under microscope loupes before leaving the bench.",
+  },
+  {
+    num: "04",
+    title: "Direct US Collector Concierge",
+    description:
+      "Skip intimidating showroom markups. Receive personalized sizing guidance, custom CAD previews, insured FedEx signature shipping across all 50 states, and 30-day complimentary returns.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
       <Navbar />
-      
+
       <main className="flex-grow">
-        {/* SECTION 1 — Hero Banner */}
-        <section className="w-full bg-[#3A2D27] py-[100px] text-center px-4" id="about-hero">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="font-cormorant italic text-[48px] sm:text-[64px] text-white leading-tight font-normal">
-              Every Piece, A Promise.
-            </h1>
-            <p className="font-inter text-[14px] sm:text-[16px] text-[#CFA886] tracking-[0.05em] mt-4 font-light">
-              Some jewelry is worn. Some becomes a part of your life. At Blush & Brilliance, we believe jewelry is more than a beautiful accessory. It is a symbol of love, a celebration of milestones, and a reflection of the moments that matter most. Every piece carries a story—of a promise made, a dream fulfilled, a new beginning, or a memory that deserves to last forever. That belief inspires everything we create. Blush & Brilliance brings together timeless design, exceptional craftsmanship, and the brilliance of premium lab-grown diamonds to create jewelry that feels meaningful today and remains beautiful for generations. For us, luxury is not about owning more. It is about choosing something that truly lasts.
-            </p>
+        {/* 1. Asymmetric US Editorial Masthead (Light Ivory Split) */}
+        <section className="w-full bg-[#FDFCFB] pt-10 pb-16 md:py-20 px-6 sm:px-10 lg:px-12">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <div className="inline-flex items-center gap-3 mb-5">
+                <span className="w-8 h-[1px] bg-[#CFA886]" />
+                <span className="font-inter font-medium text-[11px] tracking-[2.4px] uppercase text-[#9E7652]">
+                  Blush &amp; Brilliance &bull; Fine Jewelry House
+                </span>
+              </div>
+
+              <h1 className="font-cormorant font-normal text-[42px] sm:text-[56px] lg:text-[64px] text-[#3A2D27] leading-[1.06] tracking-tight">
+                Fine Diamonds,
+                <span className="block italic text-[#9E7652]">
+                  Reimagined for Today.
+                </span>
+              </h1>
+
+              <p className="font-inter font-light text-[15px] sm:text-[16px] text-[#3A2D27]/80 leading-[1.85] mt-6 max-w-xl">
+                We craft IGI-certified lab-grown diamond engagement rings and everyday fine jewelry in solid 14K &amp; 18K gold — connecting collectors across the United States directly with master diamond cutters, minus the traditional luxury markup.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5 mt-8">
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center justify-center bg-[#3A2D27] text-[#FDFCFB] hover:bg-[#4E3D35] font-inter font-medium text-[12px] tracking-[1.8px] uppercase px-7 py-4 rounded-[2px] transition-colors"
+                >
+                  Explore Fine Jewelry
+                </Link>
+                <a
+                  href="#direct-origin"
+                  className="inline-flex items-center gap-2 font-inter font-medium text-[12px] tracking-[1.5px] uppercase text-[#3A2D27] hover:text-[#9E7652] transition-colors py-2 border-b border-[#3A2D27]/30 hover:border-[#CFA886]"
+                >
+                  How We Craft &amp; Price
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Lookbook Editorial Photography */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div className="relative aspect-[3/4] max-h-[600px] w-full overflow-hidden rounded-[6px] border border-[#E8DFD8] bg-[#F5EFEB]">
+                <img
+                  src={LOOKBOOK_HERO_URL}
+                  alt="Editorial lookbook featuring oval lab-grown diamond solitaire ring, eternity band, and 14K gold tennis bracelet"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-4 left-4 bg-[#FDFCFB]/92 backdrop-blur-sm border border-[#E8DFD8] px-4 py-2.5 rounded-[4px]">
+                  <p className="font-inter text-[10px] tracking-[1.8px] uppercase text-[#9E7652] font-medium">
+                    Modern Collector Edit
+                  </p>
+                  <p className="font-cormorant italic text-[16px] text-[#3A2D27] mt-0.5">
+                    14K Champagne Gold &bull; IGI Lab-Grown Diamonds
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* SECTION 2 — Brand Mission */}
-        <section className="bg-white py-[80px] px-6 sm:px-8 lg:px-12" id="brand-mission">
-          <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left side: beautiful jewelry image */}
-            <div className="w-full h-full relative aspect-square sm:aspect-[4/3] md:aspect-square overflow-hidden rounded-[8px]">
-              <img
-                src="https://labs.google/fx/api/og-image/shared/32fb1849-b810-46c3-b367-b4f5f20a2b4b"
-                alt="Fine lab-grown diamond jewelry"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
+        {/* 2. Architectural Specs Strip */}
+        <section className="w-full bg-[#F5EFEB] border-y border-[#E8DFD8]">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E8DFD8]">
+            {PROOF_STRIP.map((item) => (
+              <div key={item.figure} className="px-6 py-7 sm:px-8 text-left">
+                <p className="font-cormorant text-[28px] sm:text-[32px] font-normal text-[#3A2D27] leading-none">
+                  {item.figure}
+                </p>
+                <p className="font-inter font-light text-[12px] tracking-[0.4px] text-[#3A2D27]/70 mt-2">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. Rich Espresso Origin & Pricing Transparency Spread */}
+        <section
+          id="direct-origin"
+          className="w-full bg-[#3A2D27] text-[#FDFCFB] py-20 md:py-24 px-6 sm:px-10 lg:px-12"
+        >
+          <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Atelier Craft Photography */}
+            <div className="lg:col-span-5">
+              <div className="aspect-square overflow-hidden rounded-[6px] border border-[#CFA886]/25">
+                <img
+                  src={ATELIER_BENCH_URL}
+                  alt="Master jeweler atelier bench featuring oval solitaire ring, loose diamonds, and brass loupe"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-            {/* Right side: text block */}
-            <div className="flex flex-col justify-center">
-              <span className="font-inter text-[11px] text-[#CFA886] tracking-[2px] font-semibold uppercase block mb-3">
-                WHO WE ARE
+
+            {/* Right Heritage + Direct US Pricing Story */}
+            <div className="lg:col-span-7">
+              <span className="font-inter font-medium text-[11px] tracking-[2.5px] uppercase text-[#CFA886] block mb-4">
+                Origin &amp; Transparency
               </span>
-              <h2 className="font-cormorant text-[32px] sm:text-[36px] text-[#3A2D27] leading-tight font-normal mb-5">
-                Our Story
+              <h2 className="font-cormorant font-normal text-[34px] sm:text-[44px] text-[#FDFCFB] leading-[1.12]">
+                Cut at the Source.
+                <span className="block italic text-[#CFA886]">
+                  Delivered Direct Across the US.
+                </span>
               </h2>
-              <p className="font-inter text-[15px] sm:text-[16px] text-[#555] leading-[1.8] font-light">
-                Blush & Brilliance was born from a simple belief. The future of fine jewelry deserves a new definition of luxury. As the world evolves, so do the values of those who wear fine jewelry. Today, people seek beauty with meaning, quality with honesty, and craftsmanship without compromise. Blush & Brilliance was created for those who believe luxury should reflect not only elegance, but also authenticity and purpose. Our name is inspired by the Sanskrit word Tatva, meaning the true essence. It reminds us that genuine luxury is never defined by appearance alone. It is built through integrity, craftsmanship, and the emotions every piece carries. Every creation begins with a promise—to craft jewelry worthy of life&apos;s most meaningful moments.
+
+              <div className="space-y-4 font-inter font-light text-[15px] text-[#E8DFD8]/85 leading-[1.85] mt-6">
+                <p>
+                  Most fine jewelry changes hands four or five times before it ever sits under glass on a retail floor—passing through rough brokers, diamond wholesalers, importers, and flagship mall leases. By the time a ring reaches a display case, most of the price pays for overhead rather than the stone.
+                </p>
+                <p>
+                  Our bench sits at the heart of the global diamond-cutting craft in Surat, where roughly 9 out of 10 of the world&apos;s fine diamonds are cut and polished. By casting our 14K gold settings to order in-house and shipping insured straight to collectors nationwide, you receive exceptional clarity, larger carat presence, and true heirloom construction at transparent studio pricing.
+                </p>
+              </div>
+
+              {/* Clean Markup Comparison Ledger */}
+              <div className="mt-9 pt-8 border-t border-[#FDFCFB]/15 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="bg-[#FDFCFB]/[0.04] border border-[#FDFCFB]/10 rounded-[6px] p-5">
+                  <p className="font-inter text-[10px] tracking-[2px] uppercase text-[#E8DFD8]/60 mb-2">
+                    Traditional Showroom Chain
+                  </p>
+                  <p className="font-cormorant text-[22px] text-[#E8DFD8]/80 mb-2">
+                    4–5 Middlemen Markups
+                  </p>
+                  <p className="font-inter font-light text-[12px] text-[#E8DFD8]/60 leading-relaxed">
+                    Brokers, distributor fees, showroom leases, and tiered retail margins drive up the price without improving diamond quality.
+                  </p>
+                </div>
+
+                <div className="bg-[#CFA886]/12 border border-[#CFA886]/45 rounded-[6px] p-5">
+                  <p className="font-inter text-[10px] tracking-[2px] uppercase text-[#CFA886] mb-2">
+                    Blush &amp; Brilliance Direct
+                  </p>
+                  <p className="font-cormorant text-[22px] text-[#FDFCFB] mb-2">
+                    Atelier-to-Collector Model
+                  </p>
+                  <p className="font-inter font-light text-[12px] text-[#E8DFD8]/85 leading-relaxed">
+                    IGI-certified DEF/VS+ lab diamonds set directly at our master bench and delivered insured via FedEx to your US doorstep.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Sticky Editorial Intro + 2x2 Architectural Standards Grid */}
+        <section className="w-full bg-[#FDFCFB] py-20 md:py-24 px-6 sm:px-10 lg:px-12">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28">
+              <span className="font-inter font-medium text-[11px] tracking-[2.4px] uppercase text-[#CFA886] block mb-3">
+                Craftsmanship Benchmarks
+              </span>
+              <h2 className="font-cormorant font-normal text-[36px] sm:text-[42px] text-[#3A2D27] leading-[1.12]">
+                The Details Collectors Notice First.
+              </h2>
+              <p className="font-inter font-light text-[14px] sm:text-[15px] text-[#3A2D27]/75 leading-[1.8] mt-5">
+                Every setting balances everyday wearability with high-jewelry precision—built to stack cleanly, hold light cleanly, and stay luminous decade after decade.
+              </p>
+
+              <div className="mt-7 pt-6 border-t border-[#E8DFD8] space-y-2.5">
+                <div className="flex items-center gap-2.5 font-inter text-[13px] text-[#3A2D27]/85">
+                  <Check className="w-4 h-4 text-[#9E7652] shrink-0" />
+                  <span>Independent IGI &amp; GIA Laser Inscription</span>
+                </div>
+                <div className="flex items-center gap-2.5 font-inter text-[13px] text-[#3A2D27]/85">
+                  <Check className="w-4 h-4 text-[#9E7652] shrink-0" />
+                  <span>Complimentary US Signature FedEx Shipping</span>
+                </div>
+                <div className="flex items-center gap-2.5 font-inter text-[13px] text-[#3A2D27]/85">
+                  <Check className="w-4 h-4 text-[#9E7652] shrink-0" />
+                  <span>Hassle-Free 30-Day US Returns</span>
+                </div>
+              </div>
+
+              <Link
+                href="/certificate"
+                className="inline-flex items-center gap-2 font-inter font-medium text-[11px] uppercase tracking-[1.6px] text-[#3A2D27] hover:text-[#9E7652] mt-7 border-b border-[#3A2D27]/30 hover:border-[#CFA886] pb-1 transition-colors"
+              >
+                Read Certification Standards
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#E8DFD8]">
+              {STANDARDS.map((item) => (
+                <div
+                  key={item.num}
+                  className="p-8 sm:p-10 border-r border-b border-[#E8DFD8] bg-[#FDFCFB] hover:bg-[#F5EFEB]/55 transition-colors"
+                >
+                  <span className="font-cormorant italic text-[28px] text-[#CFA886] leading-none block mb-4">
+                    {item.num}
+                  </span>
+                  <h3 className="font-cormorant text-[24px] text-[#3A2D27] font-normal mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="font-inter font-light text-[14px] text-[#3A2D27]/75 leading-[1.8]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Warm Cream Split Closing Invitation (Distinct from Dark Footer Below) */}
+        <section className="w-full bg-[#F5EFEB] border-t border-[#E8DFD8] py-16 md:py-20 px-6 sm:px-10 lg:px-12">
+          <div className="max-w-[1280px] mx-auto bg-[#FDFCFB] border border-[#E8DFD8] rounded-[8px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+              <span className="font-inter font-medium text-[11px] tracking-[2.4px] uppercase text-[#9E7652] block mb-3">
+                Ready When You Are
+              </span>
+              <h2 className="font-cormorant font-normal text-[32px] sm:text-[40px] text-[#3A2D27] leading-[1.15]">
+                Designed to Be Worn Every Day—Not Locked in a Safe.
+              </h2>
+              <p className="font-inter font-light text-[14px] sm:text-[15px] text-[#3A2D27]/75 leading-[1.8] mt-4 max-w-xl">
+                Browse ready-to-craft solitaires, diamond studs, and tennis bracelets, or send our concierge a sketch to bring an original ring to life.
               </p>
             </div>
-          </div>
-        </section>
 
-        {/* SECTION 3 — Three Values */}
-        <section className="bg-[#F5EFEB] py-[80px] px-6 sm:px-8 lg:px-12" id="our-values">
-          <div className="max-w-[1600px] mx-auto">
-            <h2 className="font-cormorant text-[36px] sm:text-[40px] text-[#3A2D27] text-center mb-12 font-normal">
-              Why Blush & Brilliance?
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Card 1 */}
-              <div id="craftsmanship" className="bg-white rounded-[12px] p-[32px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col items-start transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:-translate-y-1">
-                <div className="flex items-center justify-center mb-6">
-                  {/* Diamond SVG icon */}
-                  <svg 
-                    className="w-8 h-8 text-[#CFA886]" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    strokeWidth="1.5" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 3h12l4 6-10 13L2 9z" />
-                    <path d="M11 3 8 9l4 13 4-13-3-6" />
-                    <path d="M2 9h20" />
-                  </svg>
-                </div>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Craftsmanship
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Every Blush & Brilliance creation begins with extraordinary attention to detail. Our skilled artisans combine years of experience with modern techniques to transform precious materials into jewelry that is refined, elegant, and made to last. From the careful selection of every diamond to the final polish, every step is guided by patience, precision, and an uncompromising commitment to excellence.
-                </p>
-              </div>
-
-              {/* Card 2 */}
-              <div id="our-diamonds" className="bg-white rounded-[12px] p-[32px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col items-start transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:-translate-y-1">
-                <div className="flex items-center justify-center mb-6">
-                  {/* Sparkle SVG icon */}
-                  <svg 
-                    className="w-8 h-8 text-[#CFA886]" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    strokeWidth="1.5" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z" />
-                    <path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5Z" />
-                    <path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" />
-                  </svg>
-                </div>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Our Diamonds
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Every Blush & Brilliance diamond is a real diamond. Our lab-grown diamonds possess the same physical, chemical, and optical properties as mined diamonds, offering the same exceptional brilliance, fire, sparkle, and durability. Every diamond is carefully selected and IGI certified, ensuring it meets our uncompromising standards before becoming part of a Blush & Brilliance creation.
-                </p>
-              </div>
-
-              {/* Card 3 */}
-              <div id="our-promise" className="bg-white rounded-[12px] p-[32px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col items-start transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:-translate-y-1">
-                <div className="flex items-center justify-center mb-6">
-                  {/* Shield Check SVG icon */}
-                  <svg 
-                    className="w-8 h-8 text-[#CFA886]" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    strokeWidth="1.5" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                </div>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Our Promise
-                </h3>
-                <ul className="font-inter text-[15px] text-[#555] leading-relaxed font-light list-disc pl-5">
-                  <li>Timeless designs that remain elegant for years to come</li>
-                  <li>Premium IGI-certified lab-grown diamonds selected for their exceptional beauty and quality</li>
-                  <li>Craftsmanship that values every detail</li>
-                  <li>Honesty, transparency, and uncompromising standards</li>
-                  <li>Jewelry that becomes part of your story</li>
-                </ul>
-              </div>
+            <div className="lg:col-span-5 p-8 sm:p-12 bg-[#3A2D27]/[0.03] border-t lg:border-t-0 lg:border-l border-[#E8DFD8] flex flex-col justify-center gap-3.5">
+              <Link
+                href="/shop"
+                className="w-full inline-flex items-center justify-center bg-[#3A2D27] text-[#FDFCFB] hover:bg-[#4E3D35] font-inter font-medium text-[12px] tracking-[1.8px] uppercase px-7 py-4 rounded-[2px] transition-colors"
+              >
+                Shop All Fine Jewelry
+              </Link>
+              <Link
+                href="/custom-order"
+                className="w-full inline-flex items-center justify-center border border-[#3A2D27] text-[#3A2D27] hover:bg-[#3A2D27] hover:text-[#FDFCFB] font-inter font-medium text-[12px] tracking-[1.8px] uppercase px-7 py-4 rounded-[2px] transition-colors"
+              >
+                Start a Custom Design
+              </Link>
+              <Link
+                href="/contact"
+                className="text-center font-inter text-[12px] text-[#3A2D27]/70 hover:text-[#9E7652] pt-2 transition-colors"
+              >
+                Questions on carat, cut, or sizing? Speak with our Concierge &rarr;
+              </Link>
             </div>
-          </div>
-        </section>
-
-        {/* SECTION 4 — Founder Note */}
-        <section className="bg-white py-[80px] px-6" id="founder-note">
-          <div className="max-w-[680px] mx-auto text-center flex flex-col items-center">
-            <span className="font-inter text-[11px] text-[#CFA886] tracking-[2px] font-semibold uppercase block mb-6">
-              OUR PHILOSOPHY
-            </span>
-            <span className="text-[#CFA886] text-4xl font-serif leading-none mb-2" aria-hidden="true">&ldquo;</span>
-            <blockquote className="font-cormorant italic text-[24px] sm:text-[28px] text-[#3A2D27] leading-relaxed mb-6 font-normal">
-              Because the true value of jewelry is never measured by its sparkle alone. It is measured by the memories it holds, the emotions it represents, and the promises it keeps.
-            </blockquote>
-            <cite className="font-inter text-[14px] text-[#888] font-normal not-italic">
-              &mdash; Blush & Brilliance
-            </cite>
-          </div>
-        </section>
-
-        {/* SECTION 5 — CTA Banner */}
-        <section className="w-full bg-[#3A2D27] py-[80px] px-6 text-center" id="cta-banner">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-cormorant text-[34px] sm:text-[40px] text-white font-normal mb-8">
-              Every Piece, A Promise.
-            </h2>
-            <Link
-              href="/shop"
-              id="cta-shop-btn"
-              className="inline-block bg-white text-[#3A2D27] hover:bg-[#F5EFEB] font-inter font-medium text-[13px] tracking-[2px] px-8 py-4 transition-all duration-300 rounded-[2px]"
-            >
-              SHOP NOW
-            </Link>
           </div>
         </section>
       </main>
