@@ -54,13 +54,23 @@ const US_METALS = [
   },
 ];
 
-const STORY_LINKS = [
-  { label: "About Us", href: "/about" },
-  { label: "Why Lab-Grown", href: "/why-lab-grown" },
-  { label: "Our Craft", href: "/our-craft" },
-  { label: "Diamond Education", href: "/learn" },
-  { label: "IGI Certification", href: "/certificate" },
-  { label: "US Size Guide", href: "/size-guide" },
+const DISCOVER_GROUPS = [
+  {
+    heading: "Our House",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Why Lab-Grown", href: "/why-lab-grown" },
+      { label: "Our Craft", href: "/our-craft" },
+    ],
+  },
+  {
+    heading: "Buyer Guides",
+    links: [
+      { label: "Diamond & Metal Guide", href: "/learn" },
+      { label: "IGI & GIA Reports", href: "/certificate" },
+      { label: "US Ring & Size Guide", href: "/size-guide" },
+    ],
+  },
 ];
 
 export default function Navbar() {
@@ -425,6 +435,22 @@ export default function Navbar() {
                         {style.name}
                       </Link>
                     ))}
+                    <div className="border-t border-[#E8DFD8] mt-1 pt-1">
+                      <Link
+                        href="/size-guide"
+                        onClick={() => setIsEngagementOpen(false)}
+                        className="block px-4 py-2 text-[11px] font-medium tracking-wider text-[#3A2D27]/80 hover:bg-[#F5EFEB] hover:text-[#CFA886] transition-colors uppercase"
+                      >
+                        US Size Guide
+                      </Link>
+                      <Link
+                        href="/certificate"
+                        onClick={() => setIsEngagementOpen(false)}
+                        className="block px-4 py-2 text-[11px] font-medium tracking-wider text-[#3A2D27]/80 hover:bg-[#F5EFEB] hover:text-[#CFA886] transition-colors uppercase"
+                      >
+                        IGI &amp; GIA Certification
+                      </Link>
+                    </div>
                     <Link
                       href="/custom-order"
                       onClick={() => setIsEngagementOpen(false)}
@@ -446,7 +472,7 @@ export default function Navbar() {
                 Custom Design
               </Link>
 
-              {/* 5. Our Story Dropdown */}
+              {/* 5. Discover Dropdown */}
               <div
                 onMouseEnter={() => openMenu(setIsStoryOpen, storyTimeoutRef)}
                 onMouseLeave={() => closeMenu(setIsStoryOpen, storyTimeoutRef)}
@@ -456,26 +482,33 @@ export default function Navbar() {
                   onClick={() => setIsStoryOpen((prev) => !prev)}
                   className={`${linkClass} ${isStoryOpen ? "text-[#CFA886]" : ""} flex items-center gap-1`}
                 >
-                  Our Story
+                  Discover
                   <ChevronDown
                     className={`w-3 h-3 transition-transform duration-300 ${isStoryOpen ? "rotate-180" : ""}`}
                   />
                 </button>
                 <div
-                  className={`absolute left-0 top-full mt-0 w-52 bg-[#FDFCFB] border border-[#E8DFD8] shadow-lg transition-all duration-200 z-50 ${
+                  className={`absolute left-0 top-full mt-0 w-64 bg-[#FDFCFB] border border-[#E8DFD8] shadow-lg transition-all duration-200 z-50 ${
                     isStoryOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-1"
                   }`}
                 >
-                  <div className="py-2">
-                    {STORY_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setIsStoryOpen(false)}
-                        className="block px-4 py-2.5 text-[11px] font-medium tracking-wider text-[#3A2D27] hover:bg-[#F5EFEB] hover:text-[#CFA886] transition-colors uppercase"
-                      >
-                        {item.label}
-                      </Link>
+                  <div className="py-2 divide-y divide-[#E8DFD8]">
+                    {DISCOVER_GROUPS.map((group) => (
+                      <div key={group.heading} className="py-2 first:pt-1 last:pb-1">
+                        <p className="px-4 py-1 text-[10px] font-semibold tracking-[0.18em] text-[#9E7652] uppercase">
+                          {group.heading}
+                        </p>
+                        {group.links.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsStoryOpen(false)}
+                            className="block px-4 py-2 text-[11px] font-medium tracking-wider text-[#3A2D27] hover:bg-[#F5EFEB] hover:text-[#CFA886] transition-colors uppercase"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -733,6 +766,22 @@ export default function Navbar() {
                         {style.name}
                       </Link>
                     ))}
+                    <div className="pt-2 mt-1 border-t border-[#E8DFD8]/70 flex flex-col space-y-2">
+                      <Link
+                        href="/size-guide"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="text-[12px] font-medium text-[#3A2D27] hover:text-[#CFA886]"
+                      >
+                        US Size Guide
+                      </Link>
+                      <Link
+                        href="/certificate"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="text-[12px] font-medium text-[#3A2D27] hover:text-[#CFA886]"
+                      >
+                        IGI &amp; GIA Certification
+                      </Link>
+                    </div>
                   </div>
                 )}
               </div>
@@ -755,7 +804,7 @@ export default function Navbar() {
                 Custom Design
               </Link>
 
-              {/* Mobile 5: Our Story */}
+              {/* Mobile 5: Discover */}
               <div className="space-y-2">
                 <button
                   onClick={() =>
@@ -763,7 +812,7 @@ export default function Navbar() {
                   }
                   className="w-full flex items-center justify-between text-[12px] font-semibold tracking-widest text-[#3A2D27] hover:text-[#CFA886] transition-colors uppercase focus:outline-none"
                 >
-                  <span>Our Story</span>
+                  <span>Discover</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 text-[#CFA886] transition-transform duration-200 ${
                       openMobileSection === "story" ? "rotate-180" : ""
@@ -771,16 +820,23 @@ export default function Navbar() {
                   />
                 </button>
                 {openMobileSection === "story" && (
-                  <div className="pl-3 flex flex-col space-y-2.5 border-l border-[#E8DFD8] mt-2">
-                    {STORY_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-[12px] text-[#3A2D27]/80 hover:text-[#CFA886]"
-                      >
-                        {item.label}
-                      </Link>
+                  <div className="pl-3 flex flex-col space-y-3 border-l border-[#E8DFD8] mt-2">
+                    {DISCOVER_GROUPS.map((group) => (
+                      <div key={group.heading} className="flex flex-col space-y-2">
+                        <span className="text-[10px] font-semibold tracking-[0.16em] text-[#9E7652] uppercase">
+                          {group.heading}
+                        </span>
+                        {group.links.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="text-[12px] text-[#3A2D27]/80 hover:text-[#CFA886]"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}
