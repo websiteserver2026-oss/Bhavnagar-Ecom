@@ -157,7 +157,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://wa.me/919023454014?text=Hello%20Blush%20%26%20Brilliance"
+                href="https://wa.me/15550148920?text=Hello%20Blush%20%26%20Brilliance"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -208,7 +208,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/shop?category=necklaces" className={footerLinkClass}>
-                  Necklaces &amp; Pendants
+                  Necklaces
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?category=pendants" className={footerLinkClass}>
+                  Pendants
                 </Link>
               </li>
               <li>
@@ -218,7 +223,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/custom-order" className={footerLinkClass}>
-                  Custom Bespoke Design
+                  Custom Design
                 </Link>
               </li>
               <li>
@@ -264,7 +269,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/size-guide" className={footerLinkClass}>
-                  US Size Guide
+                  US Ring &amp; Size Guide
                 </Link>
               </li>
               <li>
@@ -273,21 +278,26 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/wishlist" className={footerLinkClass}>
+                  Saved Wishlist
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className={footerLinkClass}>
-                  FAQ&apos;s
+                  FAQs
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Education & House */}
+          {/* Column 3: Discover */}
           <div className="border-t border-[#E8DFD8]/15 md:border-none pt-4 md:pt-0">
             <button
               type="button"
               onClick={() => setIsLearnFooterOpen(!isLearnFooterOpen)}
               className="md:hidden w-full flex justify-between items-center font-serif text-[14px] tracking-widest text-[#FDFCFB] uppercase mb-3 font-medium focus:outline-none"
             >
-              <span>Education &amp; About</span>
+              <span>Discover</span>
               <ChevronDown
                 className={`w-4 h-4 text-[#CFA886] transition-transform duration-300 ${
                   isLearnFooterOpen ? "rotate-180" : ""
@@ -295,22 +305,17 @@ export default function Footer() {
               />
             </button>
             <h3 className="hidden md:block font-inter text-[11px] tracking-[2px] text-[#CFA886] uppercase mb-5 font-semibold">
-              Education &amp; About
+              Discover
             </h3>
             <ul className={`space-y-2.5 ${isLearnFooterOpen ? "block pb-2" : "hidden"} md:block`}>
               <li>
-                <Link href="/learn" className={footerLinkClass}>
-                  About Lab Diamonds
-                </Link>
-              </li>
-              <li>
-                <Link href="/certificate" className={footerLinkClass}>
-                  IGI &amp; GIA Certification
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className={footerLinkClass}>
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/why-lab-grown" className={footerLinkClass}>
+                  Why Lab-Grown
                 </Link>
               </li>
               <li>
@@ -319,8 +324,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/why-lab-grown" className={footerLinkClass}>
-                  Why Lab-Grown
+                <Link href="/learn" className={footerLinkClass}>
+                  Diamond &amp; Metal Guide
+                </Link>
+              </li>
+              <li>
+                <Link href="/certificate" className={footerLinkClass}>
+                  IGI &amp; GIA Reports
                 </Link>
               </li>
               <li>
@@ -350,26 +360,26 @@ export default function Footer() {
             </h3>
             <div className={`space-y-3 ${isConciergeOpen ? "block pb-2" : "hidden"} md:block`}>
               <a
-                href="mailto:verifytatvaan@gmail.com"
+                href="mailto:concierge@blushandbrilliance.com"
                 className="flex items-center gap-2.5 text-[13px] font-inter font-light text-[#E8DFD8]/80 hover:text-[#CFA886] transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#CFA886] shrink-0" />
-                <span>verifytatvaan@gmail.com</span>
+                <span>concierge@blushandbrilliance.com</span>
               </a>
 
               <a
-                href="https://wa.me/919023454014?text=Hello%20Blush%20%26%20Brilliance"
+                href="https://wa.me/15550148920?text=Hello%20Blush%20%26%20Brilliance"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 text-[13px] font-inter font-light text-[#E8DFD8]/80 hover:text-[#CFA886] transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#CFA886] shrink-0" />
-                <span>+91 90234 54014 (WhatsApp)</span>
+                <span>+1 (555) 014-8920 (WhatsApp)</span>
               </a>
 
               <div className="flex items-start gap-2.5 text-[12.5px] font-inter font-light text-[#E8DFD8]/70 leading-relaxed">
                 <Clock className="w-3.5 h-3.5 text-[#CFA886] shrink-0 mt-0.5" />
-                <span>Mon&ndash;Sat, 10 AM &ndash; 7 PM IST &bull; US Replies &lt; 24 hrs</span>
+                <span>Mon&ndash;Sat, 9 AM &ndash; 6 PM EST &bull; Replies &lt; 24 hrs</span>
               </div>
 
               <div className="pt-1 flex flex-wrap items-center gap-4">
