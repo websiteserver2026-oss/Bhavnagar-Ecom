@@ -319,7 +319,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/why-tatvaan" className={footerLinkClass}>
+                <Link href="/why-lab-grown" className={footerLinkClass}>
                   Why Lab-Grown
                 </Link>
               </li>

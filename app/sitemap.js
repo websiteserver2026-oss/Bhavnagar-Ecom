@@ -12,7 +12,7 @@ export default async function sitemap() {
     '/about',
     '/about-iratva',
     '/our-craft',
-    '/why-tatvaan',
+    '/why-lab-grown',
     '/contact',
     '/custom-order',
     '/track-order',

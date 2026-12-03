@@ -66,7 +66,7 @@ export default function WhyLabGrown() {
 
           <div className="pt-2">
             <Link
-              href="/why-tatvaan"
+              href="/why-lab-grown"
               className="inline-block bg-[#3A2D27] text-[#FDFCFB] font-inter font-medium text-[11px] uppercase tracking-[2px] px-7 py-4 transition-all duration-300 hover:bg-[#CFA886] hover:text-[#211814]"
             >
               LEARN ABOUT OUR DIAMONDS &rarr;

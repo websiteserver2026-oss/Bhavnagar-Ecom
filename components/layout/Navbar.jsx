@@ -56,7 +56,7 @@ const US_METALS = [
 
 const STORY_LINKS = [
   { label: "About Us", href: "/about" },
-  { label: "Why Lab-Grown", href: "/why-tatvaan" },
+  { label: "Why Lab-Grown", href: "/why-lab-grown" },
   { label: "Our Craft", href: "/our-craft" },
   { label: "Diamond Education", href: "/learn" },
   { label: "IGI Certification", href: "/certificate" },
