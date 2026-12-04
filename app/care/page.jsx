@@ -1,184 +1,20 @@
-import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import JewelryCareExperience from "@/components/care/JewelryCareExperience";
 
 export const metadata = {
-  title: "Care Instructions | Blush & Brilliance",
-  description: "Keep your jewelry looking its best. Discover our daily care tips, home cleaning steps, storage advice, and professional servicing recommendations.",
+  title: "Fine Jewelry Care & Cleaning Guide | Blush & Brilliance",
+  description:
+    "Keep your lab-grown diamond rings, earrings, and solid 14K/18K gold luminous with our safe 5-step home wash, precious metal care guide, and annual studio servicing.",
 };
 
 export default function CarePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
       <Navbar />
-
       <main className="flex-grow">
-        {/* Page Header */}
-        <section className="w-full bg-[#3A2D27] py-20 text-center px-4">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="font-cormorant italic text-[40px] md:text-[52px] text-white leading-tight font-normal">
-              Care Instructions
-            </h1>
-            <p className="font-inter text-[14px] md:text-[15px] text-[#CFA886] tracking-[0.05em] font-light mt-3">
-              Keep your jewelry looking its best
-            </p>
-          </div>
-        </section>
-
-        {/* SECTION 1 — Everyday Care Tips */}
-        <section className="py-[60px] px-4 md:px-0">
-          <div className="max-w-[860px] mx-auto">
-            <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal text-center">
-              Everyday Care Tips
-            </h2>
-            <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Card 1 */}
-              <div className="bg-[#F5EFEB] rounded-lg p-6 transition-all duration-300 hover:shadow-sm">
-                <span className="font-inter text-[11px] text-[#CFA886] tracking-[1.5px] font-semibold uppercase block mb-2">
-                  01
-                </span>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Put On Last
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Always put your jewelry on after applying perfume, hairspray, and lotions.
-                </p>
-              </div>
-
-              {/* Card 2 */}
-              <div className="bg-[#F5EFEB] rounded-lg p-6 transition-all duration-300 hover:shadow-sm">
-                <span className="font-inter text-[11px] text-[#CFA886] tracking-[1.5px] font-semibold uppercase block mb-2">
-                  02
-                </span>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Remove First
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Take your jewelry off before showering, swimming, or exercising.
-                </p>
-              </div>
-
-              {/* Card 3 */}
-              <div className="bg-[#F5EFEB] rounded-lg p-6 transition-all duration-300 hover:shadow-sm">
-                <span className="font-inter text-[11px] text-[#CFA886] tracking-[1.5px] font-semibold uppercase block mb-2">
-                  03
-                </span>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Avoid Chemicals
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Keep your pieces away from chlorine, bleach, and household cleaning products.
-                </p>
-              </div>
-
-              {/* Card 4 */}
-              <div className="bg-[#F5EFEB] rounded-lg p-6 transition-all duration-300 hover:shadow-sm">
-                <span className="font-inter text-[11px] text-[#CFA886] tracking-[1.5px] font-semibold uppercase block mb-2">
-                  04
-                </span>
-                <h3 className="font-cormorant text-[22px] text-[#3A2D27] mb-3 font-normal">
-                  Handle With Care
-                </h3>
-                <p className="font-inter text-[15px] text-[#555] leading-relaxed font-light">
-                  Remove rings before heavy manual work to prevent scratches and damage.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2 — Cleaning Your Jewelry */}
-        <section className="py-[60px] bg-white border-t border-[#F5EFEB] px-4 md:px-0">
-          <div className="max-w-[860px] mx-auto">
-            <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal text-center">
-              How to Clean at Home
-            </h2>
-            <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
-
-            <div className="bg-[#F5EFEB] rounded-lg p-6 md:p-8 mb-6">
-              <ol className="space-y-4 font-inter text-[15px] text-[#555] font-light">
-                <li className="flex items-start">
-                  <span className="font-medium text-[#3A2D27] mr-3 mt-0.5">Step 1:</span>
-                  <span>Fill a small bowl with warm water and a few drops of mild dish soap.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="font-medium text-[#3A2D27] mr-3 mt-0.5">Step 2:</span>
-                  <span>Soak your jewelry for 10&ndash;15 minutes.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="font-medium text-[#3A2D27] mr-3 mt-0.5">Step 3:</span>
-                  <span>Gently scrub with a very soft toothbrush &mdash; especially around the setting.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="font-medium text-[#3A2D27] mr-3 mt-0.5">Step 4:</span>
-                  <span>Rinse thoroughly under warm running water.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="font-medium text-[#3A2D27] mr-3 mt-0.5">Step 5:</span>
-                  <span>Pat dry with a soft lint-free cloth. Never use paper towels.</span>
-                </li>
-              </ol>
-            </div>
-
-            {/* Warning Box */}
-            <div className="border border-[#CFA886] rounded-lg p-6 bg-white text-center">
-              <p className="font-inter text-[15px] text-[#3A2D27] leading-relaxed font-normal max-w-3xl mx-auto">
-                ⚠️ <strong className="text-[#3A2D27] font-medium">Warning:</strong> Never use ultrasonic cleaners, toothpaste, or baking soda on your lab diamond jewelry.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 3 — Storing Your Jewelry */}
-        <section className="py-[60px] bg-white border-t border-[#F5EFEB] px-4 md:px-0">
-          <div className="max-w-[860px] mx-auto">
-            <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal text-center">
-              Storing Your Jewelry
-            </h2>
-            <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
-
-            <div className="bg-[#F5EFEB] rounded-lg p-6 md:p-8">
-              <ul className="space-y-4 font-inter text-[15px] text-[#555] font-light">
-                <li className="flex items-start">
-                  <span className="text-[#CFA886] mr-3 font-semibold text-lg leading-none">&bull;</span>
-                  <span>Keep pieces in individual pouches or compartments to prevent scratching.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-[#CFA886] mr-3 font-semibold text-lg leading-none">&bull;</span>
-                  <span>Store in a cool, dry place away from direct sunlight.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-[#CFA886] mr-3 font-semibold text-lg leading-none">&bull;</span>
-                  <span>Keep your Blush & Brilliance box &mdash; it&apos;s designed to protect your pieces long-term.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4 — Professional Servicing */}
-        <section className="py-[60px] bg-white border-t border-[#F5EFEB] px-4 md:px-0">
-          <div className="max-w-[860px] mx-auto text-center">
-            <h2 className="font-cormorant text-[28px] md:text-[32px] text-[#3A2D27] font-normal">
-              Professional Servicing &amp; Lifetime Warranty
-            </h2>
-            <div className="w-[60px] h-[1px] bg-[#CFA886] mx-auto mt-4 mb-8"></div>
-
-            <p className="font-inter text-[16px] text-[#555] leading-[1.8] font-light max-w-2xl mx-auto mb-8">
-              We recommend having your jewelry professionally cleaned and checked every 12 months. A master jeweler inspects prong tension, re-polishes precious metal, and verifies diamond security. Under our Lifetime Manufacturing Warranty, annual inspection, cleaning, and White Gold rhodium re-plating are complimentary.
-            </p>
-            <Link
-              href="/shipping-warranty"
-              className="inline-block px-7 py-3.5 bg-[#3A2D27] text-white font-inter text-[11px] font-medium uppercase tracking-[2px] hover:bg-[#CFA886] hover:text-[#211814] transition-colors"
-            >
-              View Lifetime Warranty Coverage
-            </Link>
-          </div>
-        </section>
+        <JewelryCareExperience />
       </main>
-
       <Footer />
     </div>
   );
