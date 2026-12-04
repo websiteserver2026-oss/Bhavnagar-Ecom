@@ -26,7 +26,7 @@ function resolveSwatchHex(name, customHex) {
   return DEFAULT_METAL_SWATCHES[key] || "#E6CA97";
 }
 
-export default function ProductCard({ product, rate_999 }) {
+export default function ProductCard({ product, rate_999, compact = false }) {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const router = useRouter();
   const { addToCart } = useCart();
@@ -198,8 +198,12 @@ export default function ProductCard({ product, rate_999 }) {
       onClick={handleCardClick}
       className="group bg-[#FDFCFB] border border-[#E8DFD8]/80 rounded-sm relative flex flex-col transition-all duration-300 hover:border-[#CFA886] hover:shadow-[0_15px_35px_rgba(58,45,39,0.07)] overflow-hidden h-full cursor-pointer"
     >
-      {/* Image Container (1:1 square ratio) */}
-      <div className="aspect-square w-full overflow-hidden relative bg-[#F5EFEB]">
+      {/* Image Container */}
+      <div
+        className={`w-full overflow-hidden relative bg-[#F5EFEB] ${
+          compact ? "aspect-[5/4]" : "aspect-square"
+        }`}
+      >
         {isOutOfStock ? (
           <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-10 bg-[#3A2D27] text-[#FDFCFB] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-inter font-medium tracking-[1.2px] sm:tracking-[1.5px] uppercase">
             OUT OF STOCK
@@ -238,7 +242,11 @@ export default function ProductCard({ product, rate_999 }) {
       </div>
 
       {/* Product Details */}
-      <div className="p-3.5 sm:p-5 lg:p-6 flex flex-col flex-grow relative pb-4 lg:pb-16 min-w-0">
+      <div
+        className={`flex flex-col flex-grow relative min-w-0 ${
+          compact ? "p-3.5 sm:p-4 pb-4 lg:pb-14" : "p-3.5 sm:p-5 lg:p-6 pb-4 lg:pb-16"
+        }`}
+      >
         <span className="font-inter font-medium text-[9.5px] sm:text-[10px] tracking-[1.5px] uppercase text-[#CFA886] mb-1 sm:mb-1.5 block">
           {product.category}
         </span>
