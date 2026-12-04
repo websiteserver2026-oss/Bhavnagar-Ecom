@@ -8,7 +8,6 @@ export default async function sitemap() {
     '',
     '/shop',
     '/offers',
-    '/blog',
     '/about',
     '/about-iratva',
     '/our-craft',
@@ -37,7 +36,7 @@ export default async function sitemap() {
     } else if (route === '/shop') {
       priority = 0.9;
       changeFrequency = 'daily';
-    } else if (['/offers', '/blog'].includes(route)) {
+    } else if (route === '/offers') {
       priority = 0.8;
       changeFrequency = 'weekly';
     }

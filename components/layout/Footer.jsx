@@ -333,11 +333,6 @@ export default function Footer() {
                   IGI &amp; GIA Reports
                 </Link>
               </li>
-              <li>
-                <Link href="/blog" className={footerLinkClass}>
-                  Journal &amp; Guides
-                </Link>
-              </li>
             </ul>
           </div>
 
