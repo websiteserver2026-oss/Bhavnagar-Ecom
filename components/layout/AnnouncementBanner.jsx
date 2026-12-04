@@ -4,6 +4,13 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { X } from "lucide-react";
 
+function getSafeBannerCollectionLabel(rawName) {
+  const name = String(rawName || "").trim();
+  if (!name) return "";
+  if (/promise/i.test(name)) return "the Curated Gifting Edit";
+  return `the ${name} Collection`;
+}
+
 const DEFAULT_TRUST_SLIDES = [
   {
     id: "us-shipping",
@@ -53,13 +60,16 @@ export default function AnnouncementBanner() {
           });
 
           if (validCodes.length > 0) {
-            const promoSlides = validCodes.map((promo) => ({
-              id: promo.id || promo.code,
-              type: "promo",
-              prefix: "Use code",
-              highlight: promo.code,
-              suffix: `for ${promo.discount_percentage}% off ${promo.collections?.name ? `the ${promo.collections.name} Collection` : "select jewelry"}`,
-            }));
+            const promoSlides = validCodes.map((promo) => {
+              const safeTarget = getSafeBannerCollectionLabel(promo.collections?.name);
+              return {
+                id: promo.id || promo.code,
+                type: "promo",
+                prefix: "Use code",
+                highlight: promo.code,
+                suffix: `for ${promo.discount_percentage}% off ${safeTarget || "select fine jewelry"}`,
+              };
+            });
             setSlides([...DEFAULT_TRUST_SLIDES, ...promoSlides]);
           }
         }
@@ -85,11 +95,11 @@ export default function AnnouncementBanner() {
           key={`${groupKey}-${slide.id}`}
           className="flex items-center shrink-0 px-6 sm:px-10"
         >
-          <p className="text-[10px] sm:text-[11px] font-inter font-medium uppercase tracking-[1.8px] whitespace-nowrap">
+          <p className="text-[10px] sm:text-[11px] font-inter font-normal text-[#EAE4DC] uppercase tracking-[1.8px] whitespace-nowrap">
             {slide.type === "promo" ? (
               <>
                 {slide.prefix}{" "}
-                <span className="font-bold underline underline-offset-2 text-[#3A2D27]">
+                <span className="font-semibold underline underline-offset-2 text-[#D6B48F]">
                   {slide.highlight}
                 </span>{" "}
                 {slide.suffix}
@@ -97,23 +107,24 @@ export default function AnnouncementBanner() {
             ) : (
               <>
                 {slide.prefix} &bull;{" "}
-                <span className="font-semibold text-[#3A2D27]">
+                <span className="font-medium text-[#D6B48F]">
                   {slide.highlight}
                 </span>
                 {slide.suffix}
               </>
             )}
           </p>
-          <span className="ml-6 sm:ml-10 text-[#CFA886] text-[10px]" aria-hidden="true">
-            ✦
-          </span>
+          <span
+            className="ml-6 sm:ml-10 w-1 h-1 rotate-45 bg-[#C9A47B] inline-block shrink-0"
+            aria-hidden="true"
+          />
         </div>
       ))}
     </div>
   );
 
   return (
-    <div className="bg-[#E8DFD8] text-[#3A2D27] py-1.5 md:py-2 relative overflow-hidden border-b border-[#3A2D27]/10 select-none">
+    <div className="bg-[#182C25] text-[#FDFCFB] py-2 relative overflow-hidden border-b border-[#C9A47B]/35 select-none">
       {/* Continuous seamless right-to-left scrolling marquee (duplicated twice for infinite loop) */}
       <div className="animate-announcement-marquee items-center">
         {renderSlideGroup("track-a")}
@@ -121,10 +132,10 @@ export default function AnnouncementBanner() {
       </div>
 
       {/* Subtle right fade + dismiss button */}
-      <div className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-3 sm:pr-4 bg-gradient-to-l from-[#E8DFD8] via-[#E8DFD8]/95 to-transparent z-10">
+      <div className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-3 sm:pr-4 bg-gradient-to-l from-[#182C25] via-[#182C25]/95 to-transparent z-10">
         <button
           onClick={handleDismiss}
-          className="p-1 text-[#3A2D27]/65 hover:text-[#3A2D27] transition-colors"
+          className="p-1 text-[#EAE4DC]/70 hover:text-[#D6B48F] transition-colors"
           aria-label="Dismiss announcement"
         >
           <X className="w-3.5 h-3.5" />
