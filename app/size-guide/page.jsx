@@ -10,9 +10,9 @@ export const metadata = {
 
 export default function SizeGuidePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFCFB]">
+    <div className="min-h-screen flex flex-col bg-[#FDFCFB] overflow-x-clip">
       <Navbar />
-      <main className="flex-grow">
+      <main className="flex-grow min-w-0">
         <SizeGuideExperience />
       </main>
       <Footer />
