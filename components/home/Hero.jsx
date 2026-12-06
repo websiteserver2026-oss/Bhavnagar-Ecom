@@ -18,7 +18,9 @@ const PATCH_H = 94;
 export default function Hero() {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
+  const patchPaintedRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [coverVisible, setCoverVisible] = useState(true);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -43,12 +45,29 @@ export default function Hero() {
     let vfcId = null;
     let cancelled = false;
 
+    const paintFallbackSatin = () => {
+      ctx.clearRect(0, 0, PATCH_W, PATCH_H);
+      const grad = ctx.createRadialGradient(
+        PATCH_W / 2,
+        PATCH_H / 2,
+        PATCH_W * 0.14,
+        PATCH_W / 2,
+        PATCH_H / 2,
+        PATCH_W * 0.5
+      );
+      grad.addColorStop(0, "rgba(7, 37, 27, 0.98)");
+      grad.addColorStop(0.7, "rgba(7, 37, 27, 0.90)");
+      grad.addColorStop(1, "rgba(7, 37, 27, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, PATCH_W, PATCH_H);
+    };
+
     const syncOverlayBox = () => {
       const cw = video.clientWidth;
       const ch = video.clientHeight;
       const vw = video.videoWidth || 1920;
       const vh = video.videoHeight || 1080;
-      if (!cw || !ch) return;
+      if (!cw || !ch) return false;
 
       const scale = Math.max(cw / vw, ch / vh);
       const renderedW = vw * scale;
@@ -61,20 +80,24 @@ export default function Hero() {
       const destW = PATCH_W * scale;
       const destH = PATCH_H * scale;
 
-      // Hide patch smoothly if object-cover ever crops that corner outside viewport
       if (destX >= cw || destY >= ch || destX + destW <= 0 || destY + destH <= 0) {
         canvas.style.opacity = "0";
-        return;
+        return false;
       }
 
       canvas.style.left = `${destX}px`;
       canvas.style.top = `${destY}px`;
       canvas.style.width = `${destW}px`;
       canvas.style.height = `${destH}px`;
+      canvas.style.opacity = "1";
+      return true;
     };
 
     const renderPatchFrame = () => {
       if (cancelled || video.readyState < 2) return;
+
+      const visibleBox = syncOverlayBox();
+      if (!visibleBox) return;
 
       try {
         sctx.drawImage(
@@ -134,9 +157,15 @@ export default function Hero() {
         }
 
         ctx.putImageData(outImage, 0, 0);
-        canvas.style.opacity = "1";
       } catch {
-        canvas.style.opacity = "0";
+        paintFallbackSatin();
+      }
+
+      patchPaintedRef.current = true;
+
+      // Drop the clean SSR poster cover strictly after canvas has painted AND video is actively playing
+      if (!video.paused && !cancelled) {
+        setCoverVisible(false);
       }
     };
 
@@ -144,25 +173,24 @@ export default function Hero() {
       if (cancelled) return;
       if (typeof video.requestVideoFrameCallback === "function") {
         vfcId = video.requestVideoFrameCallback(() => {
-          syncOverlayBox();
           renderPatchFrame();
           scheduleNextFrame();
         });
       } else {
         rafId = window.requestAnimationFrame(() => {
-          syncOverlayBox();
           renderPatchFrame();
           scheduleNextFrame();
         });
       }
     };
 
-    const handleLoadedData = () => {
-      syncOverlayBox();
+    const handleFrameReady = () => {
       renderPatchFrame();
     };
 
-    video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("loadeddata", handleFrameReady);
+    video.addEventListener("playing", handleFrameReady);
+    video.addEventListener("seeked", handleFrameReady);
     window.addEventListener("resize", syncOverlayBox);
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
@@ -171,13 +199,15 @@ export default function Hero() {
     resizeObserver?.observe(video);
 
     if (video.readyState >= 2) {
-      handleLoadedData();
+      renderPatchFrame();
     }
     scheduleNextFrame();
 
     return () => {
       cancelled = true;
-      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("loadeddata", handleFrameReady);
+      video.removeEventListener("playing", handleFrameReady);
+      video.removeEventListener("seeked", handleFrameReady);
       window.removeEventListener("resize", syncOverlayBox);
       resizeObserver?.disconnect();
       if (vfcId !== null && typeof video.cancelVideoFrameCallback === "function") {
@@ -218,20 +248,30 @@ export default function Hero() {
         className="w-full aspect-video md:aspect-auto md:h-[calc(100svh-104px)] md:min-h-[540px] md:max-h-[820px] block object-cover object-center"
       />
 
-      {/* Real-time feathered satin patch aligned pixel-accurately to video coordinates */}
+      {/* Clean SSR poster shield covering video before React hydration & first canvas patch */}
+      {coverVisible ? (
+        <img
+          src={HERO_POSTER_URL}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 w-full h-full object-cover object-center"
+        />
+      ) : null}
+
+      {/* Real-time feathered satin patch aligned pixel-accurately above video */}
       <canvas
         ref={canvasRef}
         width={PATCH_W}
         height={PATCH_H}
         aria-hidden="true"
-        className="pointer-events-none absolute z-10 opacity-0 transition-opacity duration-150"
+        className="pointer-events-none absolute z-20"
       />
 
       <button
         type="button"
         onClick={handleToggleAudio}
         aria-label={isMuted ? "Unmute hero video" : "Mute hero video"}
-        className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#161210]/75 hover:bg-[#161210]/95 backdrop-blur-md border border-[#D6B58B]/50 text-[#FDFCFB] font-inter text-[10px] sm:text-[11px] uppercase tracking-[1.6px] transition-colors shadow-lg"
+        className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#161210]/75 hover:bg-[#161210]/95 backdrop-blur-md border border-[#D6B58B]/50 text-[#FDFCFB] font-inter text-[10px] sm:text-[11px] uppercase tracking-[1.6px] transition-colors shadow-lg"
       >
         {isMuted ? (
           <>
